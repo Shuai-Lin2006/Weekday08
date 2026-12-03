@@ -1,0 +1,102 @@
+:root {
+  font-family: system-ui, sans-serif;
+  color: #172920;
+  background: #f5f3eb;
+  font-synthesis: none;
+  line-height: 1.5;
+}
+
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+}
+button {
+  min-height: 44px;
+  padding: 0.6rem 0.85rem;
+  border: 1px solid #7d8b80;
+  border-radius: 0.55rem;
+  background: #fffdf7;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+button:disabled {
+  opacity: 0.52;
+  cursor: default;
+}
+button:focus-visible {
+  outline: 2px solid #274f40;
+  outline-offset: 3px;
+}
+.page {
+  width: min(100%, 31rem);
+  margin-inline: auto;
+  padding: clamp(1rem, 5vw, 2rem);
+  padding-top: max(2rem, env(safe-area-inset-top));
+  padding-bottom: max(1.5rem, env(safe-area-inset-bottom));
+}
+.heading {
+  margin-bottom: 1.4rem;
+}
+.heading span {
+  color: #43594d;
+}
+.heading h1 {
+  margin: 0.2rem 0 0;
+  font-size: 1.35rem;
+}
+.study {
+  padding: clamp(0.85rem, 5vw, 1.5rem);
+  border: 1px solid #d5dacf;
+  border-radius: 0.85rem;
+  background: #fffdf7;
+}
+.study-meta,
+.button-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+.study-meta {
+  justify-content: space-between;
+  color: #43594d;
+  font-size: 0.9rem;
+}
+.study h2 {
+  margin: 1.2rem 0 0;
+  font-size: clamp(2rem, 10vw, 3.2rem);
+  line-height: 1.12;
+}
+.meaning {
+  margin: 0.6rem 0 1.2rem;
+  min-height: 1.5em;
+}
+.primary {
+  width: 100%;
+  background: #234b3a;
+  color: #fffdf7;
+  border-color: #234b3a;
+}
+.button-row {
+  margin-top: 0.75rem;
+}
+.button-row button {
+  flex: 1 1 auto;
+}
+.record-status,
+.pwa-status {
+  color: #43594d;
+  font-size: 0.9rem;
+}
+.record-status {
+  margin: 0.8rem 0;
+}
+.navigation {
+  padding-top: 0.85rem;
+  border-top: 1px solid #d5dacf;
+}
+[role='alert'] {
+  color: #88381e;
+}
