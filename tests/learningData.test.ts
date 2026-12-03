@@ -186,6 +186,12 @@ describe('versioned Dexie repository and portable backups', () => {
       now + 12_000,
     );
     await approve(b, snapshot);
+    const prior = {
+      format: 'eighth-day-backup',
+      backupVersion: 1,
+      studyRecords: [{ wordId: 'pledge', ratedAt: now, rating: 'forgot' }],
+    };
+    await importBackup(source, JSON.stringify(prior));
     const backupBefore = await exportBackup(destination);
     await expect(importBackup(destination, await exportBackup(source))).rejects.toThrow(
       'conflicting review ID',

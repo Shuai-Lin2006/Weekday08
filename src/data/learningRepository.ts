@@ -20,15 +20,37 @@ export class LearningRepository {
   constructor(readonly db: LearningDb) {}
 
   async start(options: StartOptions): Promise<SessionSnapshot> {
+    if (
+      !/^[\w.:-]{1,120}$/.test(options.id) ||
+      !Number.isSafeInteger(options.now) ||
+      options.now < 0 ||
+      options.now > 8_639_000_000_000_000 ||
+      !Number.isInteger(options.utcOffsetMinutes) ||
+      Math.abs(options.utcOffsetMinutes) > 840
+    ) {
+      throw new Error('Invalid session metadata');
+    }
     const { db } = this;
     return db.transaction('rw', db.senseProgress, db.sessionSnapshots, async () => {
-      const saved = await db.senseProgress.bulkGet(
-        options.candidates.map(({ senseId }) => senseId),
+      const ids = Array.from(
+        new Set(
+          options.candidates.flatMap((candidate) =>
+            candidate.requiresDepthOf
+              ? [candidate.senseId, candidate.requiresDepthOf.senseId]
+              : [candidate.senseId],
+          ),
+        ),
       );
-      const candidates = options.candidates.map((candidate, index) => ({
-        ...candidate,
-        progress: saved[index],
-      }));
+      const saved = await db.senseProgress.bulkGet(ids);
+      const progress = new Map(ids.map((id, index) => [id, saved[index]]));
+      const candidates = options.candidates
+        .filter(
+          ({ senseId, requiresDepthOf }) =>
+            !requiresDepthOf ||
+            !!progress.get(senseId)?.card ||
+            (progress.get(requiresDepthOf.senseId)?.depthStage ?? 0) >= requiresDepthOf.stage,
+        )
+        .map((candidate) => ({ ...candidate, progress: progress.get(candidate.senseId) }));
       const snapshot = createSession({ ...options, candidates });
       await db.sessionSnapshots.add(snapshot);
       return snapshot;

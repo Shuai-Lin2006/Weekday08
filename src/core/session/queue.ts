@@ -38,7 +38,7 @@ export function createSession(input: {
       band: !progress?.card ? 'new' : severe ? 'reserved' : rescue ? 'rescue' : 'due',
       priority: progress?.card
         ? Math.min(10_000, (10 * overdue) / Math.max(1, progress.card.scheduledDays))
-        : 0,
+        : -(candidate.newGroup ?? 0) * (MGE_CONFIG.tieBand + 1),
       exposures: progress?.card ? MGE_CONFIG.exposures[mode] : 0,
       needsRemediation: false,
       failures: 0,

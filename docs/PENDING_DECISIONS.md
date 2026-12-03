@@ -1,5 +1,7 @@
 # 待产品负责人拍板决策清单（PENDING_DECISIONS · R1.2 更新）
 
+> **R2-A 最新状态**：产品负责人已确认 FSRS-6 和核心工程范围。以下视觉验收与资源配比仅影响 R2-B，免费 50 词选词口径留待内容制作，开发样本与双构建隔离已可独立推进。
+
 > 集中打包本轮（R1.2）完成后需要产品负责人体验验收与拍板的全部问题。确认后同步至 [DECISIONS.md](DECISIONS.md)，即可正式交接 Codex 按 [R2_IMPLEMENTATION_SPEC.md](R2_IMPLEMENTATION_SPEC.md) 启动 R2 开发。
 
 ---

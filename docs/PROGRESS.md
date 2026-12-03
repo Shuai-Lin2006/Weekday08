@@ -24,3 +24,8 @@
 ## 下一轮（等待验收 → R2 Codex 集中实施）
 
 当前**暂停进入 `src/` 编码**，等待产品负责人验收 `prototypes/art-direction-v2/index.html` 与截图并批复 [PENDING_DECISIONS.md](PENDING_DECISIONS.md) 后，由 Codex 按 [R2_IMPLEMENTATION_SPEC.md](R2_IMPLEMENTATION_SPEC.md) 分 4 个批次实施。
+
+## R2-A · 2026-12-03
+
+- 完成 FSRS-6、义项状态、动态会话、Dexie v2 迁移、版本化备份合并与双构建隔离。包含 15 词开发样本及最小调试入口。
+- 视觉验收继续约束 R2-B。真实设备、商业词库、授权、托管和正式 UI 仍需后续验收。详见 [R2-A 交接](R2_A_HANDOFF.md)。

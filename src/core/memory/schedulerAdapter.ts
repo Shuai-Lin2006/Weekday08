@@ -1,9 +1,18 @@
-import { DefaultScheduler, Rating, type DefaultSchedulerCard } from 'ts-fsrs';
-import { FSRS6_DEFAULT_WEIGHTS } from 'ts-fsrs/models/fsrs-6';
+import { dateChrono, defineScheduler, Rating } from 'ts-fsrs';
+import {
+  schedulerDesiredRetentionMiddleware,
+  schedulerFuzzingMiddleware,
+  schedulerLearningStepsMiddleware,
+  schedulerMaximumIntervalMiddleware,
+  schedulerMonotonicIntervalMiddleware,
+  schedulerScheduledDaysMiddleware,
+  schedulerStatsMiddleware,
+} from 'ts-fsrs/middlewares';
+import { FSRS6_DEFAULT_WEIGHTS, FSRS6Model } from 'ts-fsrs/models/fsrs-6';
 import { Reschedule } from 'ts-fsrs/reschedule';
 import { DAY_MS, MGE_CONFIG } from './config';
 
-type FsrsCard = DefaultSchedulerCard<'FSRS-6'>;
+type FsrsCard = ReturnType<typeof scheduler.newCard>;
 
 export type MemoryCard = Omit<FsrsCard, 'dueAt' | 'lastReviewAt'> & {
   dueAt: number;
@@ -13,16 +22,30 @@ export type MemoryCard = Omit<FsrsCard, 'dueAt' | 'lastReviewAt'> & {
 export const grades = { again: Rating.Again, hard: Rating.Hard, good: Rating.Good } as const;
 export type RecallGrade = keyof typeof grades;
 
-const scheduler = await DefaultScheduler({
-  version: MGE_CONFIG.schedulerModel,
-  weights: FSRS6_DEFAULT_WEIGHTS,
-  desiredRetention: MGE_CONFIG.desiredRetention,
-  enableShortTerm: false,
-  learningSteps: [],
-  relearningSteps: [],
-  enableFuzz: false,
-  maximumInterval: MGE_CONFIG.maximumIntervalDays,
-});
+const scheduler = defineScheduler({ model: FSRS6Model, chrono: dateChrono })
+  .use(
+    schedulerDesiredRetentionMiddleware,
+    schedulerFuzzingMiddleware,
+    schedulerStatsMiddleware,
+    schedulerScheduledDaysMiddleware,
+    schedulerLearningStepsMiddleware,
+    schedulerMaximumIntervalMiddleware,
+    schedulerMonotonicIntervalMiddleware,
+  )
+  .create({
+    config: {
+      weights: [...FSRS6_DEFAULT_WEIGHTS],
+      fractionalDays: false,
+      enableShortTerm: false,
+      numRelearningSteps: 0,
+      desiredRetention: MGE_CONFIG.desiredRetention,
+      learningSteps: [],
+      relearningSteps: [],
+      allowModelOverride: false,
+      enableFuzz: false,
+      maximumInterval: MGE_CONFIG.maximumIntervalDays,
+    },
+  });
 const rescheduler = new Reschedule(scheduler);
 
 function encode(card: FsrsCard): MemoryCard {

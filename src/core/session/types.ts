@@ -10,6 +10,8 @@ export interface Candidate {
   senseId: string;
   progress?: SenseProgress;
   probe?: Probe;
+  newGroup?: number;
+  requiresDepthOf?: { senseId: string; stage: 2 | 3 };
 }
 
 export interface SessionItem {

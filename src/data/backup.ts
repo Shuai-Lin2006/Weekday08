@@ -234,20 +234,34 @@ export async function importBackup(db: LearningDb, text: string) {
       }
     }
 
-    let added = 0;
+    const importedReviews = new Map<string, ReviewLog>();
     for (const event of payload.reviewLogs) {
-      const existing = await db.reviewLogs.get(event.id);
-      if (existing) {
-        if (canonicalJson(existing) !== canonicalJson(event)) invalid('conflicting review ID');
-      } else {
-        await db.reviewLogs.add(event);
-        added++;
-      }
+      const duplicate = importedReviews.get(event.id);
+      if (duplicate && canonicalJson(duplicate) !== canonicalJson(event))
+        invalid('conflicting review ID');
+      importedReviews.set(event.id, event);
       affected.add(event.senseId);
     }
+    const incoming = [...importedReviews.values()];
+    const stored = await db.reviewLogs.bulkGet(incoming.map(({ id }) => id));
+    const additions = incoming.filter((event, index) => {
+      const existing = stored[index];
+      if (existing && canonicalJson(existing) !== canonicalJson(event))
+        invalid('conflicting review ID');
+      return !existing;
+    });
+    await db.reviewLogs.bulkAdd(additions);
 
-    for (const senseId of affected) {
-      const local = await db.senseProgress.get(senseId);
+    const affectedIds = [...affected];
+    const storedProgress = await db.senseProgress.bulkGet(affectedIds);
+    const historyBySense = new Map<string, ReviewLog[]>();
+    for (const event of await db.reviewLogs.where('senseId').anyOf(affectedIds).toArray()) {
+      const history = historyBySense.get(event.senseId);
+      if (history) history.push(event);
+      else historyBySense.set(event.senseId, [event]);
+    }
+    const rebuilt = affectedIds.map((senseId, index) => {
+      const local = storedProgress[index];
       const imported = metadata.get(senseId);
       const contact = earlier(local?.introducedAt ?? null, imported?.introducedAt ?? null);
       const known = earlier(local?.markedKnownAt ?? null, imported?.markedKnownAt ?? null);
@@ -257,11 +271,11 @@ export async function importBackup(db: LearningDb, text: string) {
         progress = { ...progress, legacy: previousRating, updatedAt: previousRating.ratedAt };
       if (contact !== null) progress = markContact(progress, contact);
       if (known !== null) progress = markContact(progress, known, true);
-      const history = await db.reviewLogs.where('senseId').equals(senseId).toArray();
+      const history = historyBySense.get(senseId) ?? [];
       for (const event of history.sort(compareReviews)) progress = applyReview(progress, event);
-      await db.senseProgress.put(progress);
-    }
-
-    return { addedReviews: added, affectedSenses: affected.size };
+      return progress;
+    });
+    await db.senseProgress.bulkPut(rebuilt);
+    return { addedReviews: additions.length, affectedSenses: affected.size };
   });
 }

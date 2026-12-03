@@ -2,6 +2,8 @@
 
 > MGE 是「星期八号」的纯逻辑学习内核（零 React、零 DOM、零存储与视觉耦合），解耦为四层：**时间调度层**、**知识深度层**、**任务选择与校准层**、**会话编排层**。本版吸收 R1.1 全部科学及边界修订。
 
+实际接入、参数命名与测试对照见 [R2-A 交接](R2_A_HANDOFF.md)。单词队列无法穿插时使用 10 秒等待，用户可在预算不足时结束并延期。R2-A 用核对前的草稿修正自评，确认后日志追加并保持原样。
+
 ---
 
 ## 1. 调度依赖核验与版本隔离原则
@@ -32,7 +34,8 @@
 
 ```ts
 export const MGE_CONFIG = {
-  configVersion: 'mge-fsrs6-v2',
+  schedulerConfigVersion: 'mge-fsrs6-v1',
+  policyVersion: 'mge-session-v1',
   schedulerModel: 'FSRS-6' as const,
   desiredRetention: 0.9,
 

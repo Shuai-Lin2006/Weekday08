@@ -1,5 +1,7 @@
 # R2 集中工程实施规格（面向 Codex · R1.2 定向更新版）
 
+> **R2-A / R2-B 最新执行边界**：R2-A 核心工程可独立开发和验收，实际入口、版本与范围见 [R2-A 交接](R2_A_HANDOFF.md)。下文的视觉启动条件、SPS 和正式产品交互要求适用于 R2-B。R1.3 原型仍为探索稿。
+
 > 本文档将 Codex 在 R2 的正式开发整合为 **4 个高内聚工作批次（Batch 1–4）**。本版已合入 R1.2 的艺术指导标准（`prototypes/art-direction-v2/`）及「速记 QUICK / 精学 DEEP」自动会话编排规则。
 >
 > **启动前提**：等待产品负责人验收 [prototypes/art-direction-v2/index.html](../prototypes/art-direction-v2/index.html) 并拍板待决项后，Codex 再开始修改 `src/`。

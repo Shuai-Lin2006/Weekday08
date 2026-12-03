@@ -2,6 +2,8 @@
 
 > 本文档扩展 R1 的 `wordId` / `senseId` 双级稳定主键规范，确立**统一主词汇资源库 + 五大考试映射 + 三种学习路径 + 免费/付费构建隔离 + SPS 视觉绑定**的数据架构。本轮仅确立标准与少量样例，不批量生成数千词。
 
+R2-A 的可执行数据接口位于 `src/data/lexicon/types.ts`。开发验证词包只有 15 词，免费子集 8 词。以下含未来商业词库要求。音标、语料频率、正式来源和视觉资源等字段由后续内容制作与授权流程补齐。视觉引用只保存资源标识与种类，供 R2-B 扩展。
+
 ---
 
 ## 1. 统一主库与五大考试映射架构
@@ -21,7 +23,7 @@ Exam Book Manifests（只存引用关系与学习路径分层，不复制词条�
  ├── book_cet4       (大学英语四级)
  ├── book_cet6       (大学英语六级)
  ├── book_kaoyan     (考研英语)
- └── book_free_trial (免费体验包：精选 30-50 个 senseId，为完整版严格子集)
+ └── book_free_trial (免费体验包：从 50 个体验词选择的 senseId，为完整版严格子集)
 ```
 
 ### 跨词库去重与状态共享规则
@@ -147,7 +149,7 @@ export interface ExamBookManifest {
 ### 3.1 构建期强隔离（防止免费版泄露付费全量词库）
 
 - 目录分离：
-  - `data/editions/free/`：仅存放 30–50 词免费体验词包 JSON 与 3–5 篇体验短文。
+  - `data/editions/free/`：仅存放 50 词免费体验词包 与 3–5 篇体验短文。
   - `data/editions/full/`：存放五大考试主库分片（按词书与字母/批次拆分为 ~100–200 KB/chunk 的静态 JSON）与完整短文库。
 - 构建脚本约束：
   - `VITE_EDITION=free` 时，Vite 别名与 Workbox `globPatterns` **仅打包并预缓存 `data/editions/free/`**；CI 自动断言 `dist/` 中不含任何 `book_cet4` / `book_kaoyan` 等付费分包文件。
@@ -157,7 +159,7 @@ export interface ExamBookManifest {
 
 - 由于体验版与付费版大概率部署在不同路径或子域名下，**不假设共享 IndexedDB**。
 - 导出备份采用统一版本化信封（`format: 'eighth-day-backup'`、`backupVersion: 2`），同时保存：`schedulerModel`、`schedulerConfigVersion`、`senseProgress`、`reviewLogs`（保留完整历史用于未来重放）、`userSettings`。
-- 导入时执行：① Schema 与校验和验证；② 按 `senseId` 匹配主库（体验版全部 `senseId` 均为完整版严格子集，100% 无损继承）；③ 按 `(senseId, reviewedAt)` 对 `reviewLogs` 去重；④ 冲突策略支持「保留较新 `updatedAt` 合并」或「覆盖本地」。
+- 导入时执行：① Schema 与校验和验证；② 按 `senseId` 匹配主库（体验版全部 `senseId` 均为完整版严格子集，100% 无损继承）；③ 按全局唯一回忆事件 ID 去重，保留不同 ID 的同刻真实回忆；④ 原子合并后按义项重放，发现同 ID 异内容时回滚。
 
 ---
 

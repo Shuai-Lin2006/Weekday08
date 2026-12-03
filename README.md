@@ -1,19 +1,21 @@
-# VocabLab
+# 星期八号 · VocabLab
 
-VocabLab 是移动端优先的英语词汇学习 PWA 的临时工程代号。R0 用五个样本词验证释义揭晓、本地自评、刷新恢复和离线加载。
+背单词，本来就是一种艺术。
+
+本仓库是星期八号的移动端纯前端 PWA 工程。R2-A 提供核心学习、IndexedDB、备份和双构建的开发调试入口。
 
 ## 启动
 
-需要 Node.js 24 或 26 LTS、npm 11 及 Git。依赖从 npm registry 安装。
+需要 Node.js 24 或 26 LTS、npm 11 及 Git。本轮实际使用 Node.js 26。
 
 ```bash
 npm ci
 npm run dev
 ```
 
-打开 Vite 输出的本地地址，默认 [开发预览](http://127.0.0.1:5173)。
+默认打开免费构建的开发样本 [127.0.0.1:5173](http://127.0.0.1:5173)。运行 `VITE_EDITION=full npm run dev` 可选择五类考试的验证词包。
 
-## 工程检查
+## 检查与预览
 
 ```bash
 npm run typecheck
@@ -21,12 +23,13 @@ npm run lint
 npm run format:check
 npm test
 npm run build
-npm run preview
+npm run build:editions
+npm run preview -- --outDir dist/editions/free
 ```
 
-离线检查使用 [生产构建预览](http://127.0.0.1:4173)。首次在线打开，等待页面显示离线资源已缓存，再关闭该页面的网络并普通刷新。依次验证揭晓释义、自评、刷新后恢复。开发与预览服务使用不同端口，各自有独立的 IndexedDB。
+双构建产物为 `dist/editions/free` 和 `dist/editions/full`。在生产预览 [127.0.0.1:4173](http://127.0.0.1:4173) 等待离线就绪，再模拟断网、普通刷新并继续上次会话。不同端口拥有独立的 IndexedDB，可通过调试页的备份 JSON 迁移。
 
+- [R2-A 交接](docs/R2_A_HANDOFF.md)
 - [产品需求](docs/PRD.md)
 - [工程架构](docs/ARCHITECTURE.md)
-- [验收标准](docs/ACCEPTANCE.md)
 - [R0 交接](docs/R0_HANDOFF.md)

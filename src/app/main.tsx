@@ -1,20 +1,31 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
-import { StudyDb } from '../data/studyDb';
-import { StudyPrototype } from '../features/study/StudyPrototype';
+import { LearningDb } from '../data/learningDb';
+import { LearningRepository } from '../data/learningRepository';
+import { CoreDebug } from '../features/study/CoreDebug';
 import { PwaStatus } from './PwaStatus';
 import '../styles/base.css';
 
-const db = new StudyDb();
+const root = createRoot(document.getElementById('root')!);
+const repository = new LearningRepository(
+  new LearningDb(undefined, (event) => {
+    if (event === 'blocked') {
+      window.alert('本地数据库正在等待旧页面关闭，请关闭其他星期八号页面。');
+    } else {
+      root.render(
+        <main className="page">
+          <p role="alert">本地数据已升级，请重新打开此页面。</p>
+        </main>,
+      );
+    }
+  }),
+);
 
-createRoot(document.getElementById('root')!).render(
+root.render(
   <StrictMode>
     <main className="page">
-      <header className="heading">
-        <span lang="en">VocabLab</span>
-        <h1>词汇学习原型</h1>
-      </header>
-      <StudyPrototype db={db} />
+      <h1>星期八号 · 核心调试</h1>
+      <CoreDebug repository={repository} />
       {import.meta.env.PROD && <PwaStatus />}
     </main>
   </StrictMode>,
