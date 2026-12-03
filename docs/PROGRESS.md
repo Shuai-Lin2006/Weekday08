@@ -19,7 +19,7 @@
 
 - **用户视觉参考实读**：完整逐张读取 `design-references/` 全部 20 张参考截图，提炼图文一体直排、纸感肌理与建筑投影纵深等核心设计规律（无 `DESIGN_DNA.md`）。
 - **定向艺术重构与自适应交互原型（[prototypes/art-direction-v2/](../prototypes/art-direction-v2/index.html)）**：重构去 AI 光晕的编辑主义品牌首页（四入口 `QUICK / DEEP / FLOW / STORY`，320px 不拆断「艺术」）；精打磨 `progress`、`obstacle`、`pledge.` 三张无卡片一体化语义海报；实现全自动速记（2 次接触 + 间隔无提示检测 + 核对一键纠错 + `已会` 跳过仍测 + 小队列自动延期）与精学（深度渐进 + 三档有效自评 + 偷看词条取消独立成功资格）状态机；捕获并自审 320 / 390px 真实渲染截图。
-- **最小必要文档同步**：同步更新 [PRD.md](PRD.md)、[LEARNING_ENGINE.md](LEARNING_ENGINE.md)、[SEMANTIC_POSTER_SYSTEM.md](SEMANTIC_POSTER_SYSTEM.md)、[DESIGN_SYSTEM.md](DESIGN_SYSTEM.md)、[R2_IMPLEMENTATION_SPEC.md](R2_IMPLEMENTATION_SPEC.md)、[DECISIONS.md](DECISIONS.md)、[PENDING_DECISIONS.md](PENDING_DECISIONS.md) 并输出 [R1_2_HANDOFF.md](R1_2_HANDOFF.md)。未触碰 `src/` 及配置文件。
+- **R1.2 定向修复（基于检查点 `e300e17`）**：① 将首页重构为全出血沉浸式 `DAY 08` 海报 + 悬浮液态玻璃主胶囊与模式条（支持 `@supports` 降级，实测 320 / 390 / 430px 截图通过）；② 定位并根除 `ABC → ABC → ABC` 固定轮播，在 12 词上实现「滚动活跃词窗 + 四级优先级带 + 固定种子 PRNG」动态交错队列并实测全分支轨迹。未触碰 `src/` 及配置文件。
 
 ## 下一轮（等待验收 → R2 Codex 集中实施）
 

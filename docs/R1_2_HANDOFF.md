@@ -22,15 +22,43 @@
 
 ---
 
-## 3. 视觉方案与具体改变（逐项修复 R1.1 缺陷）
+## 3. 视觉方案与定向修复改变（基于 Git 检查点 `e300e17` 增量完成）
 
-| R1.1 未通过原因                           | R1.2 实际重构改变（见 `prototypes/art-direction-v2/`）                                                                                                                                                          |
-| ----------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 首页 AI 红蓝光晕与半透明大数字            | 改为温润石膏纸纹底 + 右上深森绿建筑斜切 + 朱红几何圆点，零 AI 渐变光晕                                                                                                                                          |
-| 中文主标题拆断「艺术」                    | 改为两行精准排版（`背单词，` / `本来就是一种艺术。` 强制 `nowrap` 与流式字号），实测 320 / 390 / 430px 均不拆字、无孤字                                                                                         |
-| 满屏圆角卡片与功能网页感                  | 取消释义圆角玻璃盒；英文单词、醒目中文核心义与短语境直接排布在海报画布上；首页次入口改为编辑主义细线三分栏                                                                                                      |
-| 大面积纯色块生硬缺乏纵深                  | 为 `progress`（普鲁士蓝顶光 + 阶梯顶缘高光 + 虚线跃升路径）、`obstacle`（石膏纸纹 + 3D 折面红墙 + 落地软投影）、`pledge.`（绒面炭黑聚光 + 词底锚定珊瑚笔触弧 + 右侧巨型细线 `!`）分别打造实质不同的材质光影构图 |
-| 暴露 `Stage` / `senseId` 与顶部手动阶段栏 | 正式界面彻底移除顶部评审切换条与全部工程术语，仅保留返回、细进度条及必要的「已会 / 词条」                                                                                                                       |
+| 待修复项                              | 实际重构改变（见 `prototypes/art-direction-v2/`）                                                                                                                                                                                                                                                                                       |
+| ------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **首页仍偏传统宣传页 + 三列卡片菜单** | 彻底重构为**全屏沉浸式 `DAY 08` 艺术海报首页**：深普鲁士松绿夜空 + 暖赭琥珀建筑斜光束与日轮地平线 + 电影胶片细颗粒；超大 `DAY 08` 作为视觉主体（320 / 390 / 430px 均不拆断「艺术」）；核心入口改为**悬浮液态玻璃主胶囊（开始速记）+ 统一悬浮液态玻璃模式条（精学 / 刷词 / 成篇）**，含顶部高光棱、背景折射模糊与 `@supports` 无模糊降级 |
+| **三词海报一体直排与纵深**            | 保留并延续 R1.2 验收过的 `progress` / `obstacle` / `pledge.` 三张无卡片一体化海报，复接 R1.1 已有 9 词（共 12 词）用于真实动态队列验证                                                                                                                                                                                                  |
+| **`ABC → ABC → ABC` 固定轮播队列**    | 定位双根因（样本仅 3 词 + 原 `pickNextStep` 存在批处理屏障与固定顺序 `.find()`）；重构为**滚动活跃词窗（4 词）+ 四级科学优先级带 + 同优先级带内固定种子 PRNG（Mulberry32）动态交错队列**，不同词可同时处于不同学习阶段，支持 `?seed=` 可复现测试                                                                                        |
+
+---
+
+## 3.1 真实动态队列运行记录（固定种子 `seed=202608`，12 词速记实测）
+
+以下为无头 Chrome 实际运行 `prototypes/art-direction-v2/index.html?seed=202608` 产生的真实前 18 步轨迹（测试中在第 2 步对 `nevertheless` 点击「已会」，在第 5 步首次检测中故意选择「没想起来」以检验失败重插）：
+
+```text
+ 1: progress[exposure1 -> exposure_next]
+ 2: nevertheless[exposure1 -> skipped_known]     ← 标记「已会」，跳过第 2 次接触
+ 3: balance[exposure1 -> exposure_next]
+ 4: maintain[exposure1 -> exposure_next]
+ 5: nevertheless[recall -> again]                ← 间隔 2 词后触发无提示检测；故意失败
+ 6: progress[exposure2 -> exposure_next]         ← 失败后穿插他词，不连续重复
+ 7: balance[exposure2 -> exposure_next]
+ 8: nevertheless[exposure2 -> exposure_next]     ← 失败词自动获得带助记的补触机会
+ 9: progress[recall -> good]                     ← 独立想起，退出本轮
+10: balance[recall -> good]
+11: nevertheless[recall -> good]                 ← 失败词经重学后成功通过
+12: maintain[exposure2 -> exposure_next]
+13: pledge[exposure1 -> exposure_next]           ← 滚动活跃窗引入新词
+14: achieve[exposure1 -> exposure_next]
+15: maintain[recall -> good]
+16: ambiguous[exposure1 -> exposure_next]
+17: comprehensive[exposure1 -> exposure_next]
+18: achieve[exposure2 -> exposure_next]
+```
+
+- **实测指标**：整轮 37 步 **0 次连续重复同词**；同一种子两次运行轨迹 **100% 一致**，不同种子（`778899`）产生不同合理交错顺序；小队列（1 词）正常延后不造假；中途暂退与恢复正常。
+- **边界声明**：原型仅运行会话内动态交错策略并记录待调度事件；真正的跨日长期 FSRS-6 调度将在 R2 正式 `src/` 中由 `ts-fsrs@6.0.1` 执行，本原型不伪造长期算法间隔结果。
 
 ---
 
@@ -59,14 +87,11 @@
 
 - **直接浏览器打开（零构建、零外链）**：[prototypes/art-direction-v2/index.html](../prototypes/art-direction-v2/index.html)
 - **实测截图目录**（桌面 Chrome 模拟 390×844 与 320×640 移动端视口生成）：
-  - `prototypes/art-direction-v2/screenshots/01-home-390.png`（首页 390px）
-  - `prototypes/art-direction-v2/screenshots/02-poster-progress-390.png`（`progress` 海报）
-  - `prototypes/art-direction-v2/screenshots/03-poster-obstacle-390.png`（`obstacle` 海报）
-  - `prototypes/art-direction-v2/screenshots/04-poster-pledge-390.png`（`pledge.` 海报）
-  - `prototypes/art-direction-v2/screenshots/06-quick-recall-neutral-390.png`（无提示中性回忆态）
-  - `prototypes/art-direction-v2/screenshots/07-quick-verify-390.png`（核对与纠错态）
-  - `prototypes/art-direction-v2/screenshots/08-deep-progress-390.png`（精学深度排版态）
-  - `prototypes/art-direction-v2/screenshots/09-home-320.png`（320px 窄屏首页）
+  - `prototypes/art-direction-v2/screenshots/01-home-390.png`（沉浸式 `DAY 08` 液态玻璃首页 390px）
+  - `prototypes/art-direction-v2/screenshots/09-home-320.png`（沉浸式 `DAY 08` 首页 320px）
+  - `prototypes/art-direction-v2/screenshots/10-home-430.png`（沉浸式 `DAY 08` 首页 430px）
+  - `prototypes/art-direction-v2/screenshots/02-poster-progress-390.png` / `03-poster-obstacle-390.png` / `04-poster-pledge-390.png`（三张核心词海报）
+  - `prototypes/art-direction-v2/screenshots/06-quick-recall-neutral-390.png` / `07-quick-verify-390.png` / `08-deep-progress-390.png`
 
 ---
 

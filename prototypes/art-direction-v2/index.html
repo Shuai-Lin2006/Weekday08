@@ -3,124 +3,178 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <title>星期八号 · 背单词，本来就是一种艺术</title>
+    <title>星期八号 · DAY 08</title>
     <link rel="stylesheet" href="./styles.css" />
   </head>
   <body data-theme="art" data-motion="rich">
     <main class="stage-outer">
       <div class="app-frame" id="appFrame">
         <!-- =========================================================
-             SCREEN 1: EDITORIAL BRAND HOME
-             (Zero AI glows, zero broken Chinese wrapping, 4 scenes)
+             SCREEN 1: IMMERSIVE POSTER HOME (DAY 08 + LIQUID GLASS)
+             Full-bleed art composition, monumental DAY 08 centerpiece,
+             floating specular liquid glass controls — ZERO card pile!
              ========================================================= -->
         <section class="screen screen--home" id="screen-home" aria-label="星期八号首页">
-          <!-- Architectural Bauhaus / Editorial Split Surface -->
-          <div class="home-geo" aria-hidden="true">
-            <svg class="home-geo-svg" viewBox="0 0 400 800" preserveAspectRatio="xMidYMid slice">
+          <!-- Full-Bleed Immersive Architectural Dawn/Dusk Art Layer -->
+          <div class="home-art" aria-hidden="true">
+            <svg class="home-art-svg" viewBox="0 0 400 840" preserveAspectRatio="xMidYMid slice">
               <defs>
-                <filter id="paperGrainHome">
+                <!-- Deep atmospheric pine-prussian sky -->
+                <linearGradient id="skyDepth" x1="0.1" y1="0" x2="0.85" y2="1">
+                  <stop offset="0%" stop-color="#0b1d26" />
+                  <stop offset="46%" stop-color="#14323c" />
+                  <stop offset="100%" stop-color="#0c171d" />
+                </linearGradient>
+                <!-- Warm architectural terracotta-amber sun-cut plane -->
+                <linearGradient id="sunPlane" x1="0" y1="0" x2="1" y2="0.9">
+                  <stop offset="0%" stop-color="#e59c5c" stop-opacity="0.92" />
+                  <stop offset="52%" stop-color="#c94b30" stop-opacity="0.86" />
+                  <stop offset="100%" stop-color="#5c1f19" stop-opacity="0.4" />
+                </linearGradient>
+                <!-- Subtle sunlit horizon mist -->
+                <radialGradient id="horizonLens" cx="72%" cy="34%" r="54%">
+                  <stop offset="0%" stop-color="#f2c47d" stop-opacity="0.34" />
+                  <stop offset="55%" stop-color="#c94b30" stop-opacity="0.12" />
+                  <stop offset="100%" stop-color="#0b1d26" stop-opacity="0" />
+                </radialGradient>
+                <!-- Deep translucent sculptural arch shadow -->
+                <linearGradient id="archShadow" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#071117" stop-opacity="0.06" />
+                  <stop offset="100%" stop-color="#060c10" stop-opacity="0.72" />
+                </linearGradient>
+                <filter id="homeFilmGrain">
                   <feTurbulence
                     type="fractalNoise"
-                    baseFrequency="0.82"
+                    baseFrequency="0.85"
                     numOctaves="2"
                     stitchTiles="stitch"
                   />
                   <feColorMatrix type="saturate" values="0" />
                   <feComponentTransfer>
-                    <feFuncA type="linear" slope="0.045" />
+                    <feFuncA type="linear" slope="0.05" />
                   </feComponentTransfer>
                 </filter>
               </defs>
-              <!-- Crisp editorial top-right architectural diagonal (cleanly clear of headline!) -->
-              <polygon class="home-cut-plane" points="232,0 400,0 400,192" fill="#172A24" />
-              <!-- Subtle Bauhaus vermilion accent dot & thin orbit tucked high-right -->
-              <circle class="home-arc-a" cx="352" cy="148" r="26" fill="#C9452D" />
+
+              <rect width="400" height="840" fill="url(#skyDepth)" />
+              <rect width="400" height="840" fill="url(#horizonLens)" />
+
+              <!-- Sculptural Diagonal Architectural Light Beam -->
+              <polygon
+                class="home-layer-beam"
+                points="210,-10 410,-10 410,475 110,615"
+                fill="url(#sunPlane)"
+                opacity="0.32"
+              />
+
+              <!-- Sweeping Bauhaus Horizon Arcs (Spatial Depth) -->
+              <circle
+                class="home-layer-orb"
+                cx="312"
+                cy="258"
+                r="146"
+                fill="url(#sunPlane)"
+                opacity="0.84"
+              />
+              <circle
+                class="home-layer-ring"
+                cx="312"
+                cy="258"
+                r="192"
+                fill="none"
+                stroke="rgba(245, 236, 222, 0.2)"
+                stroke-width="1.2"
+              />
+
+              <!-- Architectural Foreground Horizon Silhouette -->
+              <path
+                class="home-layer-hill"
+                d="M -10 568 Q 140 508 265 554 T 415 516 L 415 850 L -10 850 Z"
+                fill="url(#archShadow)"
+              />
               <line
-                x1="22"
-                y1="348"
-                x2="378"
-                y2="348"
-                stroke="rgba(24,25,26,0.14)"
+                x1="24"
+                y1="528"
+                x2="376"
+                y2="528"
+                stroke="rgba(245, 236, 222, 0.16)"
                 stroke-width="1"
               />
-              <rect width="400" height="800" filter="url(#paperGrainHome)" />
+              <rect width="400" height="840" filter="url(#homeFilmGrain)" />
             </svg>
           </div>
 
-          <header class="home-header">
-            <div class="brand-lockup">
-              <span class="brand-mark-dot" aria-hidden="true"></span>
-              <span class="brand-name">星期八号</span>
+          <!-- Top Floating Liquid Glass Navigation -->
+          <header class="home-glass-top">
+            <div class="glass-pill brand-glass">
+              <span class="brand-dot" aria-hidden="true"></span>
+              <span>星期八号</span>
             </div>
             <button
               type="button"
-              class="icon-pill"
+              class="glass-pill glass-btn"
               id="openSettingsBtn"
-              aria-label="视觉与动效偏好"
+              aria-label="外观与动效"
             >
               外观
             </button>
           </header>
 
-          <div class="home-manifesto">
-            <p class="manifesto-kicker">世界上没有星期八</p>
-            <h1 class="manifesto-title">
-              <span class="title-row">背单词，</span>
-              <span class="title-row title-row--nowrap"
-                >本来就是一种<em class="title-em">艺术</em>。</span
-              >
+          <!-- Monumental DAY 08 Poster Typography Centerpiece -->
+          <div class="day08-hero">
+            <p class="day08-kicker">世界上没有星期八</p>
+            <h1 class="day08-monument" aria-label="DAY 08 星期八号">
+              <span class="day08-word">DAY</span>
+              <span class="day08-num">08</span>
             </h1>
-            <p class="manifesto-sub">考试有标准答案，但学习，不必只有一种方式。</p>
+            <p class="day08-claim">背单词，本来就是一种<em>艺术</em>。</p>
+            <p class="day08-sub">考试有标准答案，但学习，不必只有一种方式。</p>
           </div>
 
-          <!-- 4 Clean Learning Scenes (Editorial Grid, NO generic rounded card pile) -->
-          <nav class="scene-nav" aria-label="四个学习场景">
-            <button type="button" class="scene-primary" id="startQuickBtn">
-              <div class="scene-primary-top">
-                <span class="scene-en">QUICK</span>
-                <span class="scene-arrow" aria-hidden="true">↗</span>
-              </div>
-              <strong class="scene-zh">速记</strong>
-              <span class="scene-desc">先认识、再熟悉、后检测 · 轻松建立核心词义</span>
-            </button>
-
-            <div class="scene-grid-3">
-              <button type="button" class="scene-cell scene-cell--deep" id="startDeepBtn">
-                <span class="scene-en">DEEP</span>
-                <strong class="scene-zh">精学</strong>
-                <span class="scene-mini">语境搭配与深度巩固</span>
-              </button>
-
-              <button type="button" class="scene-cell" id="startFlowBtn">
-                <span class="scene-en">FLOW</span>
-                <strong class="scene-zh">刷词</strong>
-                <span class="scene-mini">轻松海报浏览与收藏</span>
-              </button>
-
-              <button type="button" class="scene-cell" id="startStoryBtn">
-                <span class="scene-en">STORY</span>
-                <strong class="scene-zh">成篇</strong>
-                <span class="scene-mini">短文语境与提示词</span>
-              </button>
-            </div>
-          </nav>
-
-          <footer class="home-foot">
-            <div class="resume-bar is-hidden" id="resumeBar">
-              <button type="button" class="resume-btn" id="resumeSessionBtn">
+          <!-- Bottom Floating Liquid Glass Interaction Layer (NO Card Pile!) -->
+          <footer class="home-floating-dock">
+            <div class="resume-float is-hidden" id="resumeBar">
+              <button type="button" class="glass-pill glass-resume" id="resumeSessionBtn">
                 继续上次未完的学习 →
               </button>
             </div>
-            <div class="home-foot-meta">
-              <span>体验精选 · 3 词定向艺术版</span>
-              <button type="button" class="text-action" id="openDemoSmallBtn">小队列演示</button>
+
+            <!-- Primary Luminous Liquid Glass Capsule -->
+            <button type="button" class="glass-hero-cta" id="startQuickBtn">
+              <span class="glass-cta-left">
+                <strong>开始速记</strong>
+                <small>QUICK · 先认识、再熟悉、后检测</small>
+              </span>
+              <span class="glass-cta-arrow" aria-hidden="true">↗</span>
+            </button>
+
+            <!-- Unified Floating Liquid Glass Mode Bar (3 Secondary Scenes) -->
+            <nav class="glass-mode-bar" aria-label="其他学习场景">
+              <button type="button" class="glass-mode-item" id="startDeepBtn">
+                <strong>精学</strong>
+                <span>DEEP</span>
+              </button>
+              <span class="glass-divider" aria-hidden="true"></span>
+              <button type="button" class="glass-mode-item" id="startFlowBtn">
+                <strong>刷词</strong>
+                <span>FLOW</span>
+              </button>
+              <span class="glass-divider" aria-hidden="true"></span>
+              <button type="button" class="glass-mode-item" id="startStoryBtn">
+                <strong>成篇</strong>
+                <span>STORY</span>
+              </button>
+            </nav>
+
+            <div class="home-micro-foot">
+              <span>12 词动态交错队列</span>
+              <button type="button" class="micro-link" id="openDemoSmallBtn">小队列演示</button>
             </div>
           </footer>
         </section>
 
         <!-- =========================================================
              SCREEN 2: AUTOMATIC LEARNING STAGE (QUICK & DEEP)
-             Zero manual stage tabs! Zero engineering jargon!
              ========================================================= -->
         <section
           class="screen screen--study is-hidden"
@@ -129,10 +183,8 @@
           data-phase="exposure"
           aria-label="学习页"
         >
-          <!-- Layer 1: Full-Bleed Semantic Poster Art (COMPLETELY REMOVED in Recall!) -->
           <div class="art-canvas" id="artCanvas" aria-hidden="true"></div>
 
-          <!-- Layer 2: Minimal Calm Top Bar -->
           <header class="study-top">
             <button type="button" class="minimal-btn" id="studyBackBtn" aria-label="暂停并返回首页">
               ←
@@ -148,7 +200,6 @@
             </div>
           </header>
 
-          <!-- Layer 3: Integrated Poster Typography (Word + Meaning + Context directly on canvas!) -->
           <div class="poster-body" id="posterBody">
             <div class="poster-meta-line">
               <span class="poster-cue" id="posterCue"></span>
@@ -158,7 +209,6 @@
               </button>
             </div>
 
-            <!-- Monumental Hero Word + Anchored Calligraphic Underline (for pledge) -->
             <div class="word-anchor-wrap">
               <h2 class="poster-word" id="posterWord">progress</h2>
               <svg
@@ -179,32 +229,24 @@
               </svg>
             </div>
 
-            <!-- Directly Typeset Core Meaning (NO card box! Part of the poster!) -->
             <p class="poster-meaning is-hidden" id="posterMeaning">进步</p>
 
-            <!-- Directly Typeset Short Context (Quick Contact 2 / Deep / Feedback) -->
             <div class="poster-context is-hidden" id="posterContext">
               <p class="context-en" id="contextEn"></p>
               <p class="context-zh is-hidden" id="contextZh"></p>
             </div>
 
-            <!-- Deep Progressive Extra / Leech Mnemonic (Clean hairline, no box pile) -->
             <div class="poster-deep-extra is-hidden" id="posterDeepExtra"></div>
 
-            <!-- Unhinted Recall Gentle Prompt (Neutral stage only) -->
             <p class="recall-quiet-note is-hidden" id="recallQuietNote">回想它的核心中文意思</p>
-
             <p class="audio-fallback" id="audioFallback" aria-live="polite"></p>
           </div>
 
-          <!-- Layer 4: Fixed Bottom One-Handed Thumb Zone -->
           <footer class="thumb-dock" id="thumbDock">
-            <!-- Dock 1: Single Effortless Next (Quick Contact 1 & 2, Deep Exposure) -->
             <div class="dock-group is-hidden" id="dock-next">
               <button type="button" class="dock-primary" id="btnNext">下一个</button>
             </div>
 
-            <!-- Dock 2: Quick Unhinted Recall (2 clear choices: 没想起来 / 想起来了) -->
             <div class="dock-group is-hidden" id="dock-quick-recall">
               <div class="dock-split-2">
                 <button type="button" class="dock-btn dock-btn--miss" id="btnQuickMiss">
@@ -216,7 +258,6 @@
               </div>
             </div>
 
-            <!-- Dock 3: Quick Verify After "想起来了" (Fast continue + 1-tap mistake correction!) -->
             <div class="dock-group is-hidden" id="dock-quick-verify">
               <button type="button" class="dock-primary" id="btnQuickConfirmHit">
                 对了，下一个
@@ -226,17 +267,14 @@
               </button>
             </div>
 
-            <!-- Dock 4: After Miss Feedback (Quick or Deep) -->
             <div class="dock-group is-hidden" id="dock-after-miss">
               <button type="button" class="dock-primary" id="btnAfterMiss">记一下，稍后再测</button>
             </div>
 
-            <!-- Dock 5: Deep Reveal Button (Before rating in Deep Recall) -->
             <div class="dock-group is-hidden" id="dock-deep-reveal">
               <button type="button" class="dock-primary" id="btnDeepReveal">查看释义</button>
             </div>
 
-            <!-- Dock 6: Deep 3-Level Rating (Again / Hard / Good) -->
             <div class="dock-group is-hidden" id="dock-deep-rate">
               <div class="dock-split-3">
                 <button type="button" class="dock-rate dock-rate--again" data-deep-rate="again">
@@ -254,7 +292,6 @@
               </div>
             </div>
 
-            <!-- Dock 7: Peeked Before Recall Guard (Disqualifies independent success) -->
             <div class="dock-group is-hidden" id="dock-peeked">
               <button type="button" class="dock-primary" id="btnAfterPeeked">
                 刚才看过词条，稍后再独立测一次
@@ -262,7 +299,6 @@
             </div>
           </footer>
 
-          <!-- Full Word Entry Drawer (Always accessible; tracks peek if opened during recall!) -->
           <div
             class="modal-sheet is-hidden"
             id="wordDetailSheet"
@@ -286,7 +322,7 @@
         </section>
 
         <!-- =========================================================
-             SCREEN 3: FLOW (Relaxed Poster Browsing — Not Counted as Recall)
+             SCREEN 3: FLOW (Relaxed Poster Browsing — 12 Words)
              ========================================================= -->
         <section
           class="screen screen--study is-hidden"
@@ -307,7 +343,7 @@
 
           <div class="poster-body">
             <div class="poster-meta-line">
-              <span class="poster-cue" id="flowCounter">1 / 3</span>
+              <span class="poster-cue" id="flowCounter">1 / 12</span>
               <button type="button" class="audio-btn" id="flowAudioBtn" aria-label="朗读">
                 <span class="ipa-label" id="flowIpa"></span>
                 <span class="audio-icon" aria-hidden="true">♪</span>
@@ -332,7 +368,7 @@
         </section>
 
         <!-- =========================================================
-             SCREEN 4: STORY (Context Short Story + External AI Prompt)
+             SCREEN 4: STORY
              ========================================================= -->
         <section class="screen screen--story is-hidden" id="screen-story" aria-label="词汇成篇">
           <header class="study-top">
@@ -349,7 +385,7 @@
           </header>
 
           <article class="story-article">
-            <p class="story-kicker">内置原创短文 · 命中近期 3 个核心词</p>
+            <p class="story-kicker">内置原创短文 · 命中近期核心词</p>
             <h2 class="story-title">One Step Forward</h2>
             <div class="story-paragraphs" id="storyBody"></div>
             <p class="story-peek is-hidden" id="storyPeek" aria-live="polite"></p>
@@ -364,7 +400,7 @@
         </section>
 
         <!-- =========================================================
-             SCREEN 5: COMPLETION FEEDBACK (Authentic Separated Summary)
+             SCREEN 5: COMPLETION FEEDBACK
              ========================================================= -->
         <section
           class="screen screen--complete is-hidden"
@@ -407,7 +443,7 @@
           <div class="complete-content">
             <h2 class="complete-headline" id="completeHeadline">这一轮，刚刚好。</h2>
             <p class="complete-sub" id="completeSub">
-              当轮通过代表完成首次独立回忆，系统已安排后续跨日巩固。
+              当前原型运行会话内动态交错策略；跨日 FSRS-6 长期调度将在 R2 正式工程中接入。
             </p>
 
             <div class="summary-rules">
@@ -417,7 +453,7 @@
               </div>
               <div class="summary-metric">
                 <strong id="sumRetry">0</strong>
-                <span>已排入再巩固</span>
+                <span>触发间隔重学</span>
               </div>
               <div class="summary-metric">
                 <strong id="sumDeferred">0</strong>
@@ -439,7 +475,7 @@
         </section>
 
         <!-- =========================================================
-             APPEARANCE & MOTION SHEET (Cleanly Accessible From Home)
+             APPEARANCE & MOTION SHEET
              ========================================================= -->
         <div
           class="modal-sheet is-hidden"
