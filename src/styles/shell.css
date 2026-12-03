@@ -1,0 +1,67 @@
+/* Structural defaults for the product shell. Visual tokens belong to the approved design. */
+:root {
+  font-family: system-ui, sans-serif;
+  line-height: 1.5;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+.app-shell {
+  max-inline-size: 48rem;
+  margin-inline: auto;
+  padding-block: max(1rem, env(safe-area-inset-top)) max(1rem, env(safe-area-inset-bottom));
+  padding-inline: max(1rem, env(safe-area-inset-left), env(safe-area-inset-right));
+  overflow-wrap: anywhere;
+}
+
+.app-nav,
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+}
+
+.app-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 44px;
+}
+
+.app-nav [aria-current='page'] {
+  font-weight: 700;
+}
+
+button,
+input,
+select {
+  max-inline-size: 100%;
+  min-block-size: 44px;
+  font: inherit;
+}
+
+fieldset {
+  min-inline-size: 0;
+  margin-inline: 0;
+}
+
+label {
+  display: block;
+  margin-block: 0.5rem;
+}
+
+label select,
+label input {
+  display: block;
+}
+
+:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}

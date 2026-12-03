@@ -2,7 +2,7 @@
 
 背单词，本来就是一种艺术。
 
-本仓库是星期八号的移动端纯前端 PWA 工程。R2-A 提供核心学习、IndexedDB、备份和双构建的开发调试入口。
+本仓库是星期八号的移动端纯前端 PWA 工程。R2-B 工程骨架提供首页、学习、统计和设置。学习记录保存在本机 IndexedDB。
 
 ## 启动
 
@@ -27,9 +27,10 @@ npm run build:editions
 npm run preview -- --outDir dist/editions/free
 ```
 
-双构建产物为 `dist/editions/free` 和 `dist/editions/full`。在生产预览 [127.0.0.1:4173](http://127.0.0.1:4173) 等待离线就绪，再模拟断网、普通刷新并继续上次会话。不同端口拥有独立的 IndexedDB，可通过调试页的备份 JSON 迁移。
+双构建产物为 `dist/editions/free` 和 `dist/editions/full`。在生产预览 [127.0.0.1:4173](http://127.0.0.1:4173) 等待离线就绪，再模拟断网、普通刷新并继续上次会话。不同端口拥有独立的 IndexedDB，可在设置页导出或合并备份 JSON。
 
-- [R2-A 交接](docs/R2_A_HANDOFF.md)
+- [R2-B 工程交付](docs/R2_B_HANDOFF.md)
+- [R2-A 最终收口](docs/R2_A_FINAL_CLOSURE.md)
 - [产品需求](docs/PRD.md)
 - [工程架构](docs/ARCHITECTURE.md)
 - [R0 交接](docs/R0_HANDOFF.md)

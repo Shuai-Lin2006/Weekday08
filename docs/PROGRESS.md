@@ -34,3 +34,8 @@
 
 - 完成速记状态机、FSRS 首胜、尾部队列以及备份迁移复验，修复时钟回拨后「已会」记录无法恢复的问题。
 - 原 TC-01 至 TC-12 正文未能恢复。替代映射和现存交互差异见 [验收矩阵](R2_A_ACCEPTANCE_MATRIX.md)，待产品负责人确认。R2-A 正式验收仍开放。
+
+## R2-B 工程骨架 · 2026-12-03
+
+- 基于 `e76de78` 创建 `checkpoint/r2b-start` 和 `r2b/product-foundation`，保留原型和工作区已有改动。
+- 已接入四页、学习状态、备份、统计与 PWA。R2-A 替代映射及 D1–D3 待确认，正式视觉待集成。见 [R2-A 收口](R2_A_FINAL_CLOSURE.md) 与 [R2-B 交付](R2_B_HANDOFF.md)。
