@@ -2,6 +2,7 @@ import { sessionView } from '../../core/session/session';
 import type { Mode, SessionAction, SessionSnapshot } from '../../core/session/types';
 import type { LearningRepository } from '../../data/learningRepository';
 import { choiceLabels, type createCatalog } from '../../data/lexicon/catalog';
+import { editorialArt, type ArtworkId } from './editorialAssets';
 import type { Bilingual } from '../../data/lexicon/types';
 
 export type StudyCatalog = ReturnType<typeof createCatalog>;
@@ -12,7 +13,13 @@ export type StudyContent =
   | { kind: 'missing' }
   | { kind: 'recall'; headword: string }
   | { kind: 'objective'; headword: string; options: readonly { optionId: string; label: string }[] }
-  | { kind: 'revealed'; headword: string; meaning: string; context: readonly Bilingual[] };
+  | {
+      kind: 'revealed';
+      headword: string;
+      meaning: string;
+      context: readonly Bilingual[];
+      artwork?: ArtworkId;
+    };
 
 export function projectStudyContent(
   catalog: StudyCatalog,
@@ -47,7 +54,13 @@ export function projectStudyContent(
         : step.phase === 'contact' && step.exposureNumber > 1
           ? [sense.basicExample]
           : [];
-  return { kind: 'revealed', headword, meaning: sense.coreMeaningZh, context };
+  return {
+    kind: 'revealed',
+    headword,
+    meaning: sense.coreMeaningZh,
+    context,
+    artwork: editorialArt(sense),
+  };
 }
 
 export function dispatchStudy(

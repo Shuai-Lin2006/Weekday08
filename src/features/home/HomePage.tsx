@@ -1,106 +1,100 @@
-import { useCallback, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
+import { MGE_CONFIG } from '../../core/memory/config';
 import { studyHref } from '../../app/routes';
-import type { Minutes, Mode } from '../../core/session/types';
 import type { LearningRepository } from '../../data/learningRepository';
-import type { LearningPath } from '../../data/lexicon/types';
-import { useLocalQuery } from '../../data/useLocalQuery';
+import type { StudyPreferences } from '../../data/studyPreferences';
+import { coverPhoto } from '../study/editorialAssets';
 import type { StudyCatalog } from '../study/studyFlow';
 
 export function HomePage({
   repository,
   catalog,
+  preferences,
+  configured,
 }: {
   repository: LearningRepository;
   catalog: StudyCatalog;
+  preferences: StudyPreferences;
+  configured: boolean;
 }) {
-  const [bookId, setBookId] = useState(catalog.books[0]?.bookId ?? '');
-  const [path, setPath] = useState<LearningPath>('full');
-  const [minutes, setMinutes] = useState<Minutes>(5);
-  const [busy, setBusy] = useState(false);
-  const [error, setError] = useState('');
-  const starting = useRef(false);
-  const activeQuery = useCallback(() => repository.recentActive(), [repository]);
-  const active = useLocalQuery(activeQuery);
+  const [failure, setFailure] = useState(false);
+  const [retry, setRetry] = useState(0);
 
-  async function start(mode: Mode) {
-    if (starting.current) return;
-    starting.current = true;
-    setBusy(true);
-    setError('');
-    try {
-      const now = Date.now();
-      const session = await repository.start({
-        id: crypto.randomUUID(),
-        now,
-        utcOffsetMinutes: -new Date(now).getTimezoneOffset(),
-        seed: crypto.getRandomValues(new Uint32Array(1))[0]!,
-        mode,
-        minutes,
-        candidates: catalog.candidates(bookId, path),
-      });
-      window.location.hash = studyHref(session.id);
-    } catch {
-      setError('暂时无法开始学习，请重试。');
-    } finally {
-      starting.current = false;
-      setBusy(false);
+  useEffect(() => {
+    let cancelled = false;
+    async function enterStudy() {
+      try {
+        const now = Date.now();
+        const { mode, path, bookId } = preferences;
+        // For a pre-R2-C snapshot, prefer the selected book and otherwise find the book it belongs to.
+        const recent = configured ? undefined : await repository.recentActive();
+        const prior =
+          recent && now - recent.updatedAt < MGE_CONFIG.sessionTtlMs ? recent : undefined;
+        if (cancelled) return;
+        const selected = catalog.books.find((book) => book.bookId === bookId);
+        const inferred =
+          prior && !prior.bookContext && prior.items.length
+            ? [selected, ...catalog.books].find((book) => {
+                if (!book) return false;
+                const senseIds = new Set(
+                  catalog.candidates(book.bookId, path).map(({ senseId }) => senseId),
+                );
+                return prior.items.every(({ senseId }) => senseIds.has(senseId));
+              })
+            : undefined;
+        const scopedBook = prior?.bookContext
+          ? catalog.books.find((book) => book.bookId === prior.bookContext?.bookId)
+          : undefined;
+        const activeBook = scopedBook ?? inferred ?? selected;
+        const activePath = (scopedBook && prior?.bookContext?.path) || path;
+        const activeMode = (scopedBook && prior?.mode) || mode;
+        if (!activeBook) throw new Error('No study book');
+        const session = await repository.start({
+          id: crypto.randomUUID(),
+          now,
+          utcOffsetMinutes: -new Date(now).getTimezoneOffset(),
+          seed: crypto.getRandomValues(new Uint32Array(1))[0]!,
+          mode: activeMode,
+          minutes: 5,
+          candidates: catalog.candidates(activeBook.bookId, activePath),
+          bookContext: { bookId: activeBook.bookId, path: activePath },
+          resumeExisting: true,
+          acceptLegacyMode: !configured,
+        });
+        if (!cancelled) window.location.replace(studyHref(session.id));
+      } catch {
+        if (!cancelled) setFailure(true);
+      }
     }
-  }
+    void enterStudy();
+    return () => {
+      cancelled = true;
+    };
+  }, [repository, catalog, preferences, configured, retry]);
 
   return (
-    <>
-      <h1>星期八号</h1>
-      <p>背单词，本来就是一种艺术。</p>
-      {active.status === 'ready' && active.value && (
-        <p>
-          <a href={studyHref(active.value.id)}>继续上次学习</a>
-        </p>
-      )}
-      {active.status === 'error' && <p role="alert">无法读取上次会话。</p>}
-      <fieldset disabled={busy}>
-        <legend>开始学习</legend>
-        <label>
-          词包
-          <select value={bookId} onChange={(event) => setBookId(event.currentTarget.value)}>
-            {catalog.books.map((book) => (
-              <option key={book.bookId} value={book.bookId}>
-                {book.title}
-              </option>
-            ))}
-          </select>
-        </label>
-        <label>
-          学习路径
-          <select
-            value={path}
-            onChange={(event) => setPath(event.currentTarget.value as LearningPath)}
-          >
-            <option value="full">完整学习</option>
-            <option value="core_first">核心优先</option>
-            <option value="foundation_boost">基础补强</option>
-          </select>
-        </label>
-        <label>
-          时长
-          <select
-            value={minutes}
-            onChange={(event) => setMinutes(Number(event.currentTarget.value) as Minutes)}
-          >
-            <option value={2}>2 分钟</option>
-            <option value={5}>5 分钟</option>
-            <option value={15}>15 分钟</option>
-          </select>
-        </label>
-        <div className="actions">
-          <button type="button" disabled={!bookId} onClick={() => void start('quick')}>
-            开始速记
-          </button>
-          <button type="button" disabled={!bookId} onClick={() => void start('deep')}>
-            开始精学
-          </button>
-        </div>
-        {error && <p role="alert">{error}</p>}
-      </fieldset>
-    </>
+    <section className="entry-cover">
+      <img src={coverPhoto} alt="" aria-hidden="true" />
+      <div className="entry-title">
+        <span lang="en">DAY 08</span>
+        <h1>星期八号</h1>
+        {failure ? (
+          <>
+            <p role="alert">暂时无法打开学习记录。</p>
+            <button
+              type="button"
+              onClick={() => {
+                setFailure(false);
+                setRetry((n) => n + 1);
+              }}
+            >
+              重试
+            </button>
+          </>
+        ) : (
+          <p role="status">正在打开学习…</p>
+        )}
+      </div>
+    </section>
   );
 }

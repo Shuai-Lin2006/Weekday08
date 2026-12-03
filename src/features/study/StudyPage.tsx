@@ -1,8 +1,12 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
-import { studyHref } from '../../app/routes';
+import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
 import { sessionView } from '../../core/session/session';
 import type { SessionAction, SessionSnapshot } from '../../core/session/types';
 import { SessionConflictError, type LearningRepository } from '../../data/learningRepository';
+import type { StoredSession } from '../../data/learningDb';
+import type { StudyPreferences } from '../../data/studyPreferences';
+import { BookCoverage, useBookCoverage } from './BookCoverage';
+import { LocalPronunciation } from './LocalPronunciation';
+import { EditorialAccent, EditorialScene } from './EditorialScene';
 import { useLocalQuery } from '../../data/useLocalQuery';
 import { dispatchStudy, projectStudyContent, type StudyCatalog, type StudyView } from './studyFlow';
 
@@ -13,44 +17,87 @@ export function StudyStep({
   catalog,
   mode,
   onAction,
+  header,
+  theme = 'art',
+  motion = 'standard',
 }: {
   step: ActiveStep;
   catalog: StudyCatalog;
   mode: SessionSnapshot['mode'];
   onAction: (action: SessionAction) => void;
+  header?: ReactNode;
+  theme?: StudyPreferences['theme'];
+  motion?: StudyPreferences['motion'];
 }) {
   const content = projectStudyContent(catalog, step, mode);
   const { attemptId, phase } = step;
+  const art = content.kind === 'revealed' && theme !== 'focus' ? content.artwork : undefined;
   if (content.kind === 'missing')
-    return <p role="status">当前词包缺少此义项，可返回首页开始新会话。</p>;
+    return (
+      <section className="study-poster neutral-page">
+        {header}
+        <p role="status">当前词书缺少此义项。</p>
+      </section>
+    );
   const grades =
     mode === 'quick' ? (['again', 'good'] as const) : (['again', 'hard', 'good'] as const);
   return (
-    <section aria-labelledby="study-word">
-      <h2 id="study-word" lang="en">
-        {content.headword}
-      </h2>
-      {content.kind === 'revealed' && (
-        <div data-study-answer>
-          <p>{content.meaning}</p>
-          {content.context.map((pair) => (
-            <p key={pair.en}>
-              <span lang="en">{pair.en}</span>
-              <br />
-              {pair.zh}
-            </p>
-          ))}
-        </div>
+    <section
+      className="study-poster"
+      aria-labelledby="study-word"
+      data-surface={art ?? (content.kind === 'revealed' ? 'paper' : 'recall')}
+    >
+      {art && (
+        <EditorialScene
+          key={art}
+          id={art}
+          motion={motion}
+          showcase={phase === 'contact' && step.exposureNumber === 1}
+        />
       )}
-      <div className="actions">
-        {(phase === 'contact' || phase === 'remediation' || phase === 'peeked') && (
-          <button type="button" onClick={() => onAction({ type: 'continue', attemptId })}>
-            继续
-          </button>
+      <div className="editorial-header">{header}</div>
+      <div className="poster-composition">
+        {(content.kind === 'objective' || content.kind === 'recall') && (
+          <p className="recall-cue">
+            {content.kind === 'recall' ? '回想它的核心中文意思' : '选择它的核心中文意思'}
+          </p>
         )}
+        {content.kind === 'revealed' && <LocalPronunciation headword={content.headword} />}
+        <h2
+          id="study-word"
+          className="art-hero-word"
+          data-long={content.headword.length >= 11 ? 'true' : undefined}
+          lang="en"
+        >
+          {content.headword}
+        </h2>
+        {art && <EditorialAccent id={art} motion={motion} />}
+        {content.kind === 'revealed' && (
+          <div data-study-answer>
+            <p className="art-meaning">{content.meaning}</p>
+            {content.context.map((pair) => (
+              <p key={pair.en} className="art-context">
+                <span lang="en">{pair.en}</span>
+                <br />
+                {pair.zh}
+              </p>
+            ))}
+          </div>
+        )}
+      </div>
+      <div className="poster-control-dock actions">
         {phase === 'contact' && (
           <button type="button" onClick={() => onAction({ type: 'known', attemptId })}>
             已会
+          </button>
+        )}
+        {(phase === 'contact' || phase === 'remediation' || phase === 'peeked') && (
+          <button
+            type="button"
+            className="primary-action"
+            onClick={() => onAction({ type: 'continue', attemptId })}
+          >
+            下一步
           </button>
         )}
         {(phase === 'recall' || (phase === 'verify' && step.evidence?.kind === 'subjective')) &&
@@ -86,7 +133,11 @@ export function StudyStep({
           </button>
         )}
         {phase === 'verify' && (
-          <button type="button" onClick={() => onAction({ type: 'confirm', attemptId })}>
+          <button
+            type="button"
+            className="primary-action"
+            onClick={() => onAction({ type: 'confirm', attemptId })}
+          >
             确认结果
           </button>
         )}
@@ -100,11 +151,13 @@ function ActiveStudy({
   readAt,
   repository,
   catalog,
+  preferences,
 }: {
-  snapshot: SessionSnapshot;
+  snapshot: StoredSession;
   readAt: number;
   repository: LearningRepository;
   catalog: StudyCatalog;
+  preferences: StudyPreferences;
 }) {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
@@ -148,45 +201,86 @@ function ActiveStudy({
     return () => clearTimeout(timer);
   }, [error, send, wakeAt]);
 
+  const book = catalog.books.find(
+    (book) => book.bookId === (snapshot.bookContext?.bookId ?? preferences.bookId),
+  );
+  const coverage = useBookCoverage(repository, catalog, book);
+  const header = (
+    <div className="poster-top-bar">
+      {book && <BookCoverage title={book.title} data={coverage} />}
+      {view.kind !== 'finished' && (
+        <button className="editorial-pill" type="button" onClick={() => void send({ type: 'end' })}>
+          结束本轮
+        </button>
+      )}
+    </div>
+  );
+
   if (view.kind === 'finished') {
     return (
-      <section aria-label="会话小结">
-        <p role="status">{view.reason === 'expired' ? '这次会话已过期。' : '本次学习已结束。'}</p>
-        <p>已确认 {snapshot.totalReviews} 次回忆。</p>
-        <a href="#/">返回首页</a>
+      <section className="study-poster neutral-page" aria-label="会话小结">
+        {header}
+        <div className="poster-composition">
+          <p role="status">
+            {view.reason === 'expired'
+              ? '这次会话已过期。'
+              : snapshot.items.length
+                ? '本轮学习已结束。'
+                : '当前词书暂时没有可学习的词。'}
+          </p>
+          {snapshot.items.length > 0 && <p>本轮确认回忆 {snapshot.totalReviews} 次</p>}
+        </div>
+        <div className="poster-control-dock actions">
+          {(snapshot.items.length > 0 || view.reason === 'expired') && (
+            <a className="editorial-pill" href="#/">
+              继续下一轮
+            </a>
+          )}
+          <a className="editorial-pill" href="#/settings">
+            学习设置
+          </a>
+        </div>
       </section>
     );
   }
   return (
-    <>
-      <fieldset disabled={busy}>
-        <legend>{snapshot.mode === 'quick' ? '速记' : '精学'}</legend>
-        {view.kind === 'step' && (
-          <StudyStep
-            step={view}
-            catalog={catalog}
-            mode={snapshot.mode}
-            onAction={(action) => void send(action)}
-          />
-        )}
-        {view.kind === 'wait' && <p role="status">稍作休息，下一步将在间隔结束后出现。</p>}
-        {view.kind === 'ready' && <p role="status">正在准备下一步…</p>}
-        {error && <p role="alert">{error}</p>}
-        {error && wakeAt !== null && (
-          <button type="button" onClick={() => void send({ type: 'advance' })}>
-            重试
-          </button>
-        )}
-        <div className="actions">
-          <button type="button" onClick={() => void send({ type: 'end' })}>
-            结束会话
-          </button>
-        </div>
-      </fieldset>
-      <p>
-        <a href="#/">返回首页，保留进度</a>
-      </p>
-    </>
+    <fieldset disabled={busy} className="study-field">
+      <legend className="sr-only">{snapshot.mode === 'quick' ? '速记' : '精学'}</legend>
+      {view.kind === 'step' ? (
+        <StudyStep
+          step={view}
+          catalog={catalog}
+          mode={snapshot.mode}
+          header={header}
+          theme={preferences.theme}
+          motion={preferences.motion}
+          onAction={(action) => void send(action)}
+        />
+      ) : (
+        <section className="study-poster neutral-page">
+          {header}
+          <div className="poster-composition">
+            <p role="status">
+              {view.kind === 'wait' ? '稍作休息，下一步即将出现。' : '正在准备下一步…'}
+            </p>
+            {error && (
+              <button
+                className="editorial-pill"
+                type="button"
+                onClick={() => void send({ type: 'advance' })}
+              >
+                重试
+              </button>
+            )}
+          </div>
+        </section>
+      )}
+      {error && (
+        <p className="study-error" role="alert">
+          {error}
+        </p>
+      )}
+    </fieldset>
   );
 }
 
@@ -194,38 +288,35 @@ export function StudyPage({
   sessionId,
   repository,
   catalog,
+  preferences,
 }: {
-  sessionId?: string;
+  sessionId: string;
   repository: LearningRepository;
   catalog: StudyCatalog;
+  preferences: StudyPreferences;
 }) {
   const query = useCallback(async () => {
-    const snapshot = sessionId ? await repository.load(sessionId) : await repository.recentActive();
+    const snapshot = await repository.load(sessionId);
     return { snapshot, readAt: Date.now() };
   }, [repository, sessionId]);
   const result = useLocalQuery(query);
   return (
     <>
-      <h1>学习</h1>
+      <h1 className="sr-only">背诵</h1>
       {result.status === 'loading' && <p role="status">读取会话…</p>}
       {result.status === 'error' && <p role="alert">无法打开会话。</p>}
       {result.status === 'ready' &&
         (result.value.snapshot ? (
-          sessionId ? (
-            <ActiveStudy
-              snapshot={result.value.snapshot}
-              readAt={result.value.readAt}
-              repository={repository}
-              catalog={catalog}
-            />
-          ) : (
-            <p>
-              <a href={studyHref(result.value.snapshot.id)}>继续上次学习</a>
-            </p>
-          )
+          <ActiveStudy
+            snapshot={result.value.snapshot}
+            readAt={result.value.readAt}
+            repository={repository}
+            catalog={catalog}
+            preferences={preferences}
+          />
         ) : (
           <p>
-            暂无可继续的会话。<a href="#/">前往首页</a>
+            找不到这次学习。<a href="#/">打开背诵</a>
           </p>
         ))}
     </>

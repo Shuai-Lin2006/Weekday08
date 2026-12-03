@@ -39,3 +39,8 @@
 
 - 基于 `e76de78` 创建 `checkpoint/r2b-start` 和 `r2b/product-foundation`，保留原型和工作区已有改动。
 - 已接入四页、学习状态、备份、统计与 PWA。R2-A 替代映射及 D1–D3 待确认，正式视觉待集成。见 [R2-A 收口](R2_A_FINAL_CLOSURE.md) 与 [R2-B 交付](R2_B_HANDOFF.md)。
+
+## R2-C 视觉与业务整合 · 2026-12-03
+
+- 已接入 Antigravity 编辑式摄影与排印、直达真实会话、设置及词书覆盖进度。继续使用已验证的 FSRS-6、Dexie v2 与备份。
+- R2-C 工程验证、真实浏览器结果及发布边界见 [R2-C 交接](R2_C_HANDOFF.md)。

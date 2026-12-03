@@ -36,13 +36,13 @@ export default defineConfig(({ mode }) => {
           id: '/',
           name: '星期八号',
           short_name: '星期八号',
-          description: '词汇学习技术原型',
+          description: '离线英语词汇学习',
           lang: 'zh-CN',
           start_url: '/',
           scope: '/',
           display: 'standalone',
-          background_color: '#f5f3eb',
-          theme_color: '#f5f3eb',
+          background_color: '#121418',
+          theme_color: '#121418',
           icons: [
             { src: '/icons/icon-192.png', sizes: '192x192', type: 'image/png', purpose: 'any' },
             {
@@ -54,7 +54,7 @@ export default defineConfig(({ mode }) => {
           ],
         },
         workbox: {
-          globPatterns: ['**/*.{html,js,css}'],
+          globPatterns: ['**/*.{html,js,css,jpg}'],
           cleanupOutdatedCaches: true,
           skipWaiting: false,
           clientsClaim: false,

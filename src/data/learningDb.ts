@@ -1,6 +1,7 @@
 import type { EntityTable } from 'dexie';
 import { newProgress, type ReviewLog, type SenseProgress } from '../core/memory/progress';
 import type { SessionSnapshot } from '../core/session/types';
+import type { LearningPath } from './lexicon/types';
 import { StudyDb, type StudyRecord } from './studyDb';
 
 const r0Ids = new Set(['pledge', 'obstacle', 'achieve', 'maintain', 'progress']);
@@ -19,10 +20,13 @@ export function legacyProgress(record: StudyRecord): SenseProgress | undefined {
     : undefined;
 }
 
+export type BookContext = { bookId: string; path: LearningPath };
+export type StoredSession = SessionSnapshot & { bookContext?: BookContext };
+
 export class LearningDb extends StudyDb {
   senseProgress!: EntityTable<SenseProgress, 'senseId'>;
   reviewLogs!: EntityTable<ReviewLog, 'id'>;
-  sessionSnapshots!: EntityTable<SessionSnapshot, 'id'>;
+  sessionSnapshots!: EntityTable<StoredSession, 'id'>;
 
   constructor(name?: string, onStorageEvent?: (event: 'blocked' | 'versionchange') => void) {
     super(name);

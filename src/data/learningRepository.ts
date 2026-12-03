@@ -1,10 +1,14 @@
+import { MGE_CONFIG } from '../core/memory/config';
 import { applyReview, makeReviewLog, markContact, newProgress } from '../core/memory/progress';
 import { createSession, transition } from '../core/session/session';
-import type { Candidate, SessionCommand, SessionSnapshot } from '../core/session/types';
-import { LearningDb } from './learningDb';
+import type { Candidate, SessionCommand } from '../core/session/types';
+import { LearningDb, type BookContext, type StoredSession } from './learningDb';
 
 type StartOptions = Omit<Parameters<typeof createSession>[0], 'candidates'> & {
   candidates: readonly Omit<Candidate, 'progress'>[];
+  bookContext?: BookContext;
+  resumeExisting?: boolean;
+  acceptLegacyMode?: boolean;
 };
 
 export class SessionConflictError extends Error {
@@ -19,7 +23,7 @@ export class SessionConflictError extends Error {
 export class LearningRepository {
   constructor(readonly db: LearningDb) {}
 
-  async start(options: StartOptions): Promise<SessionSnapshot> {
+  async start(options: StartOptions): Promise<StoredSession> {
     if (
       !/^[\w.:-]{1,120}$/.test(options.id) ||
       !Number.isSafeInteger(options.now) ||
@@ -32,6 +36,40 @@ export class LearningRepository {
     }
     const { db } = this;
     return db.transaction('rw', db.senseProgress, db.sessionSnapshots, async () => {
+      const { bookContext, resumeExisting, acceptLegacyMode, ...sessionOptions } = options;
+      if (resumeExisting && bookContext) {
+        const eligible = new Set(options.candidates.map(({ senseId }) => senseId));
+        const resume = await db.sessionSnapshots
+          .orderBy('updatedAt')
+          .reverse()
+          .filter((saved) => {
+            if (
+              saved.status !== 'active' ||
+              options.now - saved.updatedAt >= MGE_CONFIG.sessionTtlMs
+            )
+              return false;
+            if (saved.bookContext) {
+              return (
+                saved.mode === options.mode &&
+                saved.bookContext.bookId === bookContext.bookId &&
+                saved.bookContext.path === bookContext.path
+              );
+            }
+            return (
+              saved.items.length > 0 &&
+              (acceptLegacyMode || saved.mode === options.mode) &&
+              saved.items.every(({ senseId }) => eligible.has(senseId))
+            );
+          })
+          .first();
+        if (resume) {
+          if (resume.bookContext) return resume;
+          const scoped = { ...resume, bookContext };
+          await db.sessionSnapshots.put(scoped);
+          return scoped;
+        }
+      }
+
       const ids = Array.from(
         new Set(
           options.candidates.flatMap((candidate) =>
@@ -51,7 +89,10 @@ export class LearningRepository {
             (progress.get(requiresDepthOf.senseId)?.depthStage ?? 0) >= requiresDepthOf.stage,
         )
         .map((candidate) => ({ ...candidate, progress: progress.get(candidate.senseId) }));
-      const snapshot = createSession({ ...options, candidates });
+      const snapshot: StoredSession = {
+        ...createSession({ ...sessionOptions, candidates }),
+        bookContext,
+      };
       await db.sessionSnapshots.add(snapshot);
       return snapshot;
     });
@@ -69,7 +110,7 @@ export class LearningRepository {
       .first();
   }
 
-  async dispatch(id: string, command: SessionCommand): Promise<SessionSnapshot> {
+  async dispatch(id: string, command: SessionCommand): Promise<StoredSession> {
     const { db } = this;
     return db.transaction('rw', db.sessionSnapshots, db.senseProgress, db.reviewLogs, async () => {
       const current = await db.sessionSnapshots.get(id);
@@ -77,7 +118,8 @@ export class LearningRepository {
       const result = transition(current, command);
       if (!result) return current;
 
-      const { snapshot, effect } = result;
+      const { effect } = result;
+      const snapshot: StoredSession = { ...result.snapshot, bookContext: current.bookContext };
       if (effect) {
         const previous =
           (await db.senseProgress.get(effect.senseId)) ?? newProgress(effect.senseId);

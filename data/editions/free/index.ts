@@ -3,6 +3,7 @@ import { book, contentVersion, word } from '../fixtures';
 
 export const pledge = word('pledge', [
   {
+    visualRefs: [{ kind: 'editorial', resourceId: 'ink' }],
     pos: 'v.',
     coreMeaningZh: '郑重承诺',
     primaryCollocation: { en: 'pledge support', zh: '承诺给予支持' },
@@ -12,6 +13,7 @@ export const pledge = word('pledge', [
 ]);
 export const obstacle = word('obstacle', [
   {
+    visualRefs: [{ kind: 'editorial', resourceId: 'concrete' }],
     pos: 'n.',
     coreMeaningZh: '障碍',
     primaryCollocation: { en: 'remove an obstacle', zh: '移除一个障碍' },
@@ -45,6 +47,7 @@ export const maintain = word('maintain', [
 ]);
 export const progress = word('progress', [
   {
+    visualRefs: [{ kind: 'editorial', resourceId: 'stairwell' }],
     pos: 'n.',
     coreMeaningZh: '进展',
     primaryCollocation: { en: 'make steady progress', zh: '取得稳定进展' },
@@ -57,6 +60,7 @@ export const progress = word('progress', [
 ]);
 export const rain = word('rain', [
   {
+    visualRefs: [{ kind: 'editorial', resourceId: 'glass' }],
     pos: 'n.',
     coreMeaningZh: '雨',
     primaryCollocation: { en: 'heavy rain', zh: '大雨' },
@@ -66,6 +70,7 @@ export const rain = word('rain', [
 ]);
 export const sunlight = word('sunlight', [
   {
+    visualRefs: [{ kind: 'editorial', resourceId: 'forest' }],
     pos: 'n.',
     coreMeaningZh: '阳光',
     primaryCollocation: { en: 'direct sunlight', zh: '直射阳光' },
@@ -75,6 +80,7 @@ export const sunlight = word('sunlight', [
 ]);
 export const bloom = word('bloom', [
   {
+    visualRefs: [{ kind: 'editorial', resourceId: 'botanical' }],
     pos: 'v.',
     coreMeaningZh: '开花',
     primaryCollocation: { en: 'bloom in spring', zh: '在春天开花' },

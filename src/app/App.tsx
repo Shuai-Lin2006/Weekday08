@@ -1,4 +1,9 @@
-import { useEffect, useRef, useSyncExternalStore } from 'react';
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
+import {
+  readStudyPreferences,
+  saveStudyPreferences,
+  type StudyPreferences,
+} from '../data/studyPreferences';
 import type { LearningRepository } from '../data/learningRepository';
 import { HomePage } from '../features/home/HomePage';
 import { StatsPage } from '../features/stats/StatsPage';
@@ -10,8 +15,7 @@ import { PwaStatus } from './PwaStatus';
 import { usePwa } from './usePwa';
 
 const navigation = [
-  ['home', '#/', '首页'],
-  ['study', '#/study', '学习'],
+  ['study', '#/', '背诵'],
   ['stats', '#/stats', '统计'],
   ['settings', '#/settings', '设置'],
 ] as const;
@@ -35,6 +39,13 @@ export function App({
   const hash = useSyncExternalStore(watchHash, currentHash);
   const route = parseRoute(hash);
   const main = useRef<HTMLElement>(null);
+  const [preferences, setPreferences] = useState(() => readStudyPreferences(catalog.books));
+  const [preferencesError, setPreferencesError] = useState(false);
+  function changePreferences(value: StudyPreferences) {
+    setPreferences({ value, configured: true });
+    setPreferencesError(!saveStudyPreferences(value));
+  }
+  const studyEntry = route.page === 'home' || (route.page === 'study' && !route.sessionId);
   const pwa = usePwa(import.meta.env.PROD);
 
   useEffect(() => {
@@ -42,27 +53,60 @@ export function App({
   }, [hash]);
 
   return (
-    <div className="app-shell">
+    <div
+      className="app-shell"
+      data-theme={preferences.value.theme}
+      data-motion={preferences.value.motion}
+    >
       <nav className="app-nav" aria-label="主导航">
         {navigation.map(([page, href, label]) => (
-          <a key={page} href={href} aria-current={route.page === page ? 'page' : undefined}>
+          <a
+            key={page}
+            href={href}
+            aria-current={
+              route.page === page || (page === 'study' && studyEntry) ? 'page' : undefined
+            }
+          >
             {label}
           </a>
         ))}
       </nav>
       {route.page !== 'settings' && <PwaStatus cache={pwa.cache} />}
-      <main ref={main} tabIndex={-1}>
-        {route.page === 'home' && <HomePage repository={repository} catalog={catalog} />}
-        {route.page === 'study' && (
+      <main
+        ref={main}
+        tabIndex={-1}
+        className={
+          route.page === 'settings' || route.page === 'stats' ? 'editorial-paper' : undefined
+        }
+      >
+        {studyEntry && (
+          <HomePage
+            repository={repository}
+            catalog={catalog}
+            preferences={preferences.value}
+            configured={preferences.configured}
+          />
+        )}
+        {route.page === 'study' && route.sessionId && (
           <StudyPage
             key={route.sessionId ?? 'latest'}
             sessionId={route.sessionId}
             repository={repository}
             catalog={catalog}
+            preferences={preferences.value}
           />
         )}
         {route.page === 'stats' && <StatsPage repository={repository} />}
-        {route.page === 'settings' && <SettingsPage repository={repository} pwa={pwa} />}
+        {route.page === 'settings' && (
+          <SettingsPage
+            repository={repository}
+            pwa={pwa}
+            books={catalog.books}
+            preferences={preferences.value}
+            preferencesError={preferencesError}
+            onPreferences={changePreferences}
+          />
+        )}
         {route.page === 'missing' && (
           <>
             <h1>页面不存在</h1>

@@ -1,6 +1,8 @@
 import { useRef, useState } from 'react';
 import type { PwaState } from '../../app/usePwa';
 import { exportBackup, importBackup } from '../../data/backup';
+import type { ExamBook } from '../../data/lexicon/types';
+import type { StudyPreferences } from '../../data/studyPreferences';
 import type { LearningRepository } from '../../data/learningRepository';
 
 function downloadBackup(json: string) {
@@ -23,9 +25,17 @@ const cacheMessage = {
 export function SettingsPage({
   repository,
   pwa,
+  books,
+  preferences,
+  preferencesError,
+  onPreferences,
 }: {
   repository: LearningRepository;
   pwa: PwaState;
+  books: readonly ExamBook[];
+  preferences: StudyPreferences;
+  preferencesError: boolean;
+  onPreferences: (value: StudyPreferences) => void;
 }) {
   const [file, setFile] = useState<File>();
   const [message, setMessage] = useState<{ text: string; error?: boolean }>();
@@ -69,6 +79,91 @@ export function SettingsPage({
   return (
     <>
       <h1>设置</h1>
+      <fieldset>
+        <legend>背诵</legend>
+        <label>
+          词书
+          <select
+            value={preferences.bookId}
+            onChange={(event) =>
+              onPreferences({ ...preferences, bookId: event.currentTarget.value })
+            }
+          >
+            {books.map(({ bookId, title }) => (
+              <option key={bookId} value={bookId}>
+                {title}
+              </option>
+            ))}
+          </select>
+        </label>
+        <label>
+          学习方式
+          <select
+            value={preferences.mode}
+            onChange={(event) =>
+              onPreferences({
+                ...preferences,
+                mode: event.currentTarget.value as StudyPreferences['mode'],
+              })
+            }
+          >
+            <option value="quick">速记</option>
+            <option value="deep">精学</option>
+          </select>
+        </label>
+        <label>
+          学习路径
+          <select
+            value={preferences.path}
+            onChange={(event) =>
+              onPreferences({
+                ...preferences,
+                path: event.currentTarget.value as StudyPreferences['path'],
+              })
+            }
+          >
+            <option value="full">完整学习</option>
+            <option value="core_first">核心优先</option>
+            <option value="foundation_boost">基础补强</option>
+          </select>
+        </label>
+        <p>下次打开背诵时使用这些设置。</p>
+      </fieldset>
+      <fieldset>
+        <legend>外观</legend>
+        <label>
+          显示模式
+          <select
+            value={preferences.theme}
+            onChange={(event) =>
+              onPreferences({
+                ...preferences,
+                theme: event.currentTarget.value as StudyPreferences['theme'],
+              })
+            }
+          >
+            <option value="art">艺术</option>
+            <option value="focus">专注</option>
+            <option value="night">夜间</option>
+          </select>
+        </label>
+        <label>
+          环境动效
+          <select
+            value={preferences.motion}
+            onChange={(event) =>
+              onPreferences({
+                ...preferences,
+                motion: event.currentTarget.value as StudyPreferences['motion'],
+              })
+            }
+          >
+            <option value="standard">开启</option>
+            <option value="static">静态</option>
+          </select>
+        </label>
+      </fieldset>
+      {preferencesError && <p role="alert">设备暂时无法保存设置，本次打开期间仍会使用这些选择。</p>}
       <fieldset disabled={busy}>
         <legend>学习备份</legend>
         <p>导入会合并学习记录，当前会话保留在本机。</p>

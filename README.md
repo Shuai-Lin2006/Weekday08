@@ -2,7 +2,7 @@
 
 背单词，本来就是一种艺术。
 
-本仓库是星期八号的移动端纯前端 PWA 工程。R2-B 工程骨架提供首页、学习、统计和设置。学习记录保存在本机 IndexedDB。
+本仓库是星期八号的移动端纯前端 PWA 工程。R2-C 接入编辑式摄影、真实背诵、词书覆盖、统计和设置。打开应用即开始或继续背诵，学习记录保存在本机 IndexedDB。
 
 ## 启动
 
@@ -29,6 +29,7 @@ npm run preview -- --outDir dist/editions/free
 
 双构建产物为 `dist/editions/free` 和 `dist/editions/full`。在生产预览 [127.0.0.1:4173](http://127.0.0.1:4173) 等待离线就绪，再模拟断网、普通刷新并继续上次会话。不同端口拥有独立的 IndexedDB，可在设置页导出或合并备份 JSON。
 
+- [R2-C 整合交付](docs/R2_C_HANDOFF.md)
 - [R2-B 工程交付](docs/R2_B_HANDOFF.md)
 - [R2-A 最终收口](docs/R2_A_FINAL_CLOSURE.md)
 - [产品需求](docs/PRD.md)

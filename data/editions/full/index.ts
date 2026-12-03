@@ -35,6 +35,7 @@ const nevertheless = word(
   'nevertheless',
   [
     {
+      visualRefs: [{ kind: 'editorial', resourceId: 'monograph' }],
       pos: 'adv.',
       coreMeaningZh: '尽管如此',
       primaryCollocation: { en: 'nevertheless worth trying', zh: '尽管如此，仍值得尝试' },
@@ -49,6 +50,7 @@ const nevertheless = word(
 );
 const tension = word('tension', [
   {
+    visualRefs: [{ kind: 'editorial', resourceId: 'suspension' }],
     pos: 'n.',
     coreMeaningZh: '紧张关系',
     primaryCollocation: { en: 'ease tension', zh: '缓解紧张关系' },
