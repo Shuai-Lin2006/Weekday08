@@ -9,7 +9,7 @@ import {
   summarizeReviews,
   type RecallEvidence,
 } from '../src/core/memory/progress';
-import { grades, replayHistory } from '../src/core/memory/schedulerAdapter';
+import { grades, replayHistory, scheduleRecall } from '../src/core/memory/schedulerAdapter';
 
 const start = Date.UTC(2026, 11, 3, 4);
 const subjective = (grade: 'again' | 'hard' | 'good'): RecallEvidence => ({
@@ -64,6 +64,46 @@ describe('FSRS-6 and sense progress', () => {
       depthStage: 1,
     });
   });
+
+  it.each(['hard', 'good'] as const)(
+    'caps only the first %s after misses and preserves every other FSRS field',
+    (grade) => {
+      const times = [
+        start,
+        start + 15_000,
+        start + 5 * DAY_MS,
+        start + 12 * DAY_MS,
+        start + 200 * DAY_MS,
+        start + 400 * DAY_MS,
+      ];
+      const evidence = [
+        subjective('again'),
+        subjective('again'),
+        subjective(grade),
+        subjective('good'),
+        subjective('again'),
+        objective(true),
+      ];
+      const { progress, logs } = run(evidence, times);
+      let previous = null;
+      let expected = null;
+      for (const [index, log] of logs.entries()) {
+        const raw = scheduleRecall(progress.senseId, previous, log, false);
+        const actual = replayHistory(progress.senseId, logs.slice(0, index + 1));
+        const live = run(evidence.slice(0, index + 1), times.slice(0, index + 1)).progress.card;
+        if (index === 2) {
+          expect(raw.scheduledDays).toBeGreaterThan(1);
+          expected = { ...raw, scheduledDays: 1, dueAt: log.reviewedAt + DAY_MS };
+        } else {
+          expected = raw;
+        }
+        expect(live).toEqual(expected);
+        expect(actual).toEqual(expected);
+        previous = expected;
+      }
+      expect(expected!.scheduledDays).toBeGreaterThan(1);
+    },
+  );
 
   it('requires elapsed hours and the 04:00 study-day boundary', () => {
     expect(isCrossDay(Date.UTC(2026, 11, 3, 15, 55), Date.UTC(2026, 11, 3, 16, 5), 480)).toBe(

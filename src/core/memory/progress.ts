@@ -72,12 +72,14 @@ export function newProgress(senseId: string): SenseProgress {
 }
 
 export function markContact(progress: SenseProgress, at: number, known = false): SenseProgress {
+  const introducedAt = progress.introducedAt ?? at;
+  const markedKnownAt = progress.markedKnownAt ?? (known ? at : null);
   return {
     ...progress,
     memoryState: progress.card ? progress.memoryState : known ? 'known_manual' : 'learning',
     depthStage: progress.depthStage || 1,
-    introducedAt: progress.introducedAt ?? at,
-    markedKnownAt: known ? (progress.markedKnownAt ?? at) : progress.markedKnownAt,
+    introducedAt,
+    markedKnownAt: markedKnownAt === null ? null : Math.max(introducedAt, markedKnownAt),
     updatedAt: Math.max(at, progress.updatedAt),
   };
 }

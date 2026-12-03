@@ -76,8 +76,8 @@ function readMetadata(value: unknown): Metadata {
   const row = object(value);
   const introducedAt = row.introducedAt === null ? null : time(row.introducedAt);
   const markedKnownAt = row.markedKnownAt === null ? null : time(row.markedKnownAt);
-  if (markedKnownAt !== null && (introducedAt === null || markedKnownAt < introducedAt))
-    invalid('invalid contact timeline');
+  if (markedKnownAt !== null && introducedAt === null) invalid('invalid contact timeline');
+  // Verify older clock-skewed backups as written. markContact normalizes the timeline on import.
   return { senseId: identifier(row.senseId, true), introducedAt, markedKnownAt };
 }
 

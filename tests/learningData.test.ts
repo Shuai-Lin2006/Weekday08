@@ -1,6 +1,7 @@
 import 'fake-indexeddb/auto';
 import { afterEach, describe, expect, it } from 'vitest';
 import { exportBackup, importBackup } from '../src/data/backup';
+import { markContact, newProgress } from '../src/core/memory/progress';
 import { LearningDb } from '../src/data/learningDb';
 import { LearningRepository, SessionConflictError } from '../src/data/learningRepository';
 import { StudyDb } from '../src/data/studyDb';
@@ -91,6 +92,79 @@ describe('versioned Dexie repository and portable backups', () => {
     });
     expect(await connection.senseProgress.count()).toBe(2);
     expect(await connection.reviewLogs.count()).toBe(0);
+  });
+
+  it('round-trips a known marker created after the device clock went backwards', async () => {
+    const source = db();
+    const restored = db();
+    const introduced = markContact(newProgress(senseId), now);
+    const known = markContact(introduced, now - 1_000, true);
+    await source.senseProgress.put(known);
+    await importBackup(restored, await exportBackup(source));
+    expect(known.markedKnownAt).toBe(now);
+    expect(await restored.senseProgress.get(senseId)).toEqual(known);
+
+    // Current installations may already have exported this shape before the fix.
+    await source.senseProgress.put({ ...known, markedKnownAt: now - 1_000 });
+    const olderBackup = await exportBackup(source);
+    const empty = db();
+    await importBackup(empty, olderBackup);
+    expect(await empty.senseProgress.get(senseId)).toEqual(known);
+  });
+
+  it('preserves all five R0 mappings and keeps unmapped rows through migration and export', async () => {
+    const source = db();
+    const old = new StudyDb(source.name);
+    opened.push(old);
+    const ids = ['pledge', 'obstacle', 'achieve', 'maintain', 'progress', 'old-experiment'];
+    const rows = ids.map(
+      (wordId, index) =>
+        ({
+          wordId,
+          rating: index % 2 ? 'forgot' : 'recalled',
+          ratedAt: now + index,
+        }) as const,
+    );
+    await old.studyRecords.bulkAdd(rows);
+    old.close();
+    expect(await source.studyRecords.toArray()).toEqual(expect.arrayContaining(rows));
+    expect(await source.senseProgress.count()).toBe(5);
+    for (const { wordId, rating, ratedAt } of rows.slice(0, 5)) {
+      expect(await source.senseProgress.get(`w_${wordId}.s1`)).toMatchObject({
+        legacy: { rating, ratedAt },
+        card: null,
+        successes: 0,
+      });
+    }
+    const restored = db();
+    await importBackup(restored, await exportBackup(source));
+    expect(await restored.studyRecords.toArray()).toEqual(await source.studyRecords.toArray());
+    expect(await restored.reviewLogs.count()).toBe(0);
+  });
+
+  it('keeps the most recent R0 record and rejects unsupported backup versions atomically', async () => {
+    const destination = db();
+    const backup = (ratedAt: number, rating: string, backupVersion = 1) =>
+      JSON.stringify({
+        format: 'eighth-day-backup',
+        backupVersion,
+        studyRecords: [{ wordId: 'maintain', rating, ratedAt }],
+      });
+    await importBackup(destination, backup(now, 'recalled'));
+    await importBackup(destination, backup(now - 1, 'forgot'));
+    await importBackup(destination, backup(now, 'forgot'));
+    const before = await exportBackup(destination);
+    await expect(importBackup(destination, backup(now + 1, 'recalled', 99))).rejects.toThrow(
+      'unsupported',
+    );
+    await expect(importBackup(destination, backup(now + 1, 'invalid'))).rejects.toThrow(
+      'unknown legacy rating',
+    );
+    expect(await exportBackup(destination)).toBe(before);
+    expect(await destination.senseProgress.get(senseId)).toMatchObject({
+      legacy: { rating: 'forgot', ratedAt: now },
+      card: null,
+    });
   });
 
   it('TC-15 serializes three confirmations across two open connections and resumes a draft', async () => {

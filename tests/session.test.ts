@@ -207,6 +207,93 @@ describe('dynamic MGE session', () => {
     });
   });
 
+  it('keeps a single-word contact pending through the exact cutoff without emitting a review', () => {
+    const run = harness(start(pool.slice(0, 1)));
+    const first = run.open();
+    if (first.kind !== 'step') throw new Error('Expected contact');
+    run.send({ type: 'continue', attemptId: first.attemptId });
+    expect(sessionView(run.snapshot, now)).toEqual({ kind: 'wait', until: now + 10_000 });
+    run.at = now + 9_999;
+    expect(run.send({ type: 'advance' })).toBeNull();
+    run.at += 1;
+    expect(run.open()).toMatchObject({ kind: 'step', phase: 'contact', exposureNumber: 2 });
+  });
+
+  it('uses an available second word immediately and waits only for the remaining time gap', () => {
+    const run = harness(start(pool.slice(0, 2)));
+    const first = run.open();
+    if (first.kind !== 'step') throw new Error('Expected first word');
+    run.send({ type: 'continue', attemptId: first.attemptId });
+    const second = run.open();
+    if (second.kind !== 'step') throw new Error('Expected second word');
+    expect(second.wordId).not.toBe(first.wordId);
+    run.at += 1_000;
+    run.send({ type: 'continue', attemptId: second.attemptId });
+    expect(sessionView(run.snapshot, run.at)).toEqual({ kind: 'wait', until: now + 3_000 });
+    expect(run.open()).toMatchObject({ wordId: first.wordId, exposureNumber: 2 });
+    expect(run.at).toBe(now + 3_000);
+  });
+
+  it('honors the 8-second failure gap in both directions while another word can advance', () => {
+    const run = harness(start(pool.slice(0, 2)));
+    const one = run.open();
+    if (one.kind !== 'step') throw new Error('Expected first contact');
+    run.send({ type: 'known', attemptId: one.attemptId });
+    const two = run.open();
+    if (two.kind !== 'step') throw new Error('Expected second contact');
+    run.send({ type: 'known', attemptId: two.attemptId });
+    const firstRecall = run.open();
+    if (firstRecall.kind !== 'step') throw new Error('Expected recall');
+    run.send({ type: 'assess', attemptId: firstRecall.attemptId, grade: 'again' });
+    run.send({ type: 'confirm', attemptId: firstRecall.attemptId });
+    const failedAt = run.at;
+    const otherRecall = run.open();
+    if (otherRecall.kind !== 'step') throw new Error('Expected other recall');
+    expect(otherRecall.wordId).not.toBe(firstRecall.wordId);
+    expect(run.at).toBe(failedAt);
+    run.send({ type: 'assess', attemptId: otherRecall.attemptId, grade: 'again' });
+    run.send({ type: 'confirm', attemptId: otherRecall.attemptId });
+    const remedial = run.open();
+    if (remedial.kind !== 'step') throw new Error('Expected remediation');
+    expect(remedial).toMatchObject({ phase: 'remediation', answerVisible: true });
+    expect(run.at - failedAt).toBe(8_000);
+    const remedialAt = run.at;
+    run.send({ type: 'continue', attemptId: remedial.attemptId });
+    const spacer = run.open();
+    if (spacer.kind !== 'step') throw new Error('Expected intervening remediation');
+    run.send({ type: 'continue', attemptId: spacer.attemptId });
+    expect(run.open()).toMatchObject({ phase: 'recall', wordId: remedial.wordId });
+    expect(run.at - remedialAt).toBe(8_000);
+  });
+
+  it('opens a due review without fresh contacts, including the exact due time', () => {
+    const candidate = pool[0]!;
+    const blank = newProgress(candidate.senseId);
+    const log = makeReviewLog(blank, {
+      id: 'prior:0',
+      sessionId: 'prior',
+      observedAt: now - DAY_MS,
+      utcOffsetMinutes: 480,
+      evidence: { kind: 'subjective', grade: 'good' },
+      sameSessionFailures: 0,
+    });
+    const progress = applyReview(blank, log);
+    expect(progress.card?.dueAt).toBe(now);
+    expect(
+      createSession({
+        id: 'before',
+        now: now - 1,
+        utcOffsetMinutes: 480,
+        seed: 1,
+        mode: 'quick',
+        minutes: 5,
+        candidates: [{ ...candidate, progress }],
+      }).items,
+    ).toHaveLength(0);
+    const run = harness(start([{ ...candidate, progress }]));
+    expect(run.open()).toMatchObject({ kind: 'step', phase: 'recall', answerVisible: false });
+  });
+
   it('resume preserves the current attempt and applies soft budget and expiration', () => {
     const run = harness(start(pool.slice(0, 1)));
     const contact = run.open();
