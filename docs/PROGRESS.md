@@ -2,10 +2,25 @@
 
 ## R0 · 2026-12-03
 
-- 工程、协作文档、五词学习原型、IndexedDB v1、PWA 与测试已完成。
-- 已通过 npm 安装与 lockfile 重装、类型检查、Lint、格式、3 项 Vitest 测试、开发与生产预览以及桌面 Chrome 在线、离线和更新验证。
-- R0 工程验收通过。依赖检查、工具警告和实测边界见 [交接文档](R0_HANDOFF.md)。
+- 完成 React/TS/Vite/Dexie/Workbox 工程初始化、五词原型、IndexedDB v1、PWA 离线及桌面 Chrome 验证，验收通过（见 [R0_HANDOFF.md](R0_HANDOFF.md)）。
 
-## 下一轮
+## R1 · 2026-12-03
 
-R1 先建立证据表与评估方案，再确定 MGE 状态机、自评语义、间隔调度、队列与渐进揭示规则。词库字段、数据迁移和备份恢复需另行设计。R2 确定正式视觉语言。发布前完成真实设备、安全上下文、托管、版权和销售合规验收。
+- 完成认知科学证据表、MGE 初版架构、词库规范初稿、两套静态风格原型（纸墨纪 / 暮光刻录）及交接文档（见 [R1_DELIVERY_REPORT.md](R1_DELIVERY_REPORT.md)）。
+
+## R1.1 · 2026-12-03（本轮完成）
+
+- **科学机制集中修订（[LEARNING_ENGINE.md](LEARNING_ENGINE.md)）**：实查 npm registry 核验 `ts-fsrs@6.0.1`（MIT + `srs-kit` BSD-3-Clause），显式隔离包版本与 `FSRS-6` 算法版本；修订 `Again/Hard/Good` 精准中文文案；将渐进展示改为「默认路径 + 完整词条随时可查」；集中管理 `MGE_CONFIG` 参数；补充逾期防饥饿席位、1/2 词与重复点击幂等边界、取消机械 8 字释义限制并建立统计三分法。
+- **产品与五大考试词库重构（[PRD.md](PRD.md)、[WORD_SCHEMA.md](WORD_SCHEMA.md)）**：取消 12 月 8 日强制发布期限；确立「背单词，本来就是一种艺术」品牌定位；设计单代码库双构建（免费体验版 30–50 词 + 付费完整版五大考试词库）及统一主库/分包离线/备份迁移规格。
+- **原创动态视觉系统与原型（[VISUAL_RESEARCH.md](VISUAL_RESEARCH.md)、[SEMANTIC_POSTER_SYSTEM.md](SEMANTIC_POSTER_SYSTEM.md)、[prototypes/semantic-poster/](../prototypes/semantic-poster/index.html)）**：建立 Semantic Poster System，交付 12 词可交互动态海报原型（含 5 个 R0 词、17 字母长词、抽象纯排版降级词、多义词、主动回忆零泄题切换、艺术/专注/夜间三模式、丰富/轻柔/关闭三档动效及连续 12 词巡览）。
+- **最终交接与检验（[R2_IMPLEMENTATION_SPEC.md](R2_IMPLEMENTATION_SPEC.md)、[R1_1_HANDOFF.md](R1_1_HANDOFF.md)、[PENDING_DECISIONS.md](PENDING_DECISIONS.md)）**：整理 Codex 四批次集中开发规格并打包待拍板决策清单；完成 320/390/430 CSS px 桌面浏览器模拟移动端实测与全仓库 `typecheck`/`lint`/`format:check`/`test`/`build` 核验。未触碰正式 `src/` 代码。
+
+## R1.2 · 2026-12-03（本轮完成）
+
+- **用户视觉参考实读**：完整逐张读取 `design-references/` 全部 20 张参考截图，提炼图文一体直排、纸感肌理与建筑投影纵深等核心设计规律（无 `DESIGN_DNA.md`）。
+- **定向艺术重构与自适应交互原型（[prototypes/art-direction-v2/](../prototypes/art-direction-v2/index.html)）**：重构去 AI 光晕的编辑主义品牌首页（四入口 `QUICK / DEEP / FLOW / STORY`，320px 不拆断「艺术」）；精打磨 `progress`、`obstacle`、`pledge.` 三张无卡片一体化语义海报；实现全自动速记（2 次接触 + 间隔无提示检测 + 核对一键纠错 + `已会` 跳过仍测 + 小队列自动延期）与精学（深度渐进 + 三档有效自评 + 偷看词条取消独立成功资格）状态机；捕获并自审 320 / 390px 真实渲染截图。
+- **最小必要文档同步**：同步更新 [PRD.md](PRD.md)、[LEARNING_ENGINE.md](LEARNING_ENGINE.md)、[SEMANTIC_POSTER_SYSTEM.md](SEMANTIC_POSTER_SYSTEM.md)、[DESIGN_SYSTEM.md](DESIGN_SYSTEM.md)、[R2_IMPLEMENTATION_SPEC.md](R2_IMPLEMENTATION_SPEC.md)、[DECISIONS.md](DECISIONS.md)、[PENDING_DECISIONS.md](PENDING_DECISIONS.md) 并输出 [R1_2_HANDOFF.md](R1_2_HANDOFF.md)。未触碰 `src/` 及配置文件。
+
+## 下一轮（等待验收 → R2 Codex 集中实施）
+
+当前**暂停进入 `src/` 编码**，等待产品负责人验收 `prototypes/art-direction-v2/index.html` 与截图并批复 [PENDING_DECISIONS.md](PENDING_DECISIONS.md) 后，由 Codex 按 [R2_IMPLEMENTATION_SPEC.md](R2_IMPLEMENTATION_SPEC.md) 分 4 个批次实施。

@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>星期八号 · 方案 A：纸墨纪（Paper &amp; Ink Folio）</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="review-bar" aria-label="设计评审快捷切换">
+      <span class="review-bar__label">方案 A · 纸墨纪</span>
+      <div class="review-bar__tabs" role="tablist">
+        <button type="button" class="review-tab" data-jump="home" role="tab">首页</button>
+        <button type="button" class="review-tab" data-jump="exposure" role="tab">新词初识</button>
+        <button type="button" class="review-tab" data-jump="recall" role="tab">主动回忆</button>
+        <button type="button" class="review-tab" data-jump="objective" role="tab">客观校验</button>
+        <button type="button" class="review-tab" data-jump="complete" role="tab">完成反馈</button>
+      </div>
+      <button type="button" class="review-motion-btn" id="motionToggleBtn" aria-pressed="false">
+        减少动效：关
+      </button>
+    </div>
+
+    <main class="phone-stage">
+      <div class="folio-shell" id="appRoot">
+        <!-- View 1: Home -->
+        <section class="view" id="view-home" aria-label="首页">
+          <header class="folio-masthead">
+            <div class="brand-lockup">
+              <span class="brand-seal" aria-hidden="true">捌</span>
+              <div>
+                <p class="brand-kicker">EIGHTH DAY · 四级核心启动包</p>
+                <h1 class="brand-title">星期八号</h1>
+              </div>
+            </div>
+            <span class="offline-pill" title="离线可用">
+              <span class="offline-dot" aria-hidden="true"></span>离线就绪
+            </span>
+          </header>
+
+          <article class="folio-sheet">
+            <div class="sheet-margin-rule" aria-hidden="true"></div>
+            <p class="sheet-epigraph">考试有标准答案，但学习，不必只有一种方式。</p>
+
+            <div class="duration-block">
+              <div class="block-head">
+                <span class="block-label">今天有多少空闲时间</span>
+                <span class="block-meta" id="durationSummary">约 12–16 步 · 复习优先</span>
+              </div>
+              <div class="duration-track" role="radiogroup" aria-label="选择学习时长">
+                <button
+                  type="button"
+                  class="dur-btn"
+                  data-duration="2"
+                  aria-checked="false"
+                  role="radio"
+                >
+                  <strong>2 分钟</strong>
+                  <span>极速巩固</span>
+                </button>
+                <button
+                  type="button"
+                  class="dur-btn is-active"
+                  data-duration="5"
+                  aria-checked="true"
+                  role="radio"
+                >
+                  <strong>5 分钟</strong>
+                  <span>轻学推荐</span>
+                </button>
+                <button
+                  type="button"
+                  class="dur-btn"
+                  data-duration="15"
+                  aria-checked="false"
+                  role="radio"
+                >
+                  <strong>15 分钟</strong>
+                  <span>专注推进</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="mix-ledger" aria-label="本轮学习构成">
+              <div class="mix-bar" id="mixBar">
+                <span class="mix-seg mix-seg--review" style="width: 65%"></span>
+                <span class="mix-seg mix-seg--new" style="width: 35%"></span>
+              </div>
+              <div class="mix-legend">
+                <span id="mixReviewText">3 个到期巩固（含 1 难词）</span>
+                <span id="mixNewText">1 个新词初识</span>
+              </div>
+            </div>
+
+            <div class="growth-ledger">
+              <div class="block-head">
+                <span class="block-label">当前样本词成长状态</span>
+                <span class="block-meta">按真实跨日阶段记录</span>
+              </div>
+              <ul class="word-roster" id="homeRoster"></ul>
+            </div>
+          </article>
+
+          <footer class="home-dock">
+            <button type="button" class="btn-primary-folio" id="startSessionBtn">
+              翻开今天这一页
+              <span class="btn-sub" id="startBtnSub">5 分钟轻学 · 5 个样本词</span>
+            </button>
+            <div class="home-aux-row">
+              <button type="button" class="link-folio" id="openPassageFromHome">
+                词汇成篇预览
+              </button>
+              <span class="aux-sep" aria-hidden="true">·</span>
+              <button type="button" class="link-folio" id="resetDemoBtn">重置演示进度</button>
+            </div>
+          </footer>
+        </section>
+
+        <!-- View 2: Study (Exposure / Recall / Objective Check) -->
+        <section class="view is-hidden" id="view-study" aria-label="学习页">
+          <header class="study-topbar">
+            <button
+              type="button"
+              class="icon-back-btn"
+              id="exitStudyBtn"
+              aria-label="返回首页并保存进度"
+            >
+              ← 暂退
+            </button>
+            <div class="step-track" aria-label="本轮进度">
+              <div class="step-dots" id="stepDots"></div>
+              <span class="step-caption" id="stepCaption">第 1 / 6 步</span>
+            </div>
+            <span class="stage-stamp" id="stageStamp">Stage 0</span>
+          </header>
+
+          <div class="study-canvas">
+            <div class="card-context-tag" id="cardContextTag">新词初识 · 仅记唯一核心义</div>
+
+            <div class="word-hero">
+              <h2 class="word-headword" id="studyWord">pledge</h2>
+              <div class="word-phonetic-row">
+                <span class="word-pos" id="studyPos">v.</span>
+                <span class="word-ipa" id="studyIpa">/pledʒ/</span>
+                <button type="button" class="audio-chip" id="speakBtn" aria-label="朗读单词">
+                  <span aria-hidden="true">♪</span> 朗读
+                </button>
+              </div>
+              <p class="audio-status" id="audioStatus" aria-live="polite"></p>
+            </div>
+
+            <!-- Exposure Panel (Stage 0) -->
+            <div class="reveal-drawer is-hidden" id="panel-exposure">
+              <div class="meaning-core-box">
+                <span class="micro-label">核心短释义</span>
+                <p class="core-meaning" id="expMeaning">郑重承诺</p>
+              </div>
+              <div class="fold-block">
+                <button
+                  type="button"
+                  class="fold-trigger"
+                  id="expMnemonicToggle"
+                  aria-expanded="false"
+                >
+                  <span>查看极简助记锚点</span>
+                  <span class="fold-arrow" aria-hidden="true">＋</span>
+                </button>
+                <p class="fold-content is-hidden" id="expMnemonicText"></p>
+              </div>
+              <p class="guard-note">
+                本步只建立初步印象，不计入长期掌握；本轮稍后会无提示再考一次。
+              </p>
+            </div>
+
+            <!-- Recall Prompt (Before Reveal) -->
+            <div class="recall-prompt is-hidden" id="panel-recall-hidden">
+              <div class="paper-mask">
+                <p class="mask-title" id="recallMaskTitle">先在脑中回想它的核心中文意思</p>
+                <p class="mask-hint" id="recallMaskHint">尽量不看提示，想不起来也完全正常</p>
+              </div>
+            </div>
+
+            <!-- Recall Revealed Panel (Stage 1 / Stage 2 / Leech) -->
+            <div class="reveal-drawer is-hidden" id="panel-recall-revealed">
+              <div class="leech-banner is-hidden" id="leechBanner">
+                <strong>重点攻克词</strong> · 换个锚点记，本轮最多温柔重测 3 次
+              </div>
+              <div class="meaning-core-box">
+                <span class="micro-label" id="revStageNote">核心短释义</span>
+                <p class="core-meaning" id="revMeaning"></p>
+              </div>
+
+              <div class="progressive-stack" id="progressiveStack"></div>
+            </div>
+
+            <!-- Objective Check Panel (Stage 2->3 Calibration) -->
+            <div class="objective-panel is-hidden" id="panel-objective">
+              <p class="obj-instruction">
+                <strong>稳固校验</strong> · 为避免熟悉感错觉，请直接选出最准确的核心含义：
+              </p>
+              <div class="choice-list" id="choiceList" role="group" aria-label="词义辨析选项"></div>
+              <p class="obj-feedback is-hidden" id="objFeedback" aria-live="polite"></p>
+            </div>
+          </div>
+
+          <!-- Thumb-Zone Action Dock -->
+          <footer class="study-dock" id="studyDock">
+            <div class="dock-exposure is-hidden" id="dock-exposure">
+              <button type="button" class="btn-primary-folio" id="confirmExposureBtn">
+                记住核心义，稍后检验
+              </button>
+            </div>
+
+            <div class="dock-reveal is-hidden" id="dock-reveal">
+              <button type="button" class="btn-primary-folio" id="revealBtn">
+                揭晓释义
+                <span class="btn-sub">快捷键 Space</span>
+              </button>
+            </div>
+
+            <div class="dock-rate is-hidden" id="dock-rate">
+              <p class="rate-prompt">刚才揭晓前，你在脑中想起来了吗？</p>
+              <div class="rate-grid">
+                <button type="button" class="rate-btn rate-btn--forgot" data-rate="forgot">
+                  <strong>忘了</strong>
+                  <span>本轮再见</span>
+                </button>
+                <button type="button" class="rate-btn rate-btn--fuzzy" data-rate="fuzzy">
+                  <strong>模糊</strong>
+                  <span>短期再验</span>
+                </button>
+                <button type="button" class="rate-btn rate-btn--recalled" data-rate="recalled">
+                  <strong>想起来了</strong>
+                  <span id="recalledNextHint">次日回访</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="dock-objective is-hidden" id="dock-objective">
+              <button type="button" class="btn-primary-folio is-hidden" id="nextAfterObjBtn">
+                继续下一步
+              </button>
+            </div>
+          </footer>
+        </section>
+
+        <!-- View 3: Session Complete & Context Passage -->
+        <section class="view is-hidden" id="view-complete" aria-label="学习完成反馈">
+          <header class="folio-masthead">
+            <div>
+              <p class="brand-kicker">SESSION RECORDED · 已安全存入本地</p>
+              <h2 class="brand-title">这一页合上了</h2>
+            </div>
+            <button type="button" class="link-folio" id="backHomeFromComplete">回首页</button>
+          </header>
+
+          <div class="complete-scroll">
+            <article class="folio-sheet complete-summary">
+              <p class="complete-lead" id="completeLead">
+                本轮完成真实主动提取，不以虚假记忆百分比包装进度。
+              </p>
+              <div class="stat-trio">
+                <div class="stat-cell">
+                  <span class="stat-num" id="statRecalled">0</span>
+                  <span class="stat-lbl">清晰想起</span>
+                </div>
+                <div class="stat-cell">
+                  <span class="stat-num" id="statFuzzy">0</span>
+                  <span class="stat-lbl">尚有模糊</span>
+                </div>
+                <div class="stat-cell">
+                  <span class="stat-num" id="statForgot">0</span>
+                  <span class="stat-lbl">加入重学</span>
+                </div>
+              </div>
+              <ul class="outcome-list" id="outcomeList"></ul>
+            </article>
+
+            <!-- Context Passage Preview Module -->
+            <article class="folio-sheet passage-card">
+              <div class="block-head">
+                <span class="block-label">词汇成篇 · 内置精选短文</span>
+                <span class="block-meta">命中全部 5 个样本词</span>
+              </div>
+              <h3 class="passage-title">The Eighth-Day Routine</h3>
+              <div class="passage-toolbar">
+                <button type="button" class="chip-btn" id="toggleTransBtn" aria-pressed="false">
+                  显示中文译文
+                </button>
+                <button type="button" class="chip-btn" id="toggleClozeBtn" aria-pressed="false">
+                  切换语境填空
+                </button>
+              </div>
+              <div class="passage-body" id="passageBody"></div>
+              <div class="peek-popover is-hidden" id="peekPopover" aria-live="polite"></div>
+
+              <div class="ai-prompt-box">
+                <p class="ai-prompt-note">
+                  想要更多故事？本工具无实时 AI 费用，可一键复制提示词到你常用的外部 AI 生成：
+                </p>
+                <button type="button" class="btn-secondary-folio" id="copyPromptBtn">
+                  复制外部 AI 短文提示词（含本轮 5 词）
+                </button>
+                <span class="copy-toast" id="copyToast" aria-live="polite"></span>
+              </div>
+            </article>
+          </div>
+
+          <footer class="home-dock">
+            <button type="button" class="btn-primary-folio" id="restartFromComplete">
+              再来一轮体验
+            </button>
+          </footer>
+        </section>
+      </div>
+    </main>
+
+    <script src="./app.js" defer></script>
+  </body>
+</html>

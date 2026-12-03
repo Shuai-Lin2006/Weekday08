@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>星期八号 · 方案 B：暮光刻录（Quiet Dusk Instrument）</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="review-bar" aria-label="设计评审快捷切换">
+      <span class="review-bar__label">方案 B · 暮光刻录</span>
+      <div class="review-bar__tabs" role="tablist">
+        <button type="button" class="review-tab" data-jump="home" role="tab">首页</button>
+        <button type="button" class="review-tab" data-jump="exposure" role="tab">新词初识</button>
+        <button type="button" class="review-tab" data-jump="recall" role="tab">主动回忆</button>
+        <button type="button" class="review-tab" data-jump="objective" role="tab">客观校验</button>
+        <button type="button" class="review-tab" data-jump="complete" role="tab">完成反馈</button>
+      </div>
+      <button type="button" class="review-motion-btn" id="motionToggleBtn" aria-pressed="false">
+        减少动效：关
+      </button>
+    </div>
+
+    <main class="phone-stage">
+      <div class="dusk-shell" id="appRoot">
+        <!-- View 1: Home (Instrument Dial Layout) -->
+        <section class="view" id="view-home" aria-label="首页">
+          <header class="dusk-header">
+            <div>
+              <p class="sys-code">EIGHTH DAY // CET-4 CORE</p>
+              <h1 class="sys-brand">星期八号</h1>
+            </div>
+            <div class="sys-status">
+              <span class="status-led" aria-hidden="true"></span>
+              <span>离线舱就绪</span>
+            </div>
+          </header>
+
+          <!-- Discrete Memory Matrix Bar -->
+          <section class="matrix-panel" aria-label="样本词离散成长分布">
+            <div class="panel-head">
+              <span class="panel-title">5 词记忆刻录状态</span>
+              <span class="panel-hint">点阵按真实跨日阶段点亮</span>
+            </div>
+            <div class="matrix-grid" id="homeMatrix"></div>
+          </section>
+
+          <!-- Silent Focus Dial -->
+          <section class="dial-stage" aria-label="专注时长刻度盘">
+            <div class="dial-ring" id="dialRing">
+              <div class="dial-inner">
+                <span class="dial-kicker">静默节拍</span>
+                <strong class="dial-value" id="dialValue">5 MIN</strong>
+                <span class="dial-mix" id="dialMix">3 巩固 · 1 新词 · 1 校验</span>
+              </div>
+            </div>
+
+            <div class="dial-ticks" role="radiogroup" aria-label="选择学习时长">
+              <button
+                type="button"
+                class="tick-btn"
+                data-duration="2"
+                aria-checked="false"
+                role="radio"
+              >
+                <span>02m</span>
+                <small>极速</small>
+              </button>
+              <button
+                type="button"
+                class="tick-btn is-active"
+                data-duration="5"
+                aria-checked="true"
+                role="radio"
+              >
+                <span>05m</span>
+                <small>轻学</small>
+              </button>
+              <button
+                type="button"
+                class="tick-btn"
+                data-duration="15"
+                aria-checked="false"
+                role="radio"
+              >
+                <span>15m</span>
+                <small>专注</small>
+              </button>
+            </div>
+            <p class="dial-caption" id="dialCaption">
+              低眩光无压启动：不展示积压总数，只聚焦此刻的 5 分钟。
+            </p>
+          </section>
+
+          <footer class="console-dock">
+            <button type="button" class="btn-amber" id="startSessionBtn">
+              <span id="startBtnTitle">开始 5 分钟专注</span>
+              <span class="btn-meta">单手盲操 · 逐题自动落盘</span>
+            </button>
+            <div class="console-links">
+              <button type="button" class="ghost-link" id="openPassageFromHome">
+                词汇成篇阅读
+              </button>
+              <button type="button" class="ghost-link" id="resetDemoBtn">重置演示状态</button>
+            </div>
+          </footer>
+        </section>
+
+        <!-- View 2: Study (Focus Stage + Fixed Command Console) -->
+        <section class="view is-hidden" id="view-study" aria-label="学习页">
+          <div class="hairline-progress" aria-hidden="true">
+            <div class="hairline-fill" id="hairlineFill" style="width: 16%"></div>
+          </div>
+
+          <header class="study-bar">
+            <button type="button" class="cmd-exit" id="exitStudyBtn" aria-label="暂退并保存">
+              × 暂退
+            </button>
+            <span class="step-readout" id="stepReadout">01 / 06</span>
+            <span class="stage-pill" id="stagePill">STAGE 0</span>
+          </header>
+
+          <div class="focus-stage" id="focusStage">
+            <p class="mode-line" id="modeLine">NEW EXPOSURE // 核心初识</p>
+
+            <div class="hero-block">
+              <h2 class="dusk-word" id="studyWord">pledge</h2>
+              <div class="phonetic-line">
+                <span class="pos-tag" id="studyPos">v.</span>
+                <span class="ipa-text" id="studyIpa">/pledʒ/</span>
+                <button type="button" class="wave-btn" id="speakBtn" aria-label="朗读单词">
+                  <span class="wave-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+                  <span>发音</span>
+                </button>
+              </div>
+              <p class="audio-note" id="audioStatus" aria-live="polite"></p>
+            </div>
+
+            <!-- Exposure Body -->
+            <div class="band-stack is-hidden" id="panel-exposure">
+              <div class="info-band info-band--accent">
+                <span class="band-label">唯一核心释义</span>
+                <p class="band-core" id="expMeaning">郑重承诺</p>
+              </div>
+              <div class="info-band">
+                <button
+                  type="button"
+                  class="band-toggle"
+                  id="expMnemonicToggle"
+                  aria-expanded="false"
+                >
+                  <span>展开助记锚点</span>
+                  <span class="toggle-sign" aria-hidden="true">+</span>
+                </button>
+                <p class="band-text is-hidden" id="expMnemonicText"></p>
+              </div>
+              <p class="rule-footnote">
+                防熟悉感错觉：初识不判掌握，系统将在间隔 2 词后触发无提示复测。
+              </p>
+            </div>
+
+            <!-- Recall Prompt (Hidden State) -->
+            <button type="button" class="tap-veil is-hidden" id="panel-recall-hidden">
+              <span class="veil-kicker">ACTIVE RECALL</span>
+              <strong class="veil-title" id="recallMaskTitle">在脑中提取核心中文含义</strong>
+              <span class="veil-sub" id="recallMaskHint">轻触此处或点击下方揭晓释义</span>
+            </button>
+
+            <!-- Recall Revealed Body -->
+            <div class="band-stack is-hidden" id="panel-recall-revealed">
+              <div class="leech-strip is-hidden" id="leechBanner">
+                重点攻克词 · 自动展开助记与辨析（本轮最多重测 3 次）
+              </div>
+              <div class="info-band info-band--accent">
+                <span class="band-label" id="revStageNote">CORE MEANING</span>
+                <p class="band-core" id="revMeaning"></p>
+              </div>
+              <div class="band-extra" id="progressiveStack"></div>
+            </div>
+
+            <!-- Objective Check Body -->
+            <div class="band-stack is-hidden" id="panel-objective">
+              <p class="obj-lead">稳固晋升校验 · 请选出最准确的中文核心义：</p>
+              <div class="obj-options" id="choiceList" role="group" aria-label="词义选择"></div>
+              <p class="obj-result is-hidden" id="objFeedback" aria-live="polite"></p>
+            </div>
+          </div>
+
+          <!-- Bottom Fixed Command Console -->
+          <footer class="console-dock" id="studyDock">
+            <div class="is-hidden" id="dock-exposure">
+              <button type="button" class="btn-amber" id="confirmExposureBtn">
+                <span>记住核心义，稍后检验</span>
+                <span class="btn-meta">进入本轮延迟复测队列</span>
+              </button>
+            </div>
+
+            <div class="is-hidden" id="dock-reveal">
+              <button type="button" class="btn-amber" id="revealBtn">
+                <span>揭晓释义</span>
+                <span class="btn-meta">快捷键 Space · 发音 P</span>
+              </button>
+            </div>
+
+            <div class="is-hidden" id="dock-rate">
+              <div class="console-rate-grid">
+                <button type="button" class="seg-rate seg-rate--forgot" data-rate="forgot">
+                  <span class="key-cap">1</span>
+                  <strong>忘了</strong>
+                  <small>本轮补测</small>
+                </button>
+                <button type="button" class="seg-rate seg-rate--fuzzy" data-rate="fuzzy">
+                  <span class="key-cap">2</span>
+                  <strong>模糊</strong>
+                  <small>短期再验</small>
+                </button>
+                <button type="button" class="seg-rate seg-rate--recalled" data-rate="recalled">
+                  <span class="key-cap">3</span>
+                  <strong>想起来了</strong>
+                  <small id="recalledNextHint">次日回访</small>
+                </button>
+              </div>
+            </div>
+
+            <div class="is-hidden" id="dock-objective">
+              <button type="button" class="btn-amber is-hidden" id="nextAfterObjBtn">
+                <span>继续下一步</span>
+              </button>
+            </div>
+          </footer>
+        </section>
+
+        <!-- View 3: Session Complete & Dusk Context Reader -->
+        <section class="view is-hidden" id="view-complete" aria-label="学习完成反馈">
+          <header class="dusk-header">
+            <div>
+              <p class="sys-code">LOG COMMITTED // INDEXEDDB</p>
+              <h2 class="sys-brand">本轮刻录完成</h2>
+            </div>
+            <button type="button" class="ghost-link" id="backHomeFromComplete">返回仪表台</button>
+          </header>
+
+          <div class="complete-body">
+            <section class="matrix-panel">
+              <div class="telemetry-row">
+                <div class="tel-cell">
+                  <strong class="tel-val tel-val--ok" id="statRecalled">0</strong>
+                  <span>清晰想起</span>
+                </div>
+                <div class="tel-cell">
+                  <strong class="tel-val tel-val--warn" id="statFuzzy">0</strong>
+                  <span>尚有模糊</span>
+                </div>
+                <div class="tel-cell">
+                  <strong class="tel-val tel-val--err" id="statForgot">0</strong>
+                  <span>转入重学</span>
+                </div>
+              </div>
+              <ul class="log-list" id="outcomeList"></ul>
+            </section>
+
+            <section class="matrix-panel passage-panel">
+              <div class="panel-head">
+                <span class="panel-title">词汇成篇 · 内置原创短文</span>
+                <span class="panel-hint">命中本轮 5 词</span>
+              </div>
+              <h3 class="dusk-passage-title">The Eighth-Day Routine</h3>
+              <div class="reader-controls">
+                <button type="button" class="pill-toggle" id="toggleTransBtn" aria-pressed="false">
+                  译文：关
+                </button>
+                <button type="button" class="pill-toggle" id="toggleClozeBtn" aria-pressed="false">
+                  语境填空：关
+                </button>
+              </div>
+              <div class="reader-text" id="passageBody"></div>
+              <div class="reader-peek is-hidden" id="peekPopover" aria-live="polite"></div>
+
+              <div class="prompt-strip">
+                <p class="prompt-desc">
+                  零实时 API 成本：点击复制结构化提示词，粘贴到外部 AI 自由扩展新短文。
+                </p>
+                <button type="button" class="btn-outline-amber" id="copyPromptBtn">
+                  复制外部 AI 短文提示词（5 词）
+                </button>
+                <span class="copy-feedback" id="copyToast" aria-live="polite"></span>
+              </div>
+            </section>
+          </div>
+
+          <footer class="console-dock">
+            <button type="button" class="btn-amber" id="restartFromComplete">
+              <span>开启下一轮演示</span>
+            </button>
+          </footer>
+        </section>
+      </div>
+    </main>
+
+    <script src="./app.js" defer></script>
+  </body>
+</html>
