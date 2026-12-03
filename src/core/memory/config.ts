@@ -32,6 +32,7 @@ export const MGE_CONFIG = {
   starvationRetrievability: 0.4,
   rescueRetrievability: [0.65, 0.92],
   sessionTtlMs: DAY_MS,
+  maxActiveGapMs: 30_000,
   budgets: {
     2: { newWords: 2, steps: 8, reserved: 1 },
     5: { newWords: 4, steps: 16, reserved: 1 },
