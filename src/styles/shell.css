@@ -620,3 +620,57 @@ label input {
   inline-size: 100%;
   margin-block-start: 0;
 }
+
+.feature-label {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.flow-count {
+  font-family: var(--mono);
+  font-size: 0.85rem;
+}
+
+.study-poster .poster-control-dock button:disabled {
+  opacity: 0.55;
+}
+
+.story-title {
+  font-family: var(--serif);
+  margin-block: 1.6rem 0.75rem;
+}
+
+.story-text {
+  margin-block: 0.75rem;
+  border-block-start: 1px solid var(--rule);
+  font-family: var(--serif);
+  font-size: clamp(1.15rem, 5cqi, 1.4rem);
+  line-height: 1.9;
+}
+
+.story-term {
+  display: inline;
+  padding: 0 0.12em;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font-weight: 650;
+  text-decoration: underline dotted;
+  text-underline-offset: 0.2em;
+}
+
+.story-term[aria-expanded='true'] {
+  background: color-mix(in srgb, currentColor 10%, transparent);
+  text-decoration-style: solid;
+}
+
+.story-gloss {
+  margin-inline: 0.3em;
+  padding-inline: 0.3em;
+  border-inline-start: 1px solid var(--rule);
+  font: 0.85rem var(--display);
+}
+
+.story-translation {
+  font: 1rem/1.7 var(--display);
+}

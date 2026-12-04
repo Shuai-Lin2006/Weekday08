@@ -1,6 +1,8 @@
 export type Route =
   | { page: 'home' }
   | { page: 'study'; sessionId?: string }
+  | { page: 'flow' }
+  | { page: 'story' }
   | { page: 'stats' }
   | { page: 'settings' }
   | { page: 'missing' };
@@ -13,6 +15,10 @@ export function parseRoute(hash: string): Route {
       return { page: 'home' };
     case '#/study':
       return { page: 'study' };
+    case '#/flow':
+      return { page: 'flow' };
+    case '#/story':
+      return { page: 'story' };
     case '#/stats':
       return { page: 'stats' };
     case '#/settings':

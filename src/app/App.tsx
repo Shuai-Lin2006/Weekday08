@@ -5,6 +5,8 @@ import {
   type StudyPreferences,
 } from '../data/studyPreferences';
 import type { LearningRepository } from '../data/learningRepository';
+import { FlowPage } from '../features/flow/FlowPage';
+import { StoryPage } from '../features/story/StoryPage';
 import { HomePage } from '../features/home/HomePage';
 import { StatsPage } from '../features/stats/StatsPage';
 import { StudyPage } from '../features/study/StudyPage';
@@ -16,6 +18,8 @@ import { usePwa } from './usePwa';
 
 const navigation = [
   ['study', '#/', '背诵'],
+  ['flow', '#/flow', '刷词'],
+  ['story', '#/story', '成篇'],
   ['stats', '#/stats', '统计'],
   ['settings', '#/settings', '设置'],
 ] as const;
@@ -76,7 +80,9 @@ export function App({
         ref={main}
         tabIndex={-1}
         className={
-          route.page === 'settings' || route.page === 'stats' ? 'editorial-paper' : undefined
+          route.page === 'settings' || route.page === 'stats' || route.page === 'story'
+            ? 'editorial-paper'
+            : undefined
         }
       >
         {studyEntry && (
@@ -96,6 +102,8 @@ export function App({
             preferences={preferences.value}
           />
         )}
+        {route.page === 'flow' && <FlowPage catalog={catalog} preferences={preferences.value} />}
+        {route.page === 'story' && <StoryPage catalog={catalog} />}
         {route.page === 'stats' && <StatsPage repository={repository} />}
         {route.page === 'settings' && (
           <SettingsPage

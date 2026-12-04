@@ -9,9 +9,12 @@ export default defineConfig(({ mode }) => {
     throw new Error('VITE_EDITION must be free or full');
   }
 
+  const root = fileURLToPath(new URL('./', import.meta.url)).replaceAll('\\', '/');
+
   return {
     resolve: {
       alias: {
+        '@stories': fileURLToPath(new URL(`./src/content/stories/${edition}.ts`, import.meta.url)),
         '@edition': fileURLToPath(new URL(`./data/editions/${edition}/index.ts`, import.meta.url)),
       },
     },
@@ -19,11 +22,19 @@ export default defineConfig(({ mode }) => {
       {
         name: 'enforce-edition-isolation',
         generateBundle() {
-          if (edition === 'free') {
-            for (const moduleId of this.getModuleIds()) {
-              if (moduleId.replaceAll('\\', '/').includes('/data/editions/full/')) {
-                this.error(`Full lexicon module in free edition: ${moduleId}`);
-              }
+          for (const moduleId of this.getModuleIds()) {
+            const path = moduleId.replaceAll('\\', '/').split('?')[0];
+            if (!path?.startsWith(root)) continue;
+            const relative = path.slice(root.length);
+            if (relative.startsWith('staging/') || relative.startsWith('data/delivery/')) {
+              this.error(`Unreleased input in product bundle: ${moduleId}`);
+            }
+            if (
+              edition === 'free' &&
+              (relative.startsWith('data/editions/full/') ||
+                relative === 'src/content/stories/full.ts')
+            ) {
+              this.error(`Full edition module in free bundle: ${moduleId}`);
             }
           }
         },

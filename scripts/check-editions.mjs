@@ -14,6 +14,7 @@ function filesUnder(directory) {
 
 const markers = [
   'w_maintain.s2',
+  'after-the-last-bus',
   'nevertheless',
   'interdisciplinary',
   'book_cet4',
@@ -53,5 +54,6 @@ for (const edition of ['free', 'full']) {
     }
   }
   assert.ok(contents.some(([, file]) => file.includes('book_free_trial')));
+  assert.ok(contents.some(([, file]) => file.includes('雨中的修理间')));
   console.log(`Edition isolation verified: ${edition}, ${files.length} files`);
 }
