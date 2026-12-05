@@ -46,7 +46,15 @@ for (const edition of ['free', 'full']) {
   }
   const examChunks = files.filter((file) => /\/assets\/exam-[a-z0-9]+-.*\.js$/.test(file));
   assert.equal(examChunks.length, edition === 'full' ? 5 : 0);
-  for (const marker of ['sourceOccurrences', 'numberGaps', 'wordRaw', 'VOCAB_UNCERTAIN']) {
+  for (const marker of [
+    'sourceOccurrences',
+    'numberGaps',
+    'wordRaw',
+    'VOCAB_UNCERTAIN',
+    'editorial_verified',
+    'OCCURRENCE_MAPPING',
+    'pending_editorial',
+  ]) {
     assert.ok(
       !contents.some(([, file]) => file.includes(marker)),
       `Audit data reached ${edition}: ${marker}`,

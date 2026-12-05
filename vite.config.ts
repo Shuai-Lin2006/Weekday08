@@ -46,7 +46,8 @@ export default defineConfig(({ mode }) => {
             if (
               relative.startsWith('staging/') ||
               relative.startsWith('data/delivery/') ||
-              relative.startsWith('reports/vocab-import-r5/')
+              relative.startsWith('reports/vocab-import-r5/') ||
+              relative.startsWith('reports/vocab-quality-r5-1/')
             ) {
               this.error(`Unreleased input in product bundle: ${moduleId}`);
             }

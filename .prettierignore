@@ -3,3 +3,4 @@ coverage/
 package-lock.json
 data/editions/full/imported/*.json
 reports/vocab-import-r5/
+reports/vocab-quality-r5-1/VOCAB_QUALITY_MANIFEST.json

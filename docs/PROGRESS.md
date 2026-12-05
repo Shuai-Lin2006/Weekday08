@@ -55,3 +55,8 @@
 
 - 审计 550 个页面、21,151 条可见记录，五套词书独立入库 20,924 个词头。双构建隔离通过。
 - 高考原件缺五个编号，两条 `#VALUE!` 行保持隔离。考研 upgrade 的音标待复核。详见 [导入报告](../reports/vocab-import-r5/VOCAB_IMPORT_REPORT.md) 与 [R5 交接](R5_HANDOFF.md)。
+
+## R5.1 质量终审进展 · 2026-12-05
+
+- 五套词书 21,151 个可见源记录及 20,924 个 R5 词头全量对照。新版测试词库含 20,923 个词头。内容终审尚未达到发布标准。
+- [词库质量报告](../reports/vocab-quality-r5-1/VOCAB_QUALITY_FINAL_REPORT.md)记录修复和待复核，[学习流程审计](../reports/vocab-quality-r5-1/LEARNING_FLOW_AUDIT.md)记录只读核验及 R5.2 差异。

@@ -3,6 +3,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 import { lexicon as free } from '../data/editions/free';
 import { lexicon } from '../data/editions/full/product';
+import { createSession } from '../src/core/session/session';
 import { applyReview, makeReviewLog, newProgress } from '../src/core/memory/progress';
 import { exportBackup, importBackup } from '../src/data/backup';
 import { readBookCoverage } from '../src/data/bookCoverage';
@@ -43,7 +44,7 @@ describe('R5 exam catalogue', () => {
   it('selects exactly five independent source books in full and leaves free unchanged', () => {
     expect(catalog.books.map(({ category, entries }) => [category, entries.length])).toEqual([
       ['zhongkao', 1597],
-      ['gaokao', 3864],
+      ['gaokao', 3863],
       ['cet4', 4424],
       ['cet6', 5549],
       ['kaoyan', 5490],
@@ -164,5 +165,35 @@ describe('R5 exam catalogue', () => {
       await sourceDb.delete();
       await restoredDb.delete();
     }
+  });
+  it('learns corrected senses while preserving historical IDs and excluding quarantined cards', () => {
+    const entries = lexicon.books.find(({ category }) => category === 'gaokao')!.entries;
+    const slice = entries.find(({ wordId }) => wordId === 'w_slice')!;
+    const oldId = 'w_slice.s17749939168190109397';
+    expect(slice.retainedSenseIds).toContain(oldId);
+    expect(catalog.getSense(oldId)?.sense.coreMeaningZh).toBe('片&切，割');
+    expect(catalog.getSense(slice.requiredSenseIds[0]!)?.sense.coreMeaningZh).toBe('薄片');
+    expect(
+      catalog.candidates('book_gaokao', 'full').find(({ senseId }) => senseId === oldId),
+    ).toMatchObject({ existingProgressOnly: true });
+    expect(entries.some(({ wordId }) => wordId === 'w_sideroad')).toBe(false);
+  });
+
+  it('admits four new candidates from a thousands-entry source deck at the app budget', () => {
+    const candidates = catalog
+      .candidates('book_cet6', 'full')
+      .filter((item) => !item.existingProgressOnly);
+    const run = createSession({
+      id: 'r51-large-book',
+      now,
+      utcOffsetMinutes: 480,
+      minutes: 5,
+      mode: 'quick',
+      seed: 17,
+      candidates,
+    });
+    expect(candidates.length).toBe(5549);
+    expect(run.items.length).toBe(4);
+    expect(run.items.every(({ band }) => band === 'new')).toBe(true);
   });
 });

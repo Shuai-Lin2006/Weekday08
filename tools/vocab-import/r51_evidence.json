@@ -1,0 +1,81 @@
+{
+  "gaokao:index:0": {
+    "ipaFrom": ["zhongkao", "index:1375"],
+    "evidence": "高考 PDF 第1页 0 行印为 telegraph 的音标。中考同词同义，CMUdict 可对照 television。",
+    "coreBasis": "源文件此处仅列常见媒介义“电视”，ECDICT 与中考同义。",
+    "editorial": true
+  },
+  "gaokao:index:588": {
+    "ipaFrom": ["cet4", "index:1380"],
+    "evidence": "高考 PDF 第18页 588 行的原词为 fridge，音标对应等号右侧的 refrigerator。四级第40页及 CMUdict 对应 fridge。",
+    "coreBasis": "对照源括注、四级和 ECDICT，本词在此指冰箱；原件没有其他独立义项。",
+    "editorial": true
+  },
+  "zhongkao:index:528": {
+    "ipaFrom": ["cet4", "index:1380"],
+    "evidence": "中考源编号 528 的括注和音标对应 refrigerator。保留原始记录，四级第40页及 CMUdict 对应实际词头 fridge。",
+    "coreBasis": "中考仅列常用设备义“冰箱”，源括注与 ECDICT 一致。",
+    "editorial": true
+  },
+  "gaokao:index:1203": {
+    "headword": "hide-and-seek",
+    "pos": "n.",
+    "evidence": "高考 PDF 第36页 1203 行拼写连写，注音印作 haɪd-ənd-siːk。ECDICT 的 hide-and-seek 同义词性为 n.，其分词和重音可核对。"
+  },
+  "gaokao:index:1323": {
+    "headword": "Middle East",
+    "evidence": "高考 PDF 第40页 1323 行原件两词连写且保留大写，中文为中东，与 ECDICT 同一地名交叉核对。"
+  },
+  "gaokao:index:1326": {
+    "ipaFrom": ["cet4", "index:1223"],
+    "evidence": "高考 PDF 第40页 1326 行原注音对应 sickness，四级第35页同词和 CMUdict 支持 side。",
+    "gloss": "旁边；侧面",
+    "coreBasis": "从该行四个近义表达中选表示方位的两个，ECDICT 同义释义；原来的边、面继续保留。",
+    "editorial": true
+  },
+  "gaokao:index:2313": {
+    "ipaFrom": ["cet4", "index:1111"],
+    "evidence": "高考 PDF 第69页 2313 行原注音对应 sleeve，四级第32页同词和 CMUdict 支持 slice。",
+    "gloss": "薄片",
+    "coreBasis": "保留原件名词“片”并据四级第32页和 ECDICT 收窄为可单独学习的“薄片”；另列动词“切，割”。",
+    "editorial": true
+  },
+  "gaokao:index:2547": {
+    "headword": "roller skating",
+    "evidence": "高考 PDF 第76页 2547 行确实印作 rollerskatingn，缺音标。ECDICT 的 roller skating 与该行释义滑旱冰一致。未推断缺失口音或词性。"
+  },
+  "gaokao:index:2717": {
+    "pos": "abbr.",
+    "gloss": "female 或 foot、feet 的缩写",
+    "evidence": "高考 PDF 第81页 2717 行源词头为 f，释义字段明示缩写及所指全形。原中文义和原列留在扩展与出现映射。 同一单元印有 [ef]，与 ECDICT 字母 F 对照。",
+    "ipa": "ef"
+  },
+  "gaokao:index:3473": {
+    "headword": "bank account",
+    "evidence": "高考 PDF 第103页 3473 行词头连写，原发音与中文字段指向银行账户，ECDICT 以两词收录。",
+    "coreBasis": "源文件在此仅列银行账户这一个明确金融义，术语范围与 ECDICT 一致。",
+    "editorial": true
+  },
+  "gaokao:index:3495": {
+    "headword": "table manners",
+    "evidence": "高考 PDF 第103页 3495 行词头连写，原中文为餐桌礼节和用餐规矩，ECDICT 双词词头释义相符。"
+  },
+  "gaokao:index:3913": {
+    "ipaFrom": ["cet4", "index:1200"],
+    "evidence": "高考 PDF 第116页 3913 行原注音对应 telegraph，四级第34页同词和 CMUdict 支持 telephone。",
+    "pos": "n.",
+    "gloss": "电话",
+    "coreBasis": "原件有名词与动词；本轮将常见物品义列首，动词“打电话”独立保留。该判断是学习展示选择。",
+    "editorial": true
+  },
+  "kaoyan:91:line:32": {
+    "ipa": "ʌpˈɡreɪd",
+    "evidence": "考研 PDF 第91页错位三列拼合后有动词读法，词性为 v.。六级第80页 3413 行为 vt. 同义，CMUdict 有 AH0 P G R EY1 D。保留原件中其他读法证据，显示动词读法。",
+    "coreBasis": "该行明确为动词，合并“提升、使升级”的两个近义表达，六级同词及 ECDICT 的动词义交叉支持。",
+    "editorial": true
+  },
+  "gaokao:index:3777": {
+    "quarantine": true,
+    "evidence": "高考 PDF 第112页 3777 行的 sideroad 与 (AmE sidewalk) 和人行道互相矛盾。不能确认目标词是支路还是人行道，整条隔离，原文保留。"
+  }
+}

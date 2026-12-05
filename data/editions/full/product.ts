@@ -22,9 +22,10 @@ type ImportedRecord = readonly [
   pronunciation: SourceDetails['pronunciation'],
   wordId: string,
   senseId: string,
+  previous?: readonly (readonly [pos: string, meaning: string, senseId: string])[],
 ];
 
-const contentVersion = 'r5-source-2026-12-05';
+const contentVersion = 'r5.1-quality-2026-12-05';
 const sources = [
   ['zhongkao', '中考英语', middleSchool],
   ['gaokao', '高考英语', highSchool],
@@ -44,6 +45,50 @@ function comparablePos(pos: string) {
   return pos === 'vi.' || pos === 'vt.' ? 'v.' : pos;
 }
 
+function registerSense(
+  headword: string,
+  wordId: string,
+  importedId: string,
+  pos: string,
+  coreMeaningZh: string,
+) {
+  const existing = words.get(wordId);
+  const old = oldWords.get(wordId);
+  const equivalent = old?.senses.find(
+    (sense) =>
+      sense.coreMeaningZh === coreMeaningZh && comparablePos(sense.pos) === comparablePos(pos),
+  );
+  const senseId = equivalent?.senseId ?? importedId;
+  if (!senses.has(senseId)) {
+    const sense: WordSense = {
+      senseId,
+      pos,
+      coreMeaningZh,
+      order: (existing?.senses.length ?? 0) + 1,
+      visualRefs: old?.senses[0]?.visualRefs,
+    };
+    senses.set(senseId, sense);
+    words.set(
+      wordId,
+      existing
+        ? { ...existing, senses: [...existing.senses, sense] }
+        : {
+            wordId,
+            headword,
+            senses: [sense],
+            frequencyMeta: { source: 'unverified', rank: null },
+            provenance: {
+              source: 'R5 supplied source archive',
+              license: 'use confirmed by project owner',
+              contentVersion,
+              reviewStatus: 'draft',
+            },
+          },
+    );
+  }
+  return senseId;
+}
+
 const books: ExamBook[] = sources.map(([category, title, input]) => {
   const bookId = `book_${category}`;
   const entries = (input as unknown as readonly ImportedRecord[]).map(
@@ -57,47 +102,18 @@ const books: ExamBook[] = sources.map(([category, title, input]) => {
       pronunciation,
       wordId,
       importedId,
+      previous,
     ]) => {
-      const existing = words.get(wordId);
-      const old = oldWords.get(wordId);
-      const equivalent = old?.senses.find(
-        (sense) =>
-          sense.coreMeaningZh === coreMeaningZh && comparablePos(sense.pos) === comparablePos(pos),
-      );
-      const senseId = equivalent?.senseId ?? importedId;
-      if (!senses.has(senseId)) {
-        const sense: WordSense = {
-          senseId,
-          pos,
-          coreMeaningZh,
-          order: (existing?.senses.length ?? 0) + 1,
-          visualRefs: old?.senses[0]?.visualRefs,
-        };
-        senses.set(senseId, sense);
-        words.set(
-          wordId,
-          existing
-            ? { ...existing, senses: [...existing.senses, sense] }
-            : {
-                wordId,
-                headword,
-                senses: [sense],
-                frequencyMeta: { source: 'unverified', rank: null },
-                provenance: {
-                  source: 'R5 supplied source archive',
-                  license: 'use confirmed by project owner',
-                  contentVersion,
-                  reviewStatus: 'auto_checked',
-                },
-              },
-        );
-      }
+      const senseId = registerSense(headword, wordId, importedId, pos, coreMeaningZh);
+      const historical =
+        previous?.map(([priorPos, meaning, priorId]) =>
+          registerSense(headword, wordId, priorId, priorPos, meaning),
+        ) ?? [];
+      const legacy = oldWords.get(wordId)?.senses.map((item) => item.senseId) ?? [];
       return {
         wordId,
         requiredSenseIds: [senseId],
-        retainedSenseIds: old?.senses
-          .filter((item) => item.senseId !== senseId)
-          .map((item) => item.senseId),
+        retainedSenseIds: [...new Set([...legacy, ...historical])].filter((id) => id !== senseId),
         displayOrder,
         tier: 'core' as const,
         selectionBasis: 'source_order' as const,
