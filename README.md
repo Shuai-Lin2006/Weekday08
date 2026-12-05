@@ -13,7 +13,7 @@ npm ci
 npm run dev
 ```
 
-默认打开免费构建的开发样本 [127.0.0.1:5173](http://127.0.0.1:5173)。运行 `VITE_EDITION=full npm run dev` 可选择五类考试的验证词包。
+默认打开免费体验包 [127.0.0.1:5173](http://127.0.0.1:5173)。运行 `VITE_EDITION=full npm run dev` 后，在「设置 → 词书」可切换 R5 从原始资料导入的五套考试词库。
 
 ## 检查与预览
 
@@ -29,6 +29,8 @@ npm run preview -- --outDir dist/editions/free
 
 双构建产物为 `dist/editions/free` 和 `dist/editions/full`。在生产预览 [127.0.0.1:4173](http://127.0.0.1:4173) 等待离线就绪，再模拟断网、普通刷新并继续上次会话。不同端口拥有独立的 IndexedDB，可在设置页导出或合并备份 JSON。
 
+- [R5 词库导入报告](reports/vocab-import-r5/VOCAB_IMPORT_REPORT.md)
+- [R5 工程交接](docs/R5_HANDOFF.md)
 - [R2-C 整合交付](docs/R2_C_HANDOFF.md)
 - [R2-B 工程交付](docs/R2_B_HANDOFF.md)
 - [R2-A 最终收口](docs/R2_A_FINAL_CLOSURE.md)

@@ -171,12 +171,14 @@ export function CoreDebug({ repository }: { repository: LearningRepository }) {
                   <p>{content.sense.coreMeaningZh}</p>
                   {(snapshot?.mode === 'deep' ||
                     view.exposureNumber > 1 ||
-                    view.phase === 'remediation') && (
-                    <p>
-                      {content.sense.primaryCollocation.en} · {content.sense.primaryCollocation.zh}
-                    </p>
-                  )}
-                  {snapshot?.mode === 'deep' && (
+                    view.phase === 'remediation') &&
+                    content.sense.primaryCollocation && (
+                      <p>
+                        {content.sense.primaryCollocation.en} ·{' '}
+                        {content.sense.primaryCollocation.zh}
+                      </p>
+                    )}
+                  {snapshot?.mode === 'deep' && content.sense.basicExample && (
                     <p>
                       {content.sense.basicExample.en} · {content.sense.basicExample.zh}
                     </p>

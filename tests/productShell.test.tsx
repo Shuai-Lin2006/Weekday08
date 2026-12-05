@@ -1,6 +1,6 @@
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it, vi } from 'vitest';
-import { lexicon } from '../data/editions/free';
+import { lexicon, pledge as pledgeWord } from '../data/editions/free';
 import { cacheStatus, isInstallPrompt } from '../src/app/pwaLifecycle';
 import { parseRoute, studyHref } from '../src/app/routes';
 import type { SessionSnapshot } from '../src/core/session/types';
@@ -26,7 +26,7 @@ const recall: Current = {
   evidence: undefined,
   exposureNumber: 3,
 };
-const pledge = catalog.getSense(recall.senseId)!.sense;
+const pledge = pledgeWord.senses[0]!;
 
 function html(step: Current, mode: 'quick' | 'deep' = 'quick') {
   return renderToStaticMarkup(

@@ -1,3 +1,4 @@
+import { SourceDetails } from './SourceDetails';
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
 import { sessionView } from '../../core/session/session';
 import type { SessionAction, SessionSnapshot } from '../../core/session/types';
@@ -16,6 +17,7 @@ export function StudyStep({
   step,
   catalog,
   mode,
+  bookId,
   onAction,
   header,
   theme = 'art',
@@ -24,12 +26,13 @@ export function StudyStep({
   step: ActiveStep;
   catalog: StudyCatalog;
   mode: SessionSnapshot['mode'];
+  bookId?: string;
   onAction: (action: SessionAction) => void;
   header?: ReactNode;
   theme?: StudyPreferences['theme'];
   motion?: StudyPreferences['motion'];
 }) {
-  const content = projectStudyContent(catalog, step, mode);
+  const content = projectStudyContent(catalog, step, mode, bookId);
   const { attemptId, phase } = step;
   const art = content.kind === 'revealed' && theme !== 'focus' ? content.artwork : undefined;
   if (content.kind === 'missing')
@@ -75,6 +78,12 @@ export function StudyStep({
         {content.kind === 'revealed' && (
           <div data-study-answer>
             <p className="art-meaning">{content.meaning}</p>
+            {content.source && (
+              <SourceDetails
+                source={content.source}
+                showExpanded={mode === 'deep' || phase === 'verify' || phase === 'peeked'}
+              />
+            )}
             {content.context.map((pair) => (
               <p key={pair.en} className="art-context">
                 <span lang="en">{pair.en}</span>
@@ -251,6 +260,7 @@ function ActiveStudy({
           step={view}
           catalog={catalog}
           mode={snapshot.mode}
+          bookId={book?.bookId}
           header={header}
           theme={preferences.theme}
           motion={preferences.motion}

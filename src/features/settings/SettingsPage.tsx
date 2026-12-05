@@ -89,9 +89,9 @@ export function SettingsPage({
               onPreferences({ ...preferences, bookId: event.currentTarget.value })
             }
           >
-            {books.map(({ bookId, title }) => (
+            {books.map(({ bookId, title, entries }) => (
               <option key={bookId} value={bookId}>
-                {title}
+                {title} · {entries.length} 词
               </option>
             ))}
           </select>

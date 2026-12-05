@@ -27,9 +27,15 @@ export function normalizePreferences(value: unknown, books: readonly ExamBook[])
 export function readStudyPreferences(books: readonly ExamBook[]) {
   try {
     const raw = window.localStorage.getItem(key);
+    const saved = raw ? (JSON.parse(raw) as unknown) : null;
+    const value = normalizePreferences(saved, books);
+    const savedBook =
+      saved && typeof saved === 'object' && 'bookId' in saved ? saved.bookId : undefined;
     return {
-      value: normalizePreferences(raw ? (JSON.parse(raw) as unknown) : null, books),
+      value,
       configured: raw !== null,
+      retiredBookId:
+        typeof savedBook === 'string' && savedBook !== value.bookId ? savedBook : undefined,
     };
   } catch {
     return { value: normalizePreferences(null, books), configured: false };

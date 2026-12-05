@@ -15,7 +15,24 @@ export default defineConfig(({ mode }) => {
     resolve: {
       alias: {
         '@stories': fileURLToPath(new URL(`./src/content/stories/${edition}.ts`, import.meta.url)),
-        '@edition': fileURLToPath(new URL(`./data/editions/${edition}/index.ts`, import.meta.url)),
+        '@edition': fileURLToPath(
+          new URL(
+            edition === 'free'
+              ? './data/editions/free/index.ts'
+              : './data/editions/full/product.ts',
+            import.meta.url,
+          ),
+        ),
+      },
+    },
+    build: {
+      rolldownOptions: {
+        output: {
+          manualChunks(id) {
+            const book = /\/data\/editions\/full\/imported\/([a-z0-9]+)\.json$/.exec(id)?.[1];
+            return book ? `exam-${book}` : undefined;
+          },
+        },
       },
     },
     plugins: [
@@ -26,7 +43,11 @@ export default defineConfig(({ mode }) => {
             const path = moduleId.replaceAll('\\', '/').split('?')[0];
             if (!path?.startsWith(root)) continue;
             const relative = path.slice(root.length);
-            if (relative.startsWith('staging/') || relative.startsWith('data/delivery/')) {
+            if (
+              relative.startsWith('staging/') ||
+              relative.startsWith('data/delivery/') ||
+              relative.startsWith('reports/vocab-import-r5/')
+            ) {
               this.error(`Unreleased input in product bundle: ${moduleId}`);
             }
             if (

@@ -4,9 +4,12 @@ export const contentVersion = 'r2-a-fixtures-v1';
 
 export function word(
   headword: string,
-  senses: readonly Omit<WordSense, 'senseId' | 'order'>[],
+  senses: readonly (Omit<WordSense, 'senseId' | 'order'> &
+    Required<Pick<WordSense, 'basicExample' | 'primaryCollocation'>>)[],
   extra?: Pick<LexiconWord, 'syllableBreaks' | 'inflections'>,
-): LexiconWord {
+): LexiconWord & {
+  senses: readonly (WordSense & Required<Pick<WordSense, 'basicExample' | 'primaryCollocation'>>)[];
+} {
   const wordId = `w_${headword}`;
   return {
     wordId,

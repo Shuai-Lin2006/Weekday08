@@ -91,6 +91,7 @@ export function App({
             catalog={catalog}
             preferences={preferences.value}
             configured={preferences.configured}
+            retiredBookId={preferences.retiredBookId}
           />
         )}
         {route.page === 'study' && route.sessionId && (

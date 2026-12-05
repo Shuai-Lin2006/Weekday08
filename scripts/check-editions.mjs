@@ -44,6 +44,14 @@ for (const edition of ['free', 'full']) {
     );
     assert.equal(matches.length > 0, edition === 'full', `${edition} marker: ${marker}`);
   }
+  const examChunks = files.filter((file) => /\/assets\/exam-[a-z0-9]+-.*\.js$/.test(file));
+  assert.equal(examChunks.length, edition === 'full' ? 5 : 0);
+  for (const marker of ['sourceOccurrences', 'numberGaps', 'wordRaw', 'VOCAB_UNCERTAIN']) {
+    assert.ok(
+      !contents.some(([, file]) => file.includes(marker)),
+      `Audit data reached ${edition}: ${marker}`,
+    );
+  }
   const serviceWorker = readFileSync(join(output, 'sw.js'), 'utf8');
   for (const [path] of contents) {
     if (path.startsWith(join(output, 'assets'))) {

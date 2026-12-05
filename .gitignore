@@ -10,3 +10,4 @@ coverage/
 .DS_Store
 .playwright/
 test-results/
+tools/vocab-import/__pycache__/

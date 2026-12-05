@@ -11,11 +11,13 @@ export function HomePage({
   catalog,
   preferences,
   configured,
+  retiredBookId,
 }: {
   repository: LearningRepository;
   catalog: StudyCatalog;
   preferences: StudyPreferences;
   configured: boolean;
+  retiredBookId?: string;
 }) {
   const [failure, setFailure] = useState(false);
   const [retry, setRetry] = useState(0);
@@ -27,10 +29,18 @@ export function HomePage({
         const now = Date.now();
         const { mode, path, bookId } = preferences;
         // For a pre-R2-C snapshot, prefer the selected book and otherwise find the book it belongs to.
-        const recent = configured ? undefined : await repository.recentActive();
+        const recent = configured && !retiredBookId ? undefined : await repository.recentActive();
         const prior =
           recent && now - recent.updatedAt < MGE_CONFIG.sessionTtlMs ? recent : undefined;
         if (cancelled) return;
+        if (
+          prior?.bookContext &&
+          prior.bookContext.bookId === retiredBookId &&
+          prior.items.every(({ senseId }) => Boolean(catalog.getSense(senseId)))
+        ) {
+          window.location.replace(studyHref(prior.id));
+          return;
+        }
         const selected = catalog.books.find((book) => book.bookId === bookId);
         const inferred =
           prior && !prior.bookContext && prior.items.length
@@ -70,7 +80,7 @@ export function HomePage({
     return () => {
       cancelled = true;
     };
-  }, [repository, catalog, preferences, configured, retry]);
+  }, [repository, catalog, preferences, configured, retiredBookId, retry]);
 
   return (
     <section className="entry-cover">

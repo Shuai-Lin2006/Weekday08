@@ -5,7 +5,7 @@ import type { Candidate, SessionCommand } from '../core/session/types';
 import { LearningDb, type BookContext, type StoredSession } from './learningDb';
 
 type StartOptions = Omit<Parameters<typeof createSession>[0], 'candidates'> & {
-  candidates: readonly Omit<Candidate, 'progress'>[];
+  candidates: readonly (Omit<Candidate, 'progress'> & { existingProgressOnly?: boolean })[];
   bookContext?: BookContext;
   resumeExisting?: boolean;
   acceptLegacyMode?: boolean;
@@ -82,6 +82,10 @@ export class LearningRepository {
       const saved = await db.senseProgress.bulkGet(ids);
       const progress = new Map(ids.map((id, index) => [id, saved[index]]));
       const candidates = options.candidates
+        .filter(
+          ({ senseId, existingProgressOnly }) =>
+            !existingProgressOnly || Boolean(progress.get(senseId)?.card),
+        )
         .filter(
           ({ senseId, requiresDepthOf }) =>
             !requiresDepthOf ||

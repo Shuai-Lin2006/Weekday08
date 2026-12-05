@@ -3,7 +3,7 @@ import type { Mode, SessionAction, SessionSnapshot } from '../../core/session/ty
 import type { LearningRepository } from '../../data/learningRepository';
 import { choiceLabels, type createCatalog } from '../../data/lexicon/catalog';
 import { editorialArt, type ArtworkId } from './editorialAssets';
-import type { Bilingual } from '../../data/lexicon/types';
+import type { Bilingual, SourceDetails } from '../../data/lexicon/types';
 
 export type StudyCatalog = ReturnType<typeof createCatalog>;
 export type StudyView = ReturnType<typeof sessionView>;
@@ -19,19 +19,23 @@ export type StudyContent =
       meaning: string;
       context: readonly Bilingual[];
       artwork?: ArtworkId;
+      source?: SourceDetails;
     };
 
 export function projectStudyContent(
   catalog: StudyCatalog,
   step: Current,
   mode: Mode,
+  bookId?: string,
 ): StudyContent {
   const entry = catalog.getSense(step.senseId);
   if (!entry || entry.word.wordId !== step.wordId) return { kind: 'missing' };
   const {
-    word: { headword },
+    word: { headword: defaultHeadword },
     sense,
   } = entry;
+  const source = bookId ? catalog.sourceDetails(bookId, step.wordId, step.senseId) : undefined;
+  const headword = source?.headword ?? defaultHeadword;
   if (step.phase === 'recall') return { kind: 'recall', headword };
   if (step.phase === 'objective') {
     const labels = choiceLabels(sense);
@@ -58,7 +62,8 @@ export function projectStudyContent(
     kind: 'revealed',
     headword,
     meaning: sense.coreMeaningZh,
-    context,
+    context: source ? [] : context.filter((item) => item !== undefined),
+    source,
     artwork: editorialArt(sense),
   };
 }

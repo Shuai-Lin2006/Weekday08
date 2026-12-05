@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import type { StudyPreferences } from '../../data/studyPreferences';
 import { EditorialAccent, EditorialScene } from '../study/EditorialScene';
+import { SourceDetails } from '../study/SourceDetails';
 import { LocalPronunciation } from '../study/LocalPronunciation';
 import { editorialArt } from '../study/editorialAssets';
 import type { StudyCatalog } from '../study/studyFlow';
@@ -26,6 +27,8 @@ export function FlowPage({
     );
   }
   const { word, sense } = current;
+  const source = catalog.sourceDetails(preferences.bookId, word.wordId, sense.senseId);
+  const headword = source?.headword ?? word.headword;
   const art = preferences.theme === 'focus' ? undefined : editorialArt(sense);
   return (
     <section className="study-poster" data-surface={art ?? 'paper'} aria-labelledby="flow-title">
@@ -39,19 +42,22 @@ export function FlowPage({
         </span>
       </header>
       <div className="poster-composition">
-        <LocalPronunciation headword={word.headword} />
+        <LocalPronunciation headword={headword} />
         <h2
           className="art-hero-word"
-          data-long={word.headword.length >= 11 ? 'true' : undefined}
+          data-long={headword.length >= 11 ? 'true' : undefined}
           lang="en"
         >
-          {word.headword}
+          {headword}
         </h2>
         {art && <EditorialAccent key={word.wordId} id={art} motion={preferences.motion} />}
         <p className="art-meaning">{sense.coreMeaningZh}</p>
-        <p className="art-context" lang="en">
-          {sense.basicExample.en}
-        </p>
+        {source && <SourceDetails source={source} showExpanded />}
+        {!source && sense.basicExample && (
+          <p className="art-context" lang="en">
+            {sense.basicExample.en}
+          </p>
+        )}
       </div>
       <footer>
         {cursor === items.length - 1 && <p role="status">已到词书末尾。</p>}
