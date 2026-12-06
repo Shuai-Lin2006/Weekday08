@@ -24,7 +24,7 @@
   <body>
     <a class="skip" href="#main">跳到正文</a>
 
-    <header class="masthead">
+    <header class="masthead" id="top">
       <div class="bound header-inner">
         <a class="brand" href="/" aria-label="星期八官网首页">
           <img src="/assets/mark.svg" width="34" height="34" alt="" />
@@ -35,6 +35,7 @@
           <a href="#story">做减法</a>
           <a href="#flow">学习流程</a>
           <a href="#guide">使用指南</a>
+          <a href="#install">安装指南</a>
           <a href="#faq">常见问题</a>
         </nav>
         <div class="header-actions">
@@ -51,8 +52,8 @@
               <a href="#flow">学习流程</a>
               <a href="#guide">使用指南</a>
               <a href="#faq">常见问题</a>
-              <a href="#install">安装</a>
-              <a href="#get">获取方式</a>
+              <a href="#install">安装指南</a>
+              <a href="#get">开始背词</a>
               @@HEADER_CTA@@
             </nav>
           </details>
@@ -625,7 +626,7 @@
               <h2 id="books-title">从你的考试出发。</h2>
             </div>
             <p class="section-intro">
-              聚焦四级、六级和考研三个进阶梯度。以下数量直接读取当前开源体验版词书构建。
+              聚焦大学英语四级、六级与考研英语。以下数量直接读取当前词书构建。
             </p>
           </header>
           <div class="book-table">
@@ -634,22 +635,19 @@
               ><span class="mono">WORDS</span>
             </div>
             <div class="book-row">
-              <span class="mono">01</span><strong>CET-4</strong><span>大学英语四级 · 开源体验</span
+              <span class="mono">01</span><strong>CET-4</strong><span>大学英语四级</span
               ><b>@@CET4@@</b>
             </div>
             <div class="book-row">
-              <span class="mono">02</span><strong>CET-6</strong><span>大学英语六级 · 开源体验</span
+              <span class="mono">02</span><strong>CET-6</strong><span>大学英语六级</span
               ><b>@@CET6@@</b>
             </div>
             <div class="book-row">
-              <span class="mono">03</span><strong>POSTGRAD</strong><span>考研英语 · 开源体验</span
+              <span class="mono">03</span><strong>POSTGRAD</strong><span>考研英语</span
               ><b>@@KAOYAN@@</b>
             </div>
           </div>
-          <p class="book-note">
-            当前公开版本搭载本项目原创释义与 MIT
-            开源音标词库，免费开源、无需登录，三套词书共用同一份本地学习记录。
-          </p>
+          <p class="book-note">三套词书共用同一份本地学习记录，随时切换。</p>
         </div>
       </section>
 
@@ -669,7 +667,7 @@
               <span class="mono">01</span>
               <div>
                 <h3>直接在线打开</h3>
-                <p>点击「立即在线体验」即可打开星期八，或从 GitHub 仓库拉取源码自行部署。</p>
+                <p>点击「开始背词」即可打开星期八，或从 GitHub 仓库拉取源码自行部署。</p>
               </div>
             </article>
             <article>
@@ -769,48 +767,931 @@
           <header class="section-head">
             <div>
               <p class="eyebrow">07 / 安装指南</p>
-              <h2 id="install-title">把星期八放到桌面上。</h2>
+              <h2 id="install-title">把星期八，放进你的桌面。</h2>
             </div>
             <p class="section-intro">
-              完整版是
-              PWA，可以安装到手机或电脑桌面，像普通应用一样打开。安装不会改变学习数据，也不会额外创建账号。
+              不需要下载 APK，不需要应用商店。打开网页，添加到桌面，下次点击图标就能直接开始学习。
             </p>
           </header>
-          <div class="install-grid">
-            <article>
-              <span class="mono">01 / iOS</span>
-              <h3>iPhone / iPad</h3>
-              <ol>
-                <li>使用 Safari 打开星期八。</li>
-                <li>点击底部或顶部的分享按钮。</li>
-                <li>选择「添加到主屏幕」。</li>
-                <li>点击「添加」，返回桌面即可打开。</li>
-              </ol>
-            </article>
-            <article>
-              <span class="mono">02 / ANDROID</span>
-              <h3>Android</h3>
-              <ol>
-                <li>使用 Chrome 打开星期八。</li>
-                <li>点击浏览器右上角菜单。</li>
-                <li>选择「安装应用」或「添加到主屏幕」。</li>
-                <li>按照提示完成安装。</li>
-              </ol>
-            </article>
-            <article>
-              <span class="mono">03 / DESKTOP</span>
-              <h3>Windows / Mac</h3>
-              <ol>
-                <li>使用支持安装 PWA 的 Chrome 或 Edge。</li>
-                <li>打开星期八。</li>
-                <li>找到地址栏的安装图标，或在浏览器菜单中打开「安装应用」。</li>
-                <li>按照提示完成安装。</li>
-              </ol>
-            </article>
+
+          <div class="install-url-bar">
+            <div class="install-url-meta">
+              <span class="mono">学习应用网址</span>
+              <code id="install-app-url">@@APP_URL_TEXT@@</code>
+            </div>
+            <div class="install-url-actions">
+              <button
+                class="button quiet"
+                type="button"
+                data-copy-app-url
+                data-url="@@APP_URL_TEXT@@"
+              >
+                复制学习应用链接
+              </button>
+              <a
+                class="button primary"
+                href="@@APP_URL_TEXT@@"
+                target="_blank"
+                rel="noopener noreferrer"
+                >打开星期八<span class="external-mark" aria-hidden="true">↗</span></a
+              >
+            </div>
+            <p
+              class="install-copy-status"
+              id="install-copy-status"
+              role="status"
+              aria-live="polite"
+            ></p>
           </div>
-          <p class="install-note">
-            如果浏览器不提供安装入口，直接用浏览器打开即可，学习记录和离线缓存仍然有效。首次打开和版本更新需要联网；完成缓存后，即可在断网时继续使用。
-          </p>
+
+          <aside class="install-inapp" aria-labelledby="install-inapp-title">
+            <div class="install-inapp-head">
+              <span class="mono">先看这里 / 微信 · QQ · 小红书内置浏览器</span>
+              <h3 id="install-inapp-title">从微信、QQ 或小红书点进来？先用系统浏览器打开。</h3>
+              <p>内置浏览器不一定支持添加桌面快捷方式，建议先切到手机浏览器再添加：</p>
+            </div>
+            <ol class="install-inapp-steps">
+              <li><span class="mono">01</span>点击页面右上角 <mark class="menu-key">...</mark></li>
+              <li>
+                <span class="mono">02</span>选择 <mark class="menu-key">在浏览器打开</mark> 或
+                <mark class="menu-key">使用系统浏览器打开</mark>
+              </li>
+              <li><span class="mono">03</span>进入手机自带浏览器或 Chrome</li>
+              <li><span class="mono">04</span>按下方对应浏览器步骤添加到桌面</li>
+            </ol>
+            <p class="install-inapp-fallback">
+              如果找不到该选项，点击上方「复制学习应用链接」，粘贴到手机浏览器地址栏打开即可。
+            </p>
+          </aside>
+
+          <div class="install-devices" role="tablist" aria-label="选择设备类型">
+            <button
+              type="button"
+              role="tab"
+              id="tab-android"
+              aria-selected="true"
+              aria-controls="panel-android"
+              data-device-tab="android"
+            >
+              <span class="mono">01</span>Android 安卓手机
+            </button>
+            <button
+              type="button"
+              role="tab"
+              id="tab-ios"
+              aria-selected="false"
+              aria-controls="panel-ios"
+              data-device-tab="ios"
+            >
+              <span class="mono">02</span>iPhone / iPad
+            </button>
+            <button
+              type="button"
+              role="tab"
+              id="tab-desktop"
+              aria-selected="false"
+              aria-controls="panel-desktop"
+              data-device-tab="desktop"
+            >
+              <span class="mono">03</span>Windows / Mac 电脑
+            </button>
+          </div>
+
+          <div
+            class="install-panel"
+            id="panel-android"
+            role="tabpanel"
+            aria-labelledby="tab-android"
+            data-device-panel="android"
+          >
+            <div class="install-browser-bar" role="tablist" aria-label="选择安卓浏览器">
+              <button type="button" role="tab" aria-selected="true" data-browser-btn="vivo">
+                vivo 浏览器
+              </button>
+              <button type="button" role="tab" aria-selected="false" data-browser-btn="huawei">
+                华为浏览器
+              </button>
+              <button type="button" role="tab" aria-selected="false" data-browser-btn="xiaomi">
+                小米浏览器
+              </button>
+              <button type="button" role="tab" aria-selected="false" data-browser-btn="oppo">
+                OPPO 浏览器
+              </button>
+              <button type="button" role="tab" aria-selected="false" data-browser-btn="samsung">
+                三星浏览器
+              </button>
+              <button type="button" role="tab" aria-selected="false" data-browser-btn="chrome">
+                Chrome
+              </button>
+              <button type="button" role="tab" aria-selected="false" data-browser-btn="edge">
+                Edge
+              </button>
+              <button type="button" role="tab" aria-selected="false" data-browser-btn="firefox">
+                Firefox
+              </button>
+              <button type="button" role="tab" aria-selected="false" data-browser-btn="other">
+                其他安卓浏览器
+              </button>
+            </div>
+
+            <div class="install-stage">
+              <div class="install-steps-area">
+                <article class="browser-guide" data-browser-panel="vivo">
+                  <div class="browser-guide-head">
+                    <span class="mono">ANDROID / VIVO</span>
+                    <h3>vivo 自带浏览器</h3>
+                    <p>不同系统与浏览器版本的菜单位置与文字可能略有变化。</p>
+                  </div>
+                  <ol class="step-cards">
+                    <li><span class="step-num mono">01</span><span>打开星期八学习应用。</span></li>
+                    <li>
+                      <span class="step-num mono">02</span
+                      ><span
+                        >点击浏览器右上角 <mark class="menu-key">三个点</mark> 或底部菜单。</span
+                      >
+                    </li>
+                    <li>
+                      <span class="step-num mono">03</span
+                      ><span
+                        >找到 <mark class="menu-key">添加到桌面</mark>、<mark class="menu-key"
+                          >添加到主屏幕</mark
+                        >
+                        或 <mark class="menu-key">创建快捷方式</mark>。</span
+                      >
+                    </li>
+                    <li><span class="step-num mono">04</span><span>确认名称并添加。</span></li>
+                    <li>
+                      <span class="step-num mono">05</span
+                      ><span>返回手机桌面，点击图标即可打开。</span>
+                    </li>
+                  </ol>
+                </article>
+
+                <article class="browser-guide" data-browser-panel="huawei" hidden>
+                  <div class="browser-guide-head">
+                    <span class="mono">ANDROID / HUAWEI</span>
+                    <h3>华为浏览器</h3>
+                    <p>根据 HarmonyOS 与浏览器版本，菜单位置分为两种常见路径。</p>
+                  </div>
+                  <div class="guide-split">
+                    <div>
+                      <h4>HarmonyOS 5.0 及以上</h4>
+                      <ol class="step-cards">
+                        <li>
+                          <span class="step-num mono">01</span><span>打开星期八学习应用。</span>
+                        </li>
+                        <li>
+                          <span class="step-num mono">02</span
+                          ><span>点击页面右上角 <mark class="menu-key">∷</mark>。</span>
+                        </li>
+                        <li>
+                          <span class="step-num mono">03</span
+                          ><span>选择 <mark class="menu-key">添加至桌面</mark>。</span>
+                        </li>
+                        <li>
+                          <span class="step-num mono">04</span><span>确认名称并完成添加。</span>
+                        </li>
+                      </ol>
+                    </div>
+                    <div>
+                      <h4>较早版本</h4>
+                      <ol class="step-cards">
+                        <li>
+                          <span class="step-num mono">01</span
+                          ><span>点击页面右下方 <mark class="menu-key">∷</mark>。</span>
+                        </li>
+                        <li>
+                          <span class="step-num mono">02</span
+                          ><span>选择 <mark class="menu-key">添加至</mark>。</span>
+                        </li>
+                        <li>
+                          <span class="step-num mono">03</span
+                          ><span>选择 <mark class="menu-key">桌面</mark>。</span>
+                        </li>
+                        <li><span class="step-num mono">04</span><span>确认添加。</span></li>
+                      </ol>
+                    </div>
+                  </div>
+                </article>
+
+                <article class="browser-guide" data-browser-panel="xiaomi" hidden>
+                  <div class="browser-guide-head">
+                    <span class="mono">ANDROID / XIAOMI</span>
+                    <h3>小米浏览器</h3>
+                    <p>
+                      小米浏览器版本较多，菜单路径因设备而异。如果当前版本没有直接选项，建议使用
+                      Chrome 安卓版打开并添加。
+                    </p>
+                  </div>
+                  <ol class="step-cards">
+                    <li><span class="step-num mono">01</span><span>打开星期八学习应用。</span></li>
+                    <li>
+                      <span class="step-num mono">02</span
+                      ><span
+                        >点击浏览器 <mark class="menu-key">工具箱</mark> 或
+                        <mark class="menu-key">更多菜单</mark>。</span
+                      >
+                    </li>
+                    <li>
+                      <span class="step-num mono">03</span
+                      ><span
+                        >查找 <mark class="menu-key">添加到桌面</mark> 或
+                        <mark class="menu-key">添加快捷方式</mark>。</span
+                      >
+                    </li>
+                    <li><span class="step-num mono">04</span><span>按提示确认添加。</span></li>
+                  </ol>
+                </article>
+
+                <article class="browser-guide" data-browser-panel="oppo" hidden>
+                  <div class="browser-guide-head">
+                    <span class="mono">ANDROID / OPPO</span>
+                    <h3>OPPO 浏览器</h3>
+                    <p>菜单名称与入口位置可能随 ColorOS 和浏览器版本变化。</p>
+                  </div>
+                  <ol class="step-cards">
+                    <li><span class="step-num mono">01</span><span>打开星期八学习应用。</span></li>
+                    <li>
+                      <span class="step-num mono">02</span
+                      ><span
+                        >进入浏览器 <mark class="menu-key">菜单</mark> 或
+                        <mark class="menu-key">更多工具</mark>。</span
+                      >
+                    </li>
+                    <li>
+                      <span class="step-num mono">03</span
+                      ><span
+                        >查找 <mark class="menu-key">添加到桌面</mark> 或
+                        <mark class="menu-key">创建快捷方式</mark>。</span
+                      >
+                    </li>
+                    <li><span class="step-num mono">04</span><span>确认添加。</span></li>
+                  </ol>
+                </article>
+
+                <article class="browser-guide" data-browser-panel="samsung" hidden>
+                  <div class="browser-guide-head">
+                    <span class="mono">ANDROID / SAMSUNG INTERNET</span>
+                    <h3>三星浏览器（Samsung Internet）</h3>
+                    <p>支持通过底部菜单直接添加到主屏幕。</p>
+                  </div>
+                  <ol class="step-cards">
+                    <li><span class="step-num mono">01</span><span>打开星期八学习应用。</span></li>
+                    <li>
+                      <span class="step-num mono">02</span
+                      ><span>点击右下角 <mark class="menu-key">三横线菜单</mark>。</span>
+                    </li>
+                    <li>
+                      <span class="step-num mono">03</span
+                      ><span>选择 <mark class="menu-key">添加页面至</mark>。</span>
+                    </li>
+                    <li>
+                      <span class="step-num mono">04</span
+                      ><span>选择 <mark class="menu-key">主屏幕</mark>。</span>
+                    </li>
+                    <li><span class="step-num mono">05</span><span>修改名称并点击添加。</span></li>
+                  </ol>
+                </article>
+
+                <article class="browser-guide" data-browser-panel="chrome" hidden>
+                  <div class="browser-guide-head">
+                    <span class="mono">ANDROID / CHROME · 推荐</span>
+                    <h3>Google Chrome 安卓版</h3>
+                    <p>优先选择「安装应用」以获得更完整的独立窗口与离线体验。</p>
+                  </div>
+                  <ol class="step-cards">
+                    <li><span class="step-num mono">01</span><span>打开星期八学习应用。</span></li>
+                    <li>
+                      <span class="step-num mono">02</span
+                      ><span>点击右上角 <mark class="menu-key">三个点</mark>。</span>
+                    </li>
+                    <li>
+                      <span class="step-num mono">03</span
+                      ><span
+                        >选择 <mark class="menu-key">安装应用</mark> 或
+                        <mark class="menu-key">添加到主屏幕</mark>。</span
+                      >
+                    </li>
+                    <li>
+                      <span class="step-num mono">04</span
+                      ><span
+                        >出现
+                        <mark class="menu-key">安装应用</mark>
+                        时优先选择安装；若显示创建快捷方式则确认添加。</span
+                      >
+                    </li>
+                    <li>
+                      <span class="step-num mono">05</span><span>返回手机桌面测试打开。</span>
+                    </li>
+                  </ol>
+                </article>
+
+                <article class="browser-guide" data-browser-panel="edge" hidden>
+                  <div class="browser-guide-head">
+                    <span class="mono">ANDROID / EDGE</span>
+                    <h3>Microsoft Edge 安卓版</h3>
+                    <p>入口名称随 Edge 版本略有差异，按提示确认即可。</p>
+                  </div>
+                  <ol class="step-cards">
+                    <li><span class="step-num mono">01</span><span>打开星期八学习应用。</span></li>
+                    <li>
+                      <span class="step-num mono">02</span
+                      ><span>点击浏览器 <mark class="menu-key">菜单</mark>。</span>
+                    </li>
+                    <li>
+                      <span class="step-num mono">03</span
+                      ><span
+                        >查找 <mark class="menu-key">添加到手机</mark>、<mark class="menu-key"
+                          >添加到主屏幕</mark
+                        >
+                        或安装入口。</span
+                      >
+                    </li>
+                    <li><span class="step-num mono">04</span><span>按照提示确认添加。</span></li>
+                  </ol>
+                </article>
+
+                <article class="browser-guide" data-browser-panel="firefox" hidden>
+                  <div class="browser-guide-head">
+                    <span class="mono">ANDROID / FIREFOX</span>
+                    <h3>Firefox 安卓版</h3>
+                    <p>通过右上角菜单直接添加到主屏幕。</p>
+                  </div>
+                  <ol class="step-cards">
+                    <li><span class="step-num mono">01</span><span>打开星期八学习应用。</span></li>
+                    <li>
+                      <span class="step-num mono">02</span
+                      ><span>点击右上角 <mark class="menu-key">三个点</mark>。</span>
+                    </li>
+                    <li>
+                      <span class="step-num mono">03</span
+                      ><span>选择 <mark class="menu-key">添加到主屏幕</mark>。</span>
+                    </li>
+                    <li><span class="step-num mono">04</span><span>确认名称并添加。</span></li>
+                  </ol>
+                </article>
+
+                <article class="browser-guide" data-browser-panel="other" hidden>
+                  <div class="browser-guide-head">
+                    <span class="mono">ANDROID / GENERAL</span>
+                    <h3>其他安卓浏览器（如 QQ 浏览器、夸克等）</h3>
+                    <p>未单独逐一验证具体按钮位置，请按以下通用路径查找。</p>
+                  </div>
+                  <ol class="step-cards">
+                    <li><span class="step-num mono">01</span><span>打开星期八学习应用。</span></li>
+                    <li>
+                      <span class="step-num mono">02</span
+                      ><span>打开浏览器 <mark class="menu-key">更多菜单</mark>。</span>
+                    </li>
+                    <li>
+                      <span class="step-num mono">03</span
+                      ><span
+                        >查找 <mark class="menu-key">添加到桌面</mark> 或
+                        <mark class="menu-key">添加到主屏幕</mark>。</span
+                      >
+                    </li>
+                    <li>
+                      <span class="step-num mono">04</span
+                      ><span>若当前浏览器不支持，建议使用 Chrome 或手机自带浏览器打开添加。</span>
+                    </li>
+                  </ol>
+                </article>
+              </div>
+
+              <figure class="install-schematic" aria-label="安卓浏览器添加到桌面操作示意">
+                <svg viewBox="0 0 220 320" role="img" aria-label="手机浏览器菜单添加到桌面操作示意">
+                  <rect
+                    x="24"
+                    y="10"
+                    width="172"
+                    height="300"
+                    rx="26"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    opacity="0.45"
+                  />
+                  <rect
+                    x="36"
+                    y="34"
+                    width="148"
+                    height="24"
+                    rx="6"
+                    fill="currentColor"
+                    opacity="0.08"
+                  />
+                  <text
+                    x="48"
+                    y="50"
+                    font-size="9"
+                    fill="currentColor"
+                    opacity="0.65"
+                    font-family="monospace"
+                  >
+                    /Weekday08/app/
+                  </text>
+                  <circle cx="170" cy="46" r="10" fill="#4fd1a5" opacity="0.22" />
+                  <circle cx="170" cy="42" r="1.5" fill="#4fd1a5" />
+                  <circle cx="170" cy="46" r="1.5" fill="#4fd1a5" />
+                  <circle cx="170" cy="50" r="1.5" fill="#4fd1a5" />
+                  <rect
+                    x="52"
+                    y="88"
+                    width="116"
+                    height="92"
+                    rx="12"
+                    fill="currentColor"
+                    opacity="0.06"
+                    stroke="currentColor"
+                    stroke-opacity="0.2"
+                  />
+                  <text x="64" y="114" font-size="10" fill="currentColor" opacity="0.5">
+                    浏览器菜单
+                  </text>
+                  <rect
+                    x="62"
+                    y="126"
+                    width="96"
+                    height="26"
+                    rx="6"
+                    fill="#4fd1a5"
+                    opacity="0.2"
+                    stroke="#4fd1a5"
+                    stroke-width="1"
+                  />
+                  <text x="72" y="143" font-size="10" fill="#4fd1a5" font-weight="600">
+                    添加到桌面 / 安装
+                  </text>
+                  <line
+                    x1="110"
+                    y1="186"
+                    x2="110"
+                    y2="218"
+                    stroke="#4fd1a5"
+                    stroke-width="1.5"
+                    stroke-dasharray="3 3"
+                  />
+                  <rect
+                    x="88"
+                    y="226"
+                    width="44"
+                    height="44"
+                    rx="11"
+                    fill="#142536"
+                    stroke="#4fd1a5"
+                    stroke-width="1.4"
+                  />
+                  <text
+                    x="110"
+                    y="253"
+                    text-anchor="middle"
+                    font-size="14"
+                    fill="#4fd1a5"
+                    font-weight="700"
+                  >
+                    08
+                  </text>
+                  <text
+                    x="110"
+                    y="286"
+                    text-anchor="middle"
+                    font-size="10"
+                    fill="currentColor"
+                    opacity="0.72"
+                  >
+                    星期八
+                  </text>
+                </svg>
+                <figcaption><span class="mono">SCHEMATIC</span>操作示意（非实机截图）</figcaption>
+              </figure>
+            </div>
+          </div>
+
+          <div
+            class="install-panel"
+            id="panel-ios"
+            role="tabpanel"
+            aria-labelledby="tab-ios"
+            data-device-panel="ios"
+            hidden
+          >
+            <div class="install-browser-bar" role="tablist" aria-label="选择 iOS 浏览器">
+              <button type="button" role="tab" aria-selected="true" data-ios-btn="safari">
+                Safari（推荐）
+              </button>
+              <button type="button" role="tab" aria-selected="false" data-ios-btn="chrome-ios">
+                Chrome iOS
+              </button>
+              <button type="button" role="tab" aria-selected="false" data-ios-btn="other-ios">
+                其他 iOS 浏览器
+              </button>
+            </div>
+
+            <div class="install-stage">
+              <div class="install-steps-area">
+                <article class="browser-guide" data-ios-panel="safari">
+                  <div class="browser-guide-head">
+                    <span class="mono">iOS / SAFARI · 推荐</span>
+                    <h3>Safari（iPhone / iPad）</h3>
+                    <p>
+                      如果在分享菜单里找不到「添加到主屏幕」，请拉到分享菜单底部点击
+                      <mark class="menu-key">编辑操作</mark>，勾选添加该选项。
+                    </p>
+                  </div>
+                  <ol class="step-cards">
+                    <li>
+                      <span class="step-num mono">01</span
+                      ><span>打开 <mark class="menu-key">Safari</mark>。</span>
+                    </li>
+                    <li><span class="step-num mono">02</span><span>访问星期八学习应用。</span></li>
+                    <li>
+                      <span class="step-num mono">03</span
+                      ><span
+                        >点击底部或顶部的
+                        <mark class="menu-key">分享按钮</mark>（方框加向上箭头）。</span
+                      >
+                    </li>
+                    <li>
+                      <span class="step-num mono">04</span
+                      ><span>向下滑动找到 <mark class="menu-key">添加到主屏幕</mark>。</span>
+                    </li>
+                    <li>
+                      <span class="step-num mono">05</span
+                      ><span
+                        >如果出现
+                        <mark class="menu-key">作为网页 App 打开</mark> 选项，建议开启。</span
+                      >
+                    </li>
+                    <li>
+                      <span class="step-num mono">06</span
+                      ><span>点击右上角 <mark class="menu-key">添加</mark>。</span>
+                    </li>
+                    <li>
+                      <span class="step-num mono">07</span
+                      ><span>回到桌面，点击星期八图标即可打开。</span>
+                    </li>
+                  </ol>
+                </article>
+
+                <article class="browser-guide" data-ios-panel="chrome-ios" hidden>
+                  <div class="browser-guide-head">
+                    <span class="mono">iOS / CHROME</span>
+                    <h3>Chrome iOS</h3>
+                    <p>如果当前版本未提供该选项，请改用 Safari 打开并添加到主屏幕。</p>
+                  </div>
+                  <ol class="step-cards">
+                    <li>
+                      <span class="step-num mono">01</span
+                      ><span>打开 <mark class="menu-key">Chrome</mark>。</span>
+                    </li>
+                    <li><span class="step-num mono">02</span><span>访问星期八学习应用。</span></li>
+                    <li>
+                      <span class="step-num mono">03</span
+                      ><span>点击地址栏旁的 <mark class="menu-key">分享按钮</mark>。</span>
+                    </li>
+                    <li>
+                      <span class="step-num mono">04</span
+                      ><span>选择 <mark class="menu-key">添加到主屏幕</mark>。</span>
+                    </li>
+                    <li><span class="step-num mono">05</span><span>确认名称并点击添加。</span></li>
+                  </ol>
+                </article>
+
+                <article class="browser-guide" data-ios-panel="other-ios" hidden>
+                  <div class="browser-guide-head">
+                    <span class="mono">iOS / OTHER</span>
+                    <h3>其他 iOS 浏览器</h3>
+                    <p>
+                      不同第三方 iOS
+                      浏览器对主屏幕独立网页应用的支持程度不一致，不保证提供相同体验。
+                    </p>
+                  </div>
+                  <ol class="step-cards">
+                    <li>
+                      <span class="step-num mono">01</span
+                      ><span>点击上方「复制学习应用链接」。</span>
+                    </li>
+                    <li>
+                      <span class="step-num mono">02</span
+                      ><span>切换到系统自带 <mark class="menu-key">Safari</mark> 粘贴打开。</span>
+                    </li>
+                    <li>
+                      <span class="step-num mono">03</span><span>按 Safari 教程添加到主屏幕。</span>
+                    </li>
+                  </ol>
+                </article>
+              </div>
+
+              <figure class="install-schematic" aria-label="iPhone Safari 分享添加到主屏幕操作示意">
+                <svg
+                  viewBox="0 0 220 320"
+                  role="img"
+                  aria-label="iPhone Safari 分享菜单添加到主屏幕操作示意"
+                >
+                  <rect
+                    x="24"
+                    y="10"
+                    width="172"
+                    height="300"
+                    rx="28"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    opacity="0.45"
+                  />
+                  <rect
+                    x="52"
+                    y="54"
+                    width="116"
+                    height="86"
+                    rx="12"
+                    fill="currentColor"
+                    opacity="0.06"
+                    stroke="currentColor"
+                    stroke-opacity="0.2"
+                  />
+                  <text x="64" y="80" font-size="10" fill="currentColor" opacity="0.5">
+                    Safari 分享菜单
+                  </text>
+                  <rect
+                    x="62"
+                    y="92"
+                    width="96"
+                    height="26"
+                    rx="6"
+                    fill="#4fd1a5"
+                    opacity="0.2"
+                    stroke="#4fd1a5"
+                    stroke-width="1"
+                  />
+                  <text x="74" y="109" font-size="10" fill="#4fd1a5" font-weight="600">
+                    添加到主屏幕 +
+                  </text>
+                  <line
+                    x1="110"
+                    y1="146"
+                    x2="110"
+                    y2="178"
+                    stroke="#4fd1a5"
+                    stroke-width="1.5"
+                    stroke-dasharray="3 3"
+                  />
+                  <rect
+                    x="88"
+                    y="186"
+                    width="44"
+                    height="44"
+                    rx="11"
+                    fill="#142536"
+                    stroke="#4fd1a5"
+                    stroke-width="1.4"
+                  />
+                  <text
+                    x="110"
+                    y="213"
+                    text-anchor="middle"
+                    font-size="14"
+                    fill="#4fd1a5"
+                    font-weight="700"
+                  >
+                    08
+                  </text>
+                  <text
+                    x="110"
+                    y="245"
+                    text-anchor="middle"
+                    font-size="10"
+                    fill="currentColor"
+                    opacity="0.72"
+                  >
+                    星期八
+                  </text>
+                  <rect
+                    x="36"
+                    y="266"
+                    width="148"
+                    height="28"
+                    rx="8"
+                    fill="currentColor"
+                    opacity="0.08"
+                  />
+                  <rect
+                    x="102"
+                    y="274"
+                    width="16"
+                    height="14"
+                    rx="2"
+                    fill="none"
+                    stroke="#4fd1a5"
+                    stroke-width="1.4"
+                  />
+                  <path
+                    d="M110 280V270M106 274l4-4 4 4"
+                    fill="none"
+                    stroke="#4fd1a5"
+                    stroke-width="1.4"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+                <figcaption><span class="mono">SCHEMATIC</span>操作示意（非实机截图）</figcaption>
+              </figure>
+            </div>
+          </div>
+
+          <div
+            class="install-panel"
+            id="panel-desktop"
+            role="tabpanel"
+            aria-labelledby="tab-desktop"
+            data-device-panel="desktop"
+            hidden
+          >
+            <div class="install-stage">
+              <div class="install-steps-area">
+                <article class="browser-guide">
+                  <div class="browser-guide-head">
+                    <span class="mono">DESKTOP / CHROME · EDGE</span>
+                    <h3>Windows / Mac 电脑</h3>
+                    <p>如果当前浏览器没有安装入口，直接加入书签栏收藏即可正常使用。</p>
+                  </div>
+                  <ol class="step-cards">
+                    <li>
+                      <span class="step-num mono">01</span
+                      ><span>使用 Chrome 或 Edge 打开星期八学习应用。</span>
+                    </li>
+                    <li>
+                      <span class="step-num mono">02</span
+                      ><span
+                        >查找地址栏右侧的
+                        <mark class="menu-key">安装图标</mark>，或打开浏览器菜单。</span
+                      >
+                    </li>
+                    <li>
+                      <span class="step-num mono">03</span
+                      ><span
+                        >选择 <mark class="menu-key">安装应用</mark> 或
+                        <mark class="menu-key">将此站点安装为应用</mark>。</span
+                      >
+                    </li>
+                    <li>
+                      <span class="step-num mono">04</span
+                      ><span>点击确认，即可像独立桌面程序一样打开。</span>
+                    </li>
+                  </ol>
+                </article>
+              </div>
+
+              <figure class="install-schematic" aria-label="桌面浏览器地址栏安装操作示意">
+                <svg viewBox="0 0 260 200" role="img" aria-label="电脑浏览器地址栏安装应用操作示意">
+                  <rect
+                    x="12"
+                    y="16"
+                    width="236"
+                    height="168"
+                    rx="12"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    opacity="0.45"
+                  />
+                  <rect
+                    x="24"
+                    y="30"
+                    width="212"
+                    height="26"
+                    rx="6"
+                    fill="currentColor"
+                    opacity="0.08"
+                  />
+                  <text
+                    x="36"
+                    y="47"
+                    font-size="9"
+                    fill="currentColor"
+                    opacity="0.65"
+                    font-family="monospace"
+                  >
+                    /Weekday08/app/
+                  </text>
+                  <rect
+                    x="206"
+                    y="35"
+                    width="22"
+                    height="16"
+                    rx="4"
+                    fill="#4fd1a5"
+                    opacity="0.22"
+                    stroke="#4fd1a5"
+                    stroke-width="1"
+                  />
+                  <path
+                    d="M217 39v8M214 44l3 3 3-3"
+                    fill="none"
+                    stroke="#4fd1a5"
+                    stroke-width="1.3"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                  <rect
+                    x="74"
+                    y="76"
+                    width="112"
+                    height="74"
+                    rx="10"
+                    fill="currentColor"
+                    opacity="0.06"
+                    stroke="currentColor"
+                    stroke-opacity="0.2"
+                  />
+                  <text
+                    x="130"
+                    y="106"
+                    text-anchor="middle"
+                    font-size="11"
+                    fill="currentColor"
+                    opacity="0.8"
+                  >
+                    安装「星期八」？
+                  </text>
+                  <rect
+                    x="98"
+                    y="118"
+                    width="64"
+                    height="20"
+                    rx="5"
+                    fill="#4fd1a5"
+                    opacity="0.22"
+                    stroke="#4fd1a5"
+                    stroke-width="1"
+                  />
+                  <text
+                    x="130"
+                    y="132"
+                    text-anchor="middle"
+                    font-size="9.5"
+                    fill="#4fd1a5"
+                    font-weight="600"
+                  >
+                    安装应用
+                  </text>
+                </svg>
+                <figcaption><span class="mono">SCHEMATIC</span>操作示意（非实机截图）</figcaption>
+              </figure>
+            </div>
+          </div>
+
+          <div class="install-notes" aria-labelledby="install-notes-title">
+            <div class="install-notes-head">
+              <p class="eyebrow">注意事项</p>
+              <h3 id="install-notes-title">添加前需要知道的 5 件事</h3>
+            </div>
+            <div class="install-notes-grid">
+              <article>
+                <span class="mono">01</span>
+                <h4>请添加正确的网址</h4>
+                <p>
+                  请添加学习应用地址：<code>@@APP_URL_TEXT@@</code>。注意不要误将官网首页添加为学习应用。
+                </p>
+              </article>
+              <article>
+                <span class="mono">02</span>
+                <h4>首次使用需要联网</h4>
+                <p>
+                  第一次打开应用时请保持网络连接，等待页面完整加载并缓存必要资源后，再尝试离线学习。
+                </p>
+              </article>
+              <article>
+                <span class="mono">03</span>
+                <h4>数据保存在本地</h4>
+                <p>
+                  学习记录保存在当前浏览器或应用环境中，不会自动同步。建议固定同一浏览器入口，更换设备前先导出
+                  JSON 备份。
+                </p>
+              </article>
+              <article>
+                <span class="mono">04</span>
+                <h4>添加失败怎么办？</h4>
+                <ul>
+                  <li>确认已在系统浏览器打开，而非微信、QQ、小红书内置浏览器</li>
+                  <li>检查系统权限是否允许浏览器创建桌面快捷方式</li>
+                  <li>确认页面已完整加载，或尝试换用 Chrome / 系统自带浏览器</li>
+                  <li>必要时更新浏览器到较新版本</li>
+                </ul>
+              </article>
+              <article>
+                <span class="mono">05</span>
+                <h4>桌面图标不是 APK</h4>
+                <p>
+                  星期八是 PWA
+                  网页应用，无需下载安装包或通过应用商店。部分浏览器添加的是普通网页快捷方式，并非所有浏览器都提供相同的独立窗口体验。
+                </p>
+              </article>
+            </div>
+            <div class="install-footer-bar">
+              <a href="#top" class="text-link">返回顶部<span aria-hidden="true">↑</span></a>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -819,7 +1700,7 @@
           <div class="faq-lead">
             <p class="eyebrow">08 / 常见问题</p>
             <h2 id="faq-title">开始前<br />想知道的。</h2>
-            <p>关于开源免费、数据保存、离线使用与安装的 14 个问题。</p>
+            <p>关于使用、数据保存、离线与安装的 14 个问题。</p>
           </div>
           <div class="faq-list">
             <details>
@@ -835,12 +1716,8 @@
               </p>
             </details>
             <details>
-              <summary>是否完全免费和开源？</summary>
-              <p>
-                是的。星期八 V1.0 采用 MIT
-                开源协议免费公开发布，不设会员、不插广告、无付费墙，代码与部署流程完整公开在 GitHub
-                仓库。
-              </p>
+              <summary>是否收费或开源？</summary>
+              <p>免费使用，无会员墙和广告。项目源代码采用 MIT 协议公开在 GitHub 仓库。</p>
             </details>
             <details>
               <summary>需要下载安装包吗？</summary>
@@ -907,9 +1784,7 @@
             </details>
             <details>
               <summary>官网的词汇数量准确吗？</summary>
-              <p>
-                官网的词汇数量直接读取当前开源体验版词书构建数据，不是手工填写的宣传数字。词书内容更新后，官网数量会随构建一起更新。
-              </p>
+              <p>官网的词汇数量直接读取当前词书构建数据，词书更新后会随构建自动同步。</p>
             </details>
           </div>
         </div>
@@ -969,19 +1844,15 @@
       <section class="get" id="get" aria-labelledby="get-title">
         <div class="bound get-inner">
           <div class="get-copy" data-reveal>
-            <p class="eyebrow">10 / 立即体验</p>
+            <p class="eyebrow">10 / 开始背词</p>
             <h2 id="get-title">打开网页，直接背词。</h2>
-            <p class="get-lead">
-              免费开源，覆盖大学英语四级、六级与考研英语三套开源体验词书。无需账号，不限设备数量与使用期限。
-            </p>
-            <p class="get-detail">
-              纯前端本地运行，支持 GitHub Pages 在线体验与本地 PWA 离线安装。
-            </p>
+            <p class="get-lead">覆盖大学英语四级、六级与考研英语，无需账号，打开即用。</p>
+            <p class="get-detail">纯前端本地运行，支持添加到桌面离线学习与 JSON 数据备份。</p>
           </div>
           <div class="get-action" data-reveal>
             @@PURCHASE_BLOCK@@
             <div class="get-meta">
-              <span class="mono">OPEN SOURCE</span><span class="mono">3 BOOKS</span
+              <span class="mono">3 BOOKS</span><span class="mono">OFFLINE PWA</span
               ><span class="mono">NO ACCOUNT</span>
             </div>
           </div>

@@ -1663,45 +1663,334 @@ dd {
 .install {
   background: var(--paper);
 }
-.install-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 2rem;
-  border-top: 1px solid var(--line);
+.install-url-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 1.5rem;
+  padding: 1.15rem 1.3rem;
+  margin-bottom: 1.4rem;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--white);
 }
-.install-grid article {
-  padding: 1rem 0 1.5rem;
+.install-url-meta {
+  display: grid;
+  gap: 0.3rem;
+  min-width: 0;
+}
+.install-url-meta .mono {
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+}
+.install-url-meta code {
+  font: 500 0.84rem var(--mono);
+  color: var(--ink);
+  word-break: break-all;
+}
+.install-url-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+}
+.install-copy-status {
+  width: 100%;
+  margin: 0;
+  color: var(--accent);
+  font-size: 0.8rem;
+}
+.install-copy-status:empty {
+  display: none;
+}
+.install-inapp {
+  padding: 1.25rem 1.35rem;
+  margin-bottom: 2rem;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--accent);
+  border-radius: 10px;
+  background: var(--white);
+}
+.install-inapp-head .mono {
+  display: block;
+  margin-bottom: 0.45rem;
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+}
+.install-inapp-head h3 {
+  margin: 0 0 0.45rem;
+  font-size: 1.04rem;
+}
+.install-inapp-head p {
+  margin: 0 0 0.9rem;
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+.install-inapp-steps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.8rem;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.install-inapp-steps li {
+  display: grid;
+  gap: 0.35rem;
+  padding: 0.75rem 0.85rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font-size: 0.84rem;
+  line-height: 1.55;
+  color: var(--ink);
+}
+.install-inapp-steps li .mono {
+  color: var(--accent);
+  font-size: 0.72rem;
+}
+.install-inapp-fallback {
+  margin: 0.85rem 0 0;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+.install-devices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  padding-bottom: 1rem;
   border-bottom: 1px solid var(--line);
 }
-.install-grid .mono {
-  display: block;
-  margin-bottom: 0.8rem;
+.install-devices button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.68rem 1.1rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: transparent;
   color: var(--muted);
-  font-size: 0.66rem;
-  letter-spacing: 0.1em;
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease;
 }
-.install-grid h3 {
-  margin-bottom: 0.8rem;
-  font-size: 1.12rem;
+.install-devices button .mono {
+  font-size: 0.72rem;
+  opacity: 0.75;
 }
-.install-grid ol {
+.install-devices button[aria-selected='true'] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #0e1a26;
+}
+.install-devices button[aria-selected='true'] .mono {
+  opacity: 1;
+}
+.install-panel {
+  padding-top: 1.4rem;
+}
+.install-browser-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+.install-browser-bar button {
+  padding: 0.48rem 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--white);
+  color: var(--muted);
+  font-size: 0.84rem;
+  cursor: pointer;
+  transition:
+    border-color 0.2s ease,
+    color 0.2s ease,
+    background-color 0.2s ease;
+}
+.install-browser-bar button[aria-selected='true'] {
+  border-color: var(--accent);
+  color: var(--ink);
+  background: color-mix(in srgb, var(--accent) 14%, var(--white));
+  font-weight: 600;
+}
+.install-stage {
   display: grid;
-  gap: 0.45rem;
-  padding-left: 1.1rem;
+  grid-template-columns: minmax(0, 1.55fr) minmax(200px, 0.75fr);
+  gap: 2rem;
+  align-items: start;
+}
+.browser-guide-head .mono {
+  display: block;
+  margin-bottom: 0.4rem;
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+}
+.browser-guide-head h3 {
+  margin: 0 0 0.45rem;
+  font-size: 1.25rem;
+}
+.browser-guide-head p {
+  margin: 0 0 1.2rem;
   color: var(--muted);
   font-size: 0.88rem;
   line-height: 1.65;
 }
-.install-grid li::marker {
-  color: var(--accent);
-  font: 500 0.72rem var(--mono);
+.step-cards {
+  display: grid;
+  gap: 0.7rem;
+  list-style: none;
+  padding: 0;
+  margin: 0;
 }
-.install-note {
-  max-width: 62ch;
-  margin-top: 1.2rem;
+.step-cards li {
+  display: grid;
+  grid-template-columns: 2.3rem minmax(0, 1fr);
+  gap: 0.75rem;
+  align-items: baseline;
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--white);
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: var(--ink);
+}
+.step-num {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--accent);
+}
+.menu-key {
+  display: inline-block;
+  padding: 0.05rem 0.42rem;
+  margin-inline: 0.1rem;
+  border-radius: 5px;
+  border: 1px solid color-mix(in srgb, var(--accent) 45%, var(--line));
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+  color: var(--ink);
+  font-weight: 600;
+  font-size: 0.88em;
+}
+.guide-split {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+.guide-split h4 {
+  margin: 0 0 0.7rem;
+  font-size: 0.92rem;
+  color: var(--ink);
+}
+.install-schematic {
+  margin: 0;
+  padding: 1.2rem;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--white);
+  text-align: center;
+}
+.install-schematic svg {
+  width: 100%;
+  max-width: 220px;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+  color: var(--ink);
+}
+.install-schematic figcaption {
+  margin-top: 0.75rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.45rem;
   color: var(--muted);
-  font-size: 0.8rem;
+  font-size: 0.75rem;
+}
+.install-schematic figcaption .mono {
+  color: var(--accent);
+  font-size: 0.68rem;
+}
+.install-notes {
+  margin-top: 2.8rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--line);
+}
+.install-notes-head h3 {
+  margin: 0.3rem 0 1.25rem;
+  font-size: 1.25rem;
+}
+.install-notes-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.2rem;
+}
+.install-notes-grid article {
+  padding: 1.1rem 1.15rem;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--white);
+}
+.install-notes-grid .mono {
+  display: block;
+  margin-bottom: 0.45rem;
+  color: var(--accent);
+  font-size: 0.72rem;
+}
+.install-notes-grid h4 {
+  margin: 0 0 0.5rem;
+  font-size: 0.98rem;
+}
+.install-notes-grid p,
+.install-notes-grid ul {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.84rem;
   line-height: 1.65;
+}
+.install-notes-grid ul {
+  padding-left: 1.1rem;
+  display: grid;
+  gap: 0.3rem;
+}
+.install-notes-grid code {
+  font: 500 0.78rem var(--mono);
+  color: var(--ink);
+  word-break: break-all;
+}
+.install-footer-bar {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 1.4rem;
+}
+@media (max-width: 960px) {
+  .install-inapp-steps,
+  .install-notes-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .install-stage,
+  .guide-split {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 640px) {
+  .install-inapp-steps,
+  .install-notes-grid {
+    grid-template-columns: 1fr;
+  }
+  .install-url-bar {
+    padding: 1rem;
+  }
+  .install-devices button {
+    padding: 0.58rem 0.88rem;
+    font-size: 0.84rem;
+  }
 }
 .faq {
   background: var(--white);
