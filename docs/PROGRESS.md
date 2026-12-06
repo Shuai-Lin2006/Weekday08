@@ -1439,3 +1439,9 @@
 - **全平台添加到桌面交互教程（`website/`）**：升级官网 `#install` 为「把星期八，放进你的桌面。」，新增桌面端导航直达入口、学习应用网址与一键复制按钮、微信/QQ/小红书内置浏览器跳出指引、设备分类切换（Android / iPhone & iPad / Windows & Mac）、Android 9 大浏览器选择器（vivo / 华为含 HarmonyOS 5.0+ 与较早版本双路径 / 小米 / OPPO / 三星 / Chrome / Edge / Firefox / 其他安卓浏览器）、iOS Safari & Chrome 教程、清晰大号步骤卡片与标注「操作示意」的矢量示意图、5 项注意事项及返回顶部入口。
 - **全产品文案精简**：移除学习应用词书标题中的「· 开源体验」后缀（统一为「大学英语四级」「大学英语六级」「考研英语」）并删除首页底部「开源免费 · 本地离线运行」状态行；同步清理官网按钮与区块中重复的「免费开源」「开源体验」「立即在线体验」等宣传短语，按钮统一为「开始背词 / 打开星期八」；保留全部功能性文案与法律声明；在 `tests/publicEdition.test.ts`、`tests/access.test.tsx` 与 `website/site-check.mjs` 中新增文案防回归断言。
 - **工程验证**：`format:check`、`lint`、`typecheck`、`npm test`（**21 文件 / 118 项全通过**）、`site:build && site:check`（6/6 全通过）与 `build:editions`（`free` / `public` / `full`）全部通过；变更提交至分支 `feat/install-guide-and-copy-polish` 并通过 PR #2 云端 CI 审查。
+
+## 完整词库正式接入与生产发布整改 · 2026-12-06
+
+- **生产构建与部署切换至完整词库**：将 `vite.config.ts` 默认构建版本恢复为 `full`，将 `.github/workflows/deploy-pages.yml` 正式部署从 `VITE_EDITION=public` 切换为 `VITE_EDITION=full`，并在 CI 部署校验中验证 `exam-cet4`、`exam-cet6`、`exam-kaoyan` 三个完整分包均正确产出且全部进入 `sw.js` PWA 离线预缓存；同步更新 `website/build.mjs`、`website/documents.mjs`、`README.md`、`THIRD_PARTY_NOTICES.md` 与 `docs/DATA_PROVENANCE.md`，官网与文档词数与完整词库完全一致（四级 **4,424**、六级 **5,548**、考研 **5,490**）。
+- **旧用户数据无缝兼容（`public` `.s1` → `full` `r9`）**：在 `data/editions/full/buildProductLexicon.ts` 中为每个词条自动登记 `${wordId}.s1` 兼容保留义项（`retainedSenseIds`），无需清空或改写 IndexedDB，即可保证旧版体验用户已通过词汇计数、未完成会话恢复、历史复习日志及 JSON 备份导入导出 100% 保留。
+- **完整度与兼容自动化验证**：新增 `tests/fullLexiconCompleteness.test.ts`，逐项核验三书源记录与运行时数量一致、0 重复词头/ID、0 空释义、0 异常音标、100% 完整学习队列及 `public → full` 升级数据兼容；同步执行全量 8 项本地门禁与 `VITE_EDITION=full VITE_BASE=/Weekday08/app/ npm run build` 生产构建验收并部署至 GitHub Pages。

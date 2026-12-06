@@ -5,8 +5,8 @@ import postgraduate from './r9/kaoyan.json';
 import overrides from './study-gloss-overrides.json';
 
 export const lexicon = buildProductLexicon([
-  ['cet4', '大学英语四级 CET-4', cet4],
-  ['cet6', '大学英语六级 CET-6', cet6],
+  ['cet4', '大学英语四级', cet4],
+  ['cet6', '大学英语六级', cet6],
   ['kaoyan', '考研英语', postgraduate],
 ]);
 

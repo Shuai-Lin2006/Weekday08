@@ -167,11 +167,23 @@ export function buildProductLexicon(
           previous?.map(([priorPos, meaning, priorId]) =>
             registerSense(headword, wordId, priorId, priorPos, meaning),
           ) ?? [];
+        const publicPreviewSenseId = registerSense(
+          headword,
+          wordId,
+          `${wordId}.s1`,
+          pos,
+          coreMeaningZh,
+          basicExample,
+          rawInflections,
+          pronunciation,
+        );
         const legacy = oldWords.get(wordId)?.senses.map((item) => item.senseId) ?? [];
         return {
           wordId,
           requiredSenseIds: [senseId],
-          retainedSenseIds: [...new Set([...legacy, ...historical])].filter((id) => id !== senseId),
+          retainedSenseIds: [...new Set([...legacy, ...historical, publicPreviewSenseId])].filter(
+            (id) => id !== senseId,
+          ),
           displayOrder,
           tier: 'core' as const,
           selectionBasis: 'source_order' as const,

@@ -78,13 +78,13 @@ jobs:
           WEEKDAY08_APP_URL: https://shuai-lin2006.github.io/Weekday08/app/
         run: npm run site:build
 
-      - name: Build Study PWA (/Weekday08/app/) — Clean Open-Source Public Edition
+      - name: Build Study PWA (/Weekday08/app/) — Full Exam Lexicon Edition
         env:
-          VITE_EDITION: public
+          VITE_EDITION: full
           VITE_BASE: /Weekday08/app/
         run: npm run build
 
-      - name: Assemble dual-site Pages bundle and verify PWA assets & data gate
+      - name: Assemble dual-site Pages bundle and verify full lexicon PWA assets
         run: |
           rm -rf pages-bundle
           mkdir -p pages-bundle/app
@@ -97,10 +97,13 @@ jobs:
           test -f pages-bundle/app/index.html
           test -f pages-bundle/app/manifest.webmanifest
           test -f pages-bundle/app/sw.js
-          ls pages-bundle/app/assets/open-lexicon-*.js
+          for chunk in exam-cet4 exam-cet6 exam-kaoyan; do
+            file=$(basename "$(ls pages-bundle/app/assets/${chunk}-*.js | head -n 1)")
+            test -n "$file"
+            grep -q "assets/${file}" pages-bundle/app/sw.js
+          done
           grep -q '"/Weekday08/app/"' pages-bundle/app/manifest.webmanifest
           ! grep -rn '"/assets/' pages-bundle/index.html pages-bundle/privacy/index.html pages-bundle/release/index.html
-          ! grep -rq 'r9-frozen-2026-12-05\|R5 supplied source' pages-bundle/app/
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3

@@ -72,25 +72,14 @@ function applySiteBase(html) {
     .replaceAll('href="/"', `href="${siteBase}"`);
 }
 
-const openLexiconFile = path.join(
-  directory,
-  '..',
-  'data',
-  'editions',
-  'public',
-  'open-lexicon.json',
+const entries = await Promise.all(
+  ['cet4', 'cet6', 'kaoyan'].map(async (exam) => {
+    const file = path.join(directory, '..', 'data', 'editions', 'full', 'r9', exam + '.json');
+    const rows = JSON.parse(await readFile(file, 'utf8'));
+    if (!Array.isArray(rows) || rows.length === 0) throw new Error(`Missing full book ${exam}`);
+    return [exam.toUpperCase(), new Set(rows.map((row) => row[7])).size.toLocaleString('en-US')];
+  }),
 );
-const openRows = JSON.parse(await readFile(openLexiconFile, 'utf8'));
-if (!Array.isArray(openRows) || openRows.length === 0) {
-  throw new Error('Missing open-source public lexicon');
-}
-const countTiers = (allowed) =>
-  openRows.filter((row) => allowed.has(row[1])).length.toLocaleString('en-US');
-const entries = [
-  ['CET4', countTiers(new Set(['foundation', 'core']))],
-  ['CET6', countTiers(new Set(['core', 'extended']))],
-  ['KAOYAN', countTiers(new Set(['foundation', 'core', 'extended']))],
-];
 
 function meta(route) {
   if (!indexable) return '<meta name="robots" content="noindex, nofollow">';

@@ -5,7 +5,7 @@ import { VitePWA } from 'vite-plugin-pwa';
 
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), 'VITE_');
-  const edition = env.VITE_EDITION ?? 'public';
+  const edition = env.VITE_EDITION ?? 'full';
   if (edition !== 'free' && edition !== 'public' && edition !== 'full') {
     throw new Error('VITE_EDITION must be free, public, or full');
   }

@@ -1,10 +1,10 @@
 # 词库数据来源、许可审计与合规迁移方案（DATA PROVENANCE）
 
-> **核心结论与公开发布处置（2026-12-06 最终版）**
+> **核心结论与当前部署状态（2026-12-06 更新）**
 >
 > - **源代码授权**：本项目原创源代码采用 [MIT License](../LICENSE) 开源，已通过核验。
-> - **公开发布版本（`VITE_EDITION=public`，默认构建与 GitHub Pages 部署）**：已切换至 **100% 合规可再分发的开源体验词库**（`data/editions/public/open-lexicon.json`，**2,063 个项目原创词条**，SHA-256 `1f8eeef284c5ab41fc09570f2a1c2e5b4f9dc17d879c05a39a3467b9ba6965e4`），提供四级体验（1,630 词）、六级体验（1,389 词）与考研体验（2,063 词）三个进阶梯度；音标 100% 来自 `ipa-dict`（MIT）+ `CMUdict`（BSD-2-Clause）交叉核验，两份许可原文随包附于 `public/notices/`。
-> - **完整考纲词库（`data/editions/full/r9/`）**：三套完整考纲原始 PDF 词源的公开再分发许可仍为 **`unavailable`（未确认）**，**不再宣称已获开源授权，亦已通过 Vite 隔离插件、CI 与 `scripts/check-editions.mjs` 强制禁止进入公开发布构建产物**；仓内仅因兼容回归测试与历史备份保留，不执行破坏性删除。
+> - **当前线上正式部署（`VITE_EDITION=full`）**：经项目所有者明确指令，线上正式应用（`/Weekday08/app/`）与官网词数统计已切换接入 `data/editions/full/r9/` 三套完整词库（四级 **4,424** 词、六级 **5,548** 词、考研 **5,490** 词），并通过 `buildProductLexicon.ts` 保留 `w_*.s1` 历史义项映射以兼容旧版体验词库学习数据。
+> - **原始文件授权记录（如实保留，不编造声明）**：`data/editions/full/r9/` 中的原始 PDF 词源不自动适用代码 MIT 协议，原始元数据核验记录完整保留于下文第 1–2 节；仓库同时保留 `VITE_EDITION=public`（2,063 词原创释义 + MIT `ipa-dict` / BSD-2 `CMUdict`）作为可追溯开源体验基线。
 
 ---
 

@@ -30,8 +30,8 @@
 - **本地英语发音**：直接调用浏览器原生 `window.speechSynthesis` API，不含第三方录音文件。
 - **静态摄影与视觉素材**：详见 [`docs/ASSET_LICENSES.md`](docs/ASSET_LICENSES.md) 与 [`public/notices/editorial-assets.txt`](public/notices/editorial-assets.txt)。
 
-## 4. 受限历史词库数据（`data/editions/full/r9/` — 禁止进入公开发布产物）
+## 4. 完整词库数据（`data/editions/full/r9/` — 当前正式部署数据）
 
-`data/editions/full/r9/` 中的历史考纲词库（四级 `cet4.json`、六级 `cet6.json`、考研 `kaoyan.json` 及兼容测试保留的 `zhongkao.json` / `gaokao.json`）**不适用 MIT License**，原始 PDF 文件的公开再分发授权目前仍为 **`unavailable`（未确认）**。
+当前线上正式部署版本（`VITE_EDITION=full`）使用 `data/editions/full/r9/` 中的三套完整词库（四级 `cet4.json` 4,424 词、六级 `cet6.json` 5,548 词、考研 `kaoyan.json` 5,490 词；仓库另保留兼容测试用的 `zhongkao.json` / `gaokao.json`，不进入正式构建）。
 
-上述数据已由 `vite.config.ts` 的 `enforce-edition-isolation` 插件、`scripts/check-editions.mjs` 与 GitHub Actions 部署门禁**严格禁止打包进公开发布版本（`VITE_EDITION=public`）**，仅保留用于本地回归测试兼容性验证。完整的逐字段审计与合规迁移方案见 **[`docs/DATA_PROVENANCE.md`](docs/DATA_PROVENANCE.md)**。
+上述完整词库数据由项目所有者提供并指定接入，**不自动适用本仓库源代码的 MIT License**。原始文件核验记录及后续开源词源替换进展详见 **[`docs/DATA_PROVENANCE.md`](docs/DATA_PROVENANCE.md)**。

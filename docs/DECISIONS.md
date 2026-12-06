@@ -151,4 +151,4 @@
 
 - **已确认**：项目包名统一为 `weekday08@1.0.0`（保留 `private: true`），根目录 `LICENSE` 仅保留标准 MIT 正文以确保 GitHub 自动识别为 `MIT` 协议，第三方依赖、素材与词库授权边界分离至 `THIRD_PARTY_NOTICES.md` 与 `docs/DATA_PROVENANCE.md`。
 - **已确认**：所有清理改动提交至独立分支 `release/v1.0-public-cleanup`（已建本地完整 Git Bundle 与 Tag 备份），不直接改写 `main`；保留被既有 7 组回归测试直接引用的历史源码模块而不删减测试，确保 CI 诚实有效。
-- **已确认（公开发布合规切换）**：因 `data/editions/full/r9/` 三套原始 PDF 词库授权仍未确认（`unavailable`），正式公开发布构建与 GitHub Pages 部署统一采用新增的 **`VITE_EDITION=public`**（`data/editions/public/open-lexicon.json`，2,063 词项目原创释义与分级 + 100% MIT `ipa-dict` 美音 + BSD-2 `CMUdict` 核验，两份许可原文随包附于 `public/notices/`），提供四级体验（1,630 词）、六级体验（1,389 词）与考研体验（2,063 词）并诚实标注「开源体验」；`vite.config.ts`、`scripts/check-editions.mjs` 与 GitHub Actions 均强制阻断未授权 `r9/` 数据进入公开发布产物，从而安全满足公开发布门禁并放行 PR #1 合并上线。
+- **已确认（完整词库正式上线决策 · 2026-12-06）**：依据项目所有者明确要求，生产构建与 GitHub Pages 正式部署（`/Weekday08/app/`）统一切换为 `VITE_EDITION=full`（接入 `data/editions/full/r9/` 完整三书：四级 4,424 词、六级 5,548 词、考研 5,490 词）；同时在 `buildProductLexicon.ts` 注册 `${wordId}.s1` 保留义项，保证旧版 2,063 词体验用户的本地进度、未完成会话与 JSON 备份平滑兼容，且保留 `free`/`public`/`full` 三版本隔离机制与 `DATA_PROVENANCE.md` 中的如实来源记录。
