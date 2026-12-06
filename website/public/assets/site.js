@@ -1,4 +1,5 @@
 const { document } = globalThis;
+const assetUrl = (file) => new globalThis.URL(file, import.meta.url).href;
 
 const themeKey = 'weekday08.site.theme.v2';
 const themeToggle = document.querySelector('[data-theme-toggle]');
@@ -114,7 +115,7 @@ themeButtons.forEach((button) => {
     const screenshot = document.getElementById('theme-picture');
     if (!screenshot || !mode) return;
     const label = mode === 'light' ? '浅色' : '深色';
-    screenshot.src = '/assets/mobile-answer-' + mode + '.webp';
+    screenshot.src = assetUrl('mobile-answer-' + mode + '.webp');
     screenshot.alt = '手机端' + label + '学习界面';
     setThemeCaption(mode);
     setSelected(themeButtons, button);
@@ -150,7 +151,7 @@ function showStep(key) {
   const preload = new globalThis.Image();
   preload.onload = () => {
     if (token !== flowToken) return;
-    picture.src = '/assets/' + step.image + '.webp';
+    picture.src = assetUrl(step.image + '.webp');
     picture.alt = 'V1.2 ' + step.label + '的真实界面';
     picture.classList.remove('is-switching');
     setFlowCaption(step);
@@ -159,7 +160,7 @@ function showStep(key) {
     if (token !== flowToken) return;
     picture.classList.remove('is-switching');
   };
-  preload.src = '/assets/' + step.image + '.webp';
+  preload.src = assetUrl(step.image + '.webp');
 }
 
 stepButtons.forEach((button) => {
@@ -178,13 +179,13 @@ if (document.getElementById('theme-picture') || stepButtons.length > 0) {
     globalThis.setTimeout(() => {
       for (const mode of ['dark', 'light']) {
         const mobile = new globalThis.Image();
-        mobile.src = '/assets/mobile-answer-' + mode + '.webp';
+        mobile.src = assetUrl('mobile-answer-' + mode + '.webp');
         const desktop = new globalThis.Image();
-        desktop.src = '/assets/desktop-answer-' + mode + '.webp';
+        desktop.src = assetUrl('desktop-answer-' + mode + '.webp');
       }
       for (const step of Object.values(steps)) {
         const image = new globalThis.Image();
-        image.src = '/assets/' + step.image + '.webp';
+        image.src = assetUrl(step.image + '.webp');
       }
     }, 500);
   });

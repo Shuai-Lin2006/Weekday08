@@ -21,7 +21,7 @@ export function openSourceAppUrl(appUrl) {
 
 export function purchaseInline(appUrl) {
   const target = openSourceAppUrl(appUrl);
-  return `<div class="purchase-inline"><a class="button primary" href="${escape(target)}" target="_blank" rel="noopener noreferrer">立即在线体验<span class="external-mark" aria-hidden="true">↗</span></a><a class="button quiet" href="${GITHUB_REPO}" target="_blank" rel="noopener noreferrer">查看 GitHub 源码<span class="external-mark" aria-hidden="true">↗</span></a><p id="hero-purchase-status" class="purchase-mini-note">免费开源 · 无需登录、注册或激活码，打开即背</p></div>`;
+  return `<div class="purchase-inline"><a class="button primary" href="${escape(target)}" target="_blank" rel="noopener noreferrer">立即在线体验<span class="external-mark" aria-hidden="true">↗</span></a><a class="button quiet" href="${GITHUB_REPO}" target="_blank" rel="noopener noreferrer">查看 GitHub 源码<span class="external-mark" aria-hidden="true">↗</span></a><p id="hero-purchase-status" class="purchase-mini-note">免费开源 · 无需登录或注册，打开即背</p></div>`;
 }
 
 export function purchaseBlock(appUrl) {

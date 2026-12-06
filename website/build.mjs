@@ -62,6 +62,8 @@ function applySiteBase(html) {
   return html
     .replaceAll('href="/assets/', `href="${siteBase}assets/`)
     .replaceAll('src="/assets/', `src="${siteBase}assets/`)
+    .replaceAll('data-dark="/assets/', `data-dark="${siteBase}assets/`)
+    .replaceAll('data-light="/assets/', `data-light="${siteBase}assets/`)
     .replaceAll('href="/privacy/"', `href="${siteBase}privacy/"`)
     .replaceAll('href="/release/"', `href="${siteBase}release/"`)
     .replaceAll('href="/release/#feedback"', `href="${siteBase}release/#feedback"`)
@@ -160,7 +162,7 @@ await writeFile(
 await writeFile(
   path.join(output, 'robots.txt'),
   indexable
-    ? `User-agent: *\nAllow: /\nSitemap: ${origin}/sitemap.xml\n`
+    ? `User-agent: *\nAllow: /\nSitemap: ${new URL('sitemap.xml', `${origin}${siteBase}`).href}\n`
     : 'User-agent: *\nDisallow: /\n',
 );
 await writeFile(
@@ -168,7 +170,10 @@ await writeFile(
   '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' +
     (indexable
       ? ['', ...pages.map((page) => page.path)]
-          .map((route) => `\n  <url><loc>${escape(new URL('/' + route, origin).href)}</loc></url>`)
+          .map(
+            (route) =>
+              `\n  <url><loc>${escape(new URL(route, `${origin}${siteBase}`).href)}</loc></url>`,
+          )
           .join('')
       : '') +
     '\n</urlset>\n',

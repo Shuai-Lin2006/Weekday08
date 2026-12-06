@@ -98,7 +98,16 @@ test('open-source website exposes live app and GitHub links without paid/activat
   assert.match(index, /立即在线体验/);
   assert.match(index, /查看 GitHub 源码/);
   assert.ok(index.includes(openSourceAppUrl(process.env.WEEKDAY08_APP_URL)));
-  assert.doesNotMatch(index, /xiaohongshu\.com|xhslink\.com|输入激活码|官方购买入口/);
+  for (const page of ['index.html', 'privacy/index.html', 'release/index.html', '404.html']) {
+    const content = await read(page);
+    assert.doesNotMatch(
+      content,
+      /xiaohongshu\.com|xhslink\.com|小红书|激活码|激活状态|已激活|如何购买|官方购买入口/,
+      `legacy commercial/activation copy found in ${page}`,
+    );
+  }
+  const siteJs = await read('assets/site.js');
+  assert.doesNotMatch(siteJs, /['"]\/assets\//, 'site.js must resolve assets relative to import.meta.url');
 });
 
 test('no legacy activation code is published by the website build', async () => {
