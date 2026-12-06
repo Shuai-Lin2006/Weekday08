@@ -15,7 +15,7 @@ import { MGE_CONFIG } from '../core/memory/config';
 import { sessionView } from '../core/session/session';
 import type { SessionAction } from '../core/session/types';
 import type { LearningRepository } from '../data/learningRepository';
-import type { StoredSession } from '../data/learningDb';
+import type { LearningDb, StoredSession } from '../data/learningDb';
 import { choiceLabels, type createCatalog } from '../data/lexicon/catalog';
 import type { ExamBook } from '../data/lexicon/types';
 import { useLocalQuery } from '../data/useLocalQuery';
@@ -103,6 +103,34 @@ function canResume(session: StoredSession, now: number) {
 
 export function sessionMatchesCatalog(session: StoredSession, catalog: Catalog) {
   return session.items.every(({ senseId }) => Boolean(catalog.getSense(senseId)));
+}
+
+export async function clearLocalDataAndCaches(db: LearningDb) {
+  db.close();
+  await db.delete();
+  if (typeof window !== 'undefined') {
+    try {
+      window.localStorage.removeItem(themeKey);
+    } catch {
+      // Ignore storage restriction.
+    }
+    if ('caches' in window) {
+      try {
+        const keys = await window.caches.keys();
+        await Promise.all(keys.map((key) => window.caches.delete(key)));
+      } catch {
+        // Ignore cache cleanup errors.
+      }
+    }
+  }
+  if (typeof navigator !== 'undefined' && 'serviceWorker' in navigator) {
+    try {
+      const registrations = await navigator.serviceWorker.getRegistrations();
+      await Promise.all(registrations.map((reg) => reg.unregister()));
+    } catch {
+      // Ignore service worker cleanup errors.
+    }
+  }
 }
 
 export function MinimalApp({ repository, catalog }: Props) {
@@ -283,6 +311,26 @@ function BookPage({ repository, catalog, themeControl }: Props & Themed) {
         </button>
         <button type="button" disabled={busy} onClick={() => fileInput.current?.click()}>
           导入数据
+        </button>
+        <button
+          type="button"
+          className="danger-link"
+          disabled={busy}
+          onClick={() => {
+            if (
+              !window.confirm(
+                '确定要清除本地学习数据和缓存吗？此操作不可恢复，清除后会自动刷新到最新版本。（如需保留进度请先点击「导出数据」）',
+              )
+            ) {
+              return;
+            }
+            void perform(async () => {
+              await clearLocalDataAndCaches(repository.db);
+              window.location.replace(`${window.location.pathname}?refresh=${Date.now()}`);
+            }, '清除失败，请稍后重试。');
+          }}
+        >
+          清除数据
         </button>
         <input
           hidden

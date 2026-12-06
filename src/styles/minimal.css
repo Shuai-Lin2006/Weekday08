@@ -130,7 +130,9 @@ a:focus-visible {
 }
 .minimal-data {
   display: flex;
+  flex-wrap: wrap;
   justify-content: center;
+  gap: 4px 8px;
   padding-block-start: 23px;
 }
 .minimal-data button,
@@ -142,6 +144,9 @@ a:focus-visible {
   border: 0;
   color: var(--muted);
   font-size: 0.86rem;
+}
+.minimal-data button.danger-link:hover:not(:disabled) {
+  color: var(--danger);
 }
 .minimal-note {
   text-align: center;
