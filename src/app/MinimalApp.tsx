@@ -262,9 +262,6 @@ function BookPage({ repository, catalog, themeControl }: Props & Themed) {
           );
         })}
       </div>
-      <p className="minimal-access-line">
-        <span>开源免费 · 本地离线运行</span>
-      </p>
       <footer className="minimal-data">
         <button
           type="button"

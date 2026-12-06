@@ -23,11 +23,14 @@ describe('open-source public edition', () => {
   it('provides 3 clean original preview books with 100% US IPA and verifiable provenance', () => {
     expect(lexicon.contentVersion).toBe('open-preview-v1.0.0');
     expect(lexicon.words.length).toBe(2063);
-    expect(lexicon.books.map((book) => [book.bookId, book.entries.length])).toEqual([
-      ['book_cet4', 1630],
-      ['book_cet6', 1389],
-      ['book_kaoyan', 2063],
+    expect(lexicon.books.map((book) => [book.bookId, book.title, book.entries.length])).toEqual([
+      ['book_cet4', '大学英语四级', 1630],
+      ['book_cet6', '大学英语六级', 1389],
+      ['book_kaoyan', '考研英语', 2063],
     ]);
+    for (const book of lexicon.books) {
+      expect(book.title).not.toMatch(/开源体验|免费体验|免费开源|开源免费/);
+    }
 
     for (const word of lexicon.words) {
       expect(word.pronunciation?.ipaUs.length).toBeGreaterThan(0);

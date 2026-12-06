@@ -92,17 +92,41 @@ test('image budget and asset coverage', async () => {
   }
 });
 
-test('open-source website exposes live app and GitHub links without paid/activation gates', async () => {
+test('open-source website exposes live app and GitHub links without paid/activation gates or redundant slogans', async () => {
   const index = await read('index.html');
   assert.match(index, /id="get"/);
-  assert.match(index, /立即在线体验/);
-  assert.match(index, /查看 GitHub 源码/);
+  assert.match(index, /开始背词/);
+  assert.match(index, /打开星期八/);
+  assert.match(index, /GitHub 源码/);
   assert.ok(index.includes(openSourceAppUrl(process.env.WEEKDAY08_APP_URL)));
+  for (const browser of [
+    'vivo 自带浏览器',
+    '华为浏览器',
+    'HarmonyOS 5.0 及以上',
+    '小米浏览器',
+    'OPPO 浏览器',
+    '三星浏览器',
+    'Google Chrome 安卓版',
+    'Microsoft Edge 安卓版',
+    'Firefox 安卓版',
+    '其他安卓浏览器',
+    'Safari（iPhone / iPad）',
+    'Chrome iOS',
+    '微信、QQ 或小红书',
+    '复制学习应用链接',
+  ]) {
+    assert.ok(index.includes(browser), `missing install tutorial item: ${browser}`);
+  }
+  assert.doesNotMatch(
+    index,
+    /开源体验|免费体验|免费开源|开源免费|立即在线体验/,
+    'redundant promotional slogan found in index.html',
+  );
   for (const page of ['index.html', 'privacy/index.html', 'release/index.html', '404.html']) {
     const content = await read(page);
     assert.doesNotMatch(
       content,
-      /xiaohongshu\.com|xhslink\.com|小红书|激活码|激活状态|已激活|如何购买|官方购买入口/,
+      /xiaohongshu\.com|xhslink\.com|小红书笔记|官方小红书|激活码|激活状态|已激活|如何购买|官方购买入口/,
       `legacy commercial/activation copy found in ${page}`,
     );
   }

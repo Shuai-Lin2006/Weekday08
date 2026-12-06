@@ -8,6 +8,7 @@ import {
   activationEntry,
   appEntryLine,
   headerCta,
+  openSourceAppUrl,
   purchaseBlock,
   purchaseInline,
   releaseActions,
@@ -141,6 +142,7 @@ const replacements = Object.fromEntries(
     ['RELEASE_ACTIONS', releaseActions({ appUrl: app })],
     ['RELEASE_STATUS', releaseStatus(app)],
     ['FEEDBACK_LINK', feedbackLink],
+    ['APP_URL_TEXT', escape(openSourceAppUrl(app))],
   ]),
 );
 const template = await readFile(path.join(publicFiles, 'index.html'), 'utf8');

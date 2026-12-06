@@ -190,3 +190,67 @@ if (document.getElementById('theme-picture') || stepButtons.length > 0) {
     }, 500);
   });
 }
+
+// Install guide: device tabs, Android/iOS browser selectors, and copy-URL button.
+function bindTabGroup(buttonAttr, panelAttr) {
+  const buttons = [...document.querySelectorAll(`[${buttonAttr}]`)];
+  const panels = [...document.querySelectorAll(`[${panelAttr}]`)];
+  if (buttons.length === 0 || panels.length === 0) return;
+
+  const activate = (key) => {
+    buttons.forEach((button) => {
+      const selected = button.getAttribute(buttonAttr) === key;
+      button.setAttribute('aria-selected', String(selected));
+    });
+    panels.forEach((panel) => {
+      panel.hidden = panel.getAttribute(panelAttr) !== key;
+    });
+  };
+
+  buttons.forEach((button) => {
+    button.addEventListener('click', () => {
+      const key = button.getAttribute(buttonAttr);
+      if (key) activate(key);
+    });
+  });
+}
+
+bindTabGroup('data-device-tab', 'data-device-panel');
+bindTabGroup('data-browser-btn', 'data-browser-panel');
+bindTabGroup('data-ios-btn', 'data-ios-panel');
+
+const copyButton = document.querySelector('[data-copy-app-url]');
+const copyStatus = document.getElementById('install-copy-status');
+copyButton?.addEventListener('click', async () => {
+  const url = copyButton.getAttribute('data-url') || '';
+  if (!url) return;
+  let copied = false;
+  if (globalThis.navigator?.clipboard?.writeText) {
+    try {
+      await globalThis.navigator.clipboard.writeText(url);
+      copied = true;
+    } catch {
+      copied = false;
+    }
+  }
+  if (!copied) {
+    try {
+      const input = document.createElement('textarea');
+      input.value = url;
+      input.setAttribute('readonly', '');
+      input.style.position = 'fixed';
+      input.style.opacity = '0';
+      document.body.append(input);
+      input.select();
+      copied = document.execCommand('copy');
+      input.remove();
+    } catch {
+      copied = false;
+    }
+  }
+  if (copyStatus) {
+    copyStatus.textContent = copied
+      ? '已复制学习应用链接，可直接粘贴到手机浏览器打开。'
+      : '请手动长按复制上方网址：' + url;
+  }
+});
