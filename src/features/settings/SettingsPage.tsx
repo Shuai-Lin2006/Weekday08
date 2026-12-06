@@ -117,7 +117,10 @@ export function SettingsPage({
         </button>
       </div>
       {message && (
-        <p className={message.error ? 'inline-alert' : 'inline-toast'} role={message.error ? 'alert' : 'status'}>
+        <p
+          className={message.error ? 'inline-alert' : 'inline-toast'}
+          role={message.error ? 'alert' : 'status'}
+        >
           {message.text}
         </p>
       )}

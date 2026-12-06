@@ -1,6 +1,8 @@
-name: Deploy WEEKDAY 08 Website and App to GitHub Pages
+name: CI and Deploy WEEKDAY 08 to GitHub Pages
 
 on:
+  pull_request:
+    branches: [main]
   push:
     branches: [main]
   workflow_dispatch:
@@ -11,11 +13,12 @@ permissions:
   id-token: write
 
 concurrency:
-  group: pages
+  group: pages-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
-  build:
+  ci:
+    name: Quality Gate (Format, Lint, Typecheck, Tests, Editions)
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -30,8 +33,43 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Check formatting
+        run: npm run format:check
+
+      - name: Lint codebase
+        run: npm run lint
+
       - name: Typecheck
         run: npm run typecheck
+
+      - name: Run unit & integration tests
+        run: npm test
+
+      - name: Build and verify official website
+        run: |
+          npm run site:build
+          npm run site:check
+
+      - name: Verify edition isolation and PWA precache
+        run: npm run build:editions
+
+  build-pages:
+    name: Build Dual-Site Pages Bundle
+    runs-on: ubuntu-latest
+    needs: ci
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
 
       - name: Build Official Website (/Weekday08/)
         env:
@@ -46,13 +84,21 @@ jobs:
           VITE_BASE: /Weekday08/app/
         run: npm run build
 
-      - name: Assemble dual-site Pages bundle
+      - name: Assemble dual-site Pages bundle and verify PWA assets
         run: |
           rm -rf pages-bundle
           mkdir -p pages-bundle/app
           cp -R website/dist/. pages-bundle/
           cp -R dist/. pages-bundle/app/
           touch pages-bundle/.nojekyll
+          test -f pages-bundle/index.html
+          test -f pages-bundle/privacy/index.html
+          test -f pages-bundle/release/index.html
+          test -f pages-bundle/app/index.html
+          test -f pages-bundle/app/manifest.webmanifest
+          test -f pages-bundle/app/sw.js
+          grep -q '"/Weekday08/app/"' pages-bundle/app/manifest.webmanifest
+          ! grep -rn '"/assets/' pages-bundle/index.html pages-bundle/privacy/index.html pages-bundle/release/index.html
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
@@ -60,11 +106,13 @@ jobs:
           path: pages-bundle
 
   deploy:
+    name: Deploy to GitHub Pages
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
-    needs: build
+    needs: build-pages
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     steps:
       - name: Deploy to GitHub Pages
         id: deployment

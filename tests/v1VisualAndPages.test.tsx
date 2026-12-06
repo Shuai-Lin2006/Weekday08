@@ -81,9 +81,7 @@ describe('V1 complete visual system and 16 core pages', () => {
     expect(seen.size).toBeGreaterThanOrEqual(7);
 
     // Long word renders with data-long and data-xl attributes in WordDetailPage
-    const longEntry = cet6.entries.find(
-      (e) => (e.sourceDetails?.headword ?? '').length >= 15,
-    )!;
+    const longEntry = cet6.entries.find((e) => (e.sourceDetails?.headword ?? '').length >= 15)!;
     expect(longEntry).toBeDefined();
     const prefs = normalizePreferences({ bookId: cet6.bookId }, fullLexicon.books);
     const detailHtml = renderToStaticMarkup(

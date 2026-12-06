@@ -1,0 +1,25 @@
+name: Feature / Lexicon Suggestion / 改进建议
+description: 提出符合极简定位的体验改进、无障碍优化或合规开源词库建议
+labels: ['enhancement']
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: 想解决什么问题？
+      description: 说明该建议如何降低学习负担或提升离线使用体验。
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: 建议方案
+      description: 描述你期望的交互、文档或工程改进方式。
+    validations:
+      required: true
+  - type: checkboxes
+    id: principles
+    attributes:
+      label: 产品原则核对
+      options:
+        - label: 该建议不引入账号登录、云端强依赖、复杂打卡或广告功能
+          required: true

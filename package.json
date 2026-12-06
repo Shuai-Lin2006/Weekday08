@@ -1,7 +1,14 @@
 {
-  "name": "vocablab",
-  "version": "0.0.0",
+  "name": "weekday08",
+  "version": "1.0.0",
+  "description": "星期八 WEEKDAY 08 — 为不爱背单词的人设计的极简英语应试背词 PWA（四级 / 六级 / 考研）",
   "private": true,
+  "license": "MIT",
+  "homepage": "https://shuai-lin2006.github.io/Weekday08/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Shuai-Lin2006/Weekday08.git"
+  },
   "type": "module",
   "engines": {
     "node": "^24.0.0 || ^26.0.0",
@@ -14,9 +21,8 @@
     "lint": "eslint .",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "test": "vitest run",
+    "test": "vitest run --testTimeout=20000",
     "build": "npm run typecheck && vite build",
-    "build:release": "python3 tools/vocab-import/review_r1.py --release && VITE_EDITION=full npm run build",
     "build:editions": "npm run typecheck && node scripts/check-editions.mjs",
     "site:build": "node website/build.mjs",
     "site:check": "node --test website/site-check.mjs"

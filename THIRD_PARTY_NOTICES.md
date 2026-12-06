@@ -1,31 +1,36 @@
-# Third-Party Notices / 第三方资源与授权声明
+# Third-Party Notices / 第三方组件与数据声明
 
-本声明列出 **星期八 WEEKDAY 08** 所使用的第三方开源依赖、静态素材及词库数据来源。项目源代码采用 MIT 协议，但不代表第三方资源或词库内容自动适用 MIT 协议。
+本仓库源代码采用根目录 [LICENSE](LICENSE) 中的 **MIT License** 开源。第三方开源软件依赖、静态素材以及词库数据遵循各自原有的许可证与再分发条款，**不自动适用 MIT License**。
 
-## 1. 开源软件依赖（Runtime & Build）
+---
 
-| 依赖 | 许可证 | 用途 |
-| :--- | :--- | :--- |
-| `react` / `react-dom` (19.3.1) | MIT | 前端 UI 渲染 |
-| `dexie` (4.4.7) | Apache-2.0 | 本地 IndexedDB 学习记录存储 |
-| `ts-fsrs` (6.0.1) | MIT | FSRS-6 间隔重复记忆调度 |
-| `vite` / `vite-plugin-pwa` / `workbox-*` | MIT | 构建与离线 PWA Service Worker |
+## 1. 运行时与构建依赖（Software Dependencies）
 
-## 2. 视觉与音频资源
+| 依赖包                                   | 版本                  | 许可证       | 许可原文 / 用途                                                                                         |
+| :--------------------------------------- | :-------------------- | :----------- | :------------------------------------------------------------------------------------------------------ |
+| `react` / `react-dom`                    | 19.3.1                | MIT          | UI 渲染框架                                                                                             |
+| `dexie`                                  | 4.4.7                 | Apache-2.0   | 本地 IndexedDB 学习数据存储                                                                             |
+| `ts-fsrs`                                | 6.0.1                 | MIT          | FSRS-6 间隔重复记忆算法（见 [`public/notices/ts-fsrs-MIT.txt`](public/notices/ts-fsrs-MIT.txt)）        |
+| `srs-kit`（`ts-fsrs` 传递依赖）          | 1.0.1                 | BSD-3-Clause | 调度辅助算法（见 [`public/notices/srs-kit-BSD-3-Clause.txt`](public/notices/srs-kit-BSD-3-Clause.txt)） |
+| `vite` / `vite-plugin-pwa` / `workbox-*` | 8.4.1 / 2.0.0 / 7.4.1 | MIT          | 构建与离线 PWA Service Worker                                                                           |
 
-- **系统字体与内联 SVG 图标**：使用系统默认无衬线/衬线字体栈及项目原创内联 SVG，无第三方字体包或外部图标库依赖。
-- **本地发音**：调用浏览器原生 `window.speechSynthesis` 本地英语语音，仓库不含第三方音频文件。
-- **静态摄影素材**：`src/assets/editorial/` 与 `website/public/assets/` 下的摄影与视觉素材来源记录于 [`docs/ASSET_LICENSES.md`](docs/ASSET_LICENSES.md) 与 [`public/notices/editorial-assets.txt`](public/notices/editorial-assets.txt)。
+## 2. 字体、图标、音频与静态视觉素材
 
-## 3. 考纲词库数据（重要：再分发授权未确认）
+- **系统字体与内联 SVG 图标**：使用设备系统默认字体栈与项目原创内联 SVG，不打包第三方商用字体或外部图标库。
+- **本地英语发音**：直接调用浏览器原生 `window.speechSynthesis` API，不含第三方录音文件。
+- **静态摄影与视觉素材**：`src/assets/`、`website/public/assets/` 与历史编辑素材的来源与许可详见 [`docs/ASSET_LICENSES.md`](docs/ASSET_LICENSES.md) 与 [`public/notices/editorial-assets.txt`](public/notices/editorial-assets.txt)。
 
-`data/editions/full/r9/` 中的冻结词库（`cet4.json`、`cet6.json`、`kaoyan.json`、`zhongkao.json`、`gaokao.json`）源自项目所有者提供的原始词表文件：
+## 3. 词库数据来源与再分发状态（重要阻塞说明）
 
-| 词库 | 原始文件名 | 实测元数据 | 商业/公开再分发状态 |
-| :--- | :--- | :--- | :---: |
-| **四级 (CET-4)** | `02.大学英语四级词汇完整带音标-可打印-可编辑-乱序版.pdf` | 无明确权利方与再分发许可 | **`unavailable`（未确认）** |
-| **六级 (CET-6)** | `大学英语六级词汇完整版带音标-乱序版.pdf` | 无明确权利方与再分发许可 | **`unavailable`（未确认）** |
-| **考研 (Kaoyan)** | `02.考研英语词汇乱序版.pdf` | PDF `/Author: toms zheng`，无再分发许可 | **`unavailable`（未确认）** |
-| **中考 / 高考** | `中考英语大纲1600词汇.doc` / `高考大纲词3500个（乱序版）.pdf` | 高考 PDF `/Author: 盛世教育`，无再分发许可 | **`unavailable`（未确认）** |
+`data/editions/full/r9/` 中的冻结考纲词库（四级 `cet4.json`、六级 `cet6.json`、考研 `kaoyan.json` 及兼容回归测试保留的 `zhongkao.json` / `gaokao.json`）**不适用 MIT License**。
 
-**合规说明**：在取得合法书面授权或按 [`reports/vocab-release-r8-candidate/COMMERCIAL_RIGHTS_AND_ALTERNATIVES.md`](reports/vocab-release-r8-candidate/COMMERCIAL_RIGHTS_AND_ALTERNATIVES.md) 完成脱敏重建前，**不得将上述原始词库文件宣称为可自由再分发，也不得在未确认授权的情况下推送至公开 GitHub 仓库**。
+经核验，上述词库中的原始词头顺序、原始音标与原始中文释义提取自项目所有者提供的第三方 PDF/DOC 词表原件，其公开再分发授权状态目前仍为 **`unavailable`（未确认）**，其中部分原件元数据标注了第三方个人或机构名称。
+
+完整的逐词库、逐字段来源清单、已锁定的开源音标/原创释义覆盖率以及合规迁移方案详见：
+
+- **[`docs/DATA_PROVENANCE.md`](docs/DATA_PROVENANCE.md)**
+
+在完成原始文件授权确认或按照 `docs/DATA_PROVENANCE.md` 完成 100% 合规数据源重建前：
+
+1. 不得将 `data/editions/full/r9/` 词库数据宣称为 MIT 或已通过开源再分发核验；
+2. 不得将上述未授权数据作为正式公开商业/开源版本继续再分发。

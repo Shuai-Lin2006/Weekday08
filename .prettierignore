@@ -1,7 +1,12 @@
 dist/
+website/dist/
+pages-bundle/
 coverage/
 package-lock.json
 tools/lexicon-quality/results/
-data/editions/full/imported/*.json
-reports/vocab-import-r5/
-reports/vocab-quality-r5-1/VOCAB_QUALITY_MANIFEST.json
+data/editions/full/r9/*.json
+data/delivery/
+staging/
+reports/
+prototypes/
+design-references/

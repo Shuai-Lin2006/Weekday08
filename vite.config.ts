@@ -84,7 +84,12 @@ export default defineConfig(({ mode }) => {
           background_color: '#131923',
           theme_color: '#131923',
           icons: [
-            { src: `${base}icons/icon-192.png`, sizes: '192x192', type: 'image/png', purpose: 'any' },
+            {
+              src: `${base}icons/icon-192.png`,
+              sizes: '192x192',
+              type: 'image/png',
+              purpose: 'any',
+            },
             {
               src: `${base}icons/icon-512.png`,
               sizes: '512x512',
