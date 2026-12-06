@@ -81,7 +81,10 @@ function buildSenseIndex(
 }
 
 function lookupTerm(index: SenseLookupIndex, token: string) {
-  const clean = token.trim().toLowerCase().replace(/^[^a-z]+|[^a-z]+$/gi, '');
+  const clean = token
+    .trim()
+    .toLowerCase()
+    .replace(/^[^a-z]+|[^a-z]+$/gi, '');
   if (!clean) return undefined;
   const direct = index.byNorm.get(clean);
   if (direct) return direct;
@@ -105,7 +108,10 @@ function lookupTerm(index: SenseLookupIndex, token: string) {
 function parseBoldSegments(
   text: string,
   index: SenseLookupIndex,
-): { segments: StorySegment[]; matched: { text: string; senseId: string; hint: string; full: string }[] } {
+): {
+  segments: StorySegment[];
+  matched: { text: string; senseId: string; hint: string; full: string }[];
+} {
   const segments: StorySegment[] = [];
   const matched: { text: string; senseId: string; hint: string; full: string }[] = [];
   const pattern = /\*\*([^*]{1,48})\*\*/g;
@@ -212,7 +218,8 @@ export function parseExternalAiStory(
   const parsedExercises: ClozeExercise[] = [];
 
   if (json) {
-    title = typeof json.title === 'string' && json.title.trim() ? json.title.trim() : '外部 AI 短文';
+    title =
+      typeof json.title === 'string' && json.title.trim() ? json.title.trim() : '外部 AI 短文';
     theme = typeof json.theme === 'string' && json.theme.trim() ? json.theme.trim() : '外部导入';
 
     if (Array.isArray(json.paragraphs)) {
@@ -303,7 +310,8 @@ export function parseExternalAiStory(
   if (paragraphs.length === 0) {
     return {
       ok: false,
-      error: '未能识别出有效英文段落。建议使用上方提示词生成 JSON，或粘贴带 **粗体目标词** 的中英双语段落。',
+      error:
+        '未能识别出有效英文段落。建议使用上方提示词生成 JSON，或粘贴带 **粗体目标词** 的中英双语段落。',
     };
   }
 
@@ -312,7 +320,8 @@ export function parseExternalAiStory(
   if (exercises.length === 0) {
     return {
       ok: false,
-      error: '短文中未检测到可练习的语境填空或 **粗体目标词**。请用 **word** 标出目标词，或使用标准 JSON 提示词。',
+      error:
+        '短文中未检测到可练习的语境填空或 **粗体目标词**。请用 **word** 标出目标词，或使用标准 JSON 提示词。',
     };
   }
 

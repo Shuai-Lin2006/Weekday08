@@ -22,14 +22,5 @@ staging/
 data/delivery/
 design-references/
 参考图/
-prototypes/art-lab/
-prototypes/r2b-visual/
-reports/commercial-release/
-reports/copy-v3/
-reports/quality-gate/
-reports/visual-v2/
-reports/vocab-release-r1/
-reports/vocab-release-r1-candidate/
-reports/vocab-release-r6-candidate/
-reports/vocab-release-r7-candidate/
-reports/vocab-release-r8-candidate/
+prototypes/
+reports/

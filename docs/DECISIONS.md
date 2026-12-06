@@ -102,7 +102,6 @@
 - **已确认**：成篇固定采用「推荐 / 自选 / 导入」三轻量入口与阅读优先原则（支持一键静读模式）；内置 9 篇原创主题短文并支持外部 AI 生成内容（JSON / 双语 Markdown）免 API Key 本地解析导入。
 - **已确认**：导入短文、自选精读与填空成绩均独立持久化于 `vocablab.story.v1`，严格禁止修改 Dexie FSRS 学习状态。
 
-
 ## 星期八 V1.1 视觉决策 · 2026-12-05
 
 - **已确认**：品牌界面用名为「星期八 / WEEKDAY 08」，采用 Editorial Kinetic × Cinematic UI，保护词汇字形和既有学习交互。
@@ -147,3 +146,9 @@
 - **已确认**：产品采用免费开源模式，彻底移除应用内激活码拦截与官网购买入口，保留 FSRS-6 / MGE / IndexedDB / 备份 / PWA 全部核心能力；代码以 MIT 协议开源。
 - **已确认**：采用 GitHub Pages 双站隔离方案：官方网站部署于 `https://shuai-lin2006.github.io/Weekday08/`（无 Service Worker），实际背词应用 PWA 部署于 `https://shuai-lin2006.github.io/Weekday08/app/`（`scope: /Weekday08/app/` 独立 Service Worker 与 Manifest），通过 `.github/workflows/deploy-pages.yml` 自动构建与发布。
 - **已确认（披露说明）**：经项目所有者明确指令推进 GitHub Public 公开仓库与双站上线，同时在 `README.md` 与 `THIRD_PARTY_NOTICES.md` 中诚实保留三套原始考纲词库商业/公开再分发授权未确认（`unavailable`）的披露声明，供后续词源合规替换或授权补充。
+
+## WEEKDAY 08 V1.0 专业开源整改与数据授权门禁决策 · 2026-12-06
+
+- **已确认**：项目包名统一为 `weekday08@1.0.0`（保留 `private: true`），根目录 `LICENSE` 仅保留标准 MIT 正文以确保 GitHub 自动识别为 `MIT` 协议，第三方依赖、素材与词库授权边界分离至 `THIRD_PARTY_NOTICES.md` 与 `docs/DATA_PROVENANCE.md`。
+- **已确认**：所有清理改动提交至独立分支 `release/v1.0-public-cleanup`（已建本地完整 Git Bundle 与 Tag 备份），不直接改写 `main`；保留被既有 7 组回归测试直接引用的历史源码模块而不删减测试，确保 CI 诚实有效。
+- **已确认（公开发布合规切换）**：因 `data/editions/full/r9/` 三套原始 PDF 词库授权仍未确认（`unavailable`），正式公开发布构建与 GitHub Pages 部署统一采用新增的 **`VITE_EDITION=public`**（`data/editions/public/open-lexicon.json`，2,063 词项目原创释义与分级 + 100% MIT `ipa-dict` 美音 + BSD-2 `CMUdict` 核验，两份许可原文随包附于 `public/notices/`），提供四级体验（1,630 词）、六级体验（1,389 词）与考研体验（2,063 词）并诚实标注「开源体验」；`vite.config.ts`、`scripts/check-editions.mjs` 与 GitHub Actions 均强制阻断未授权 `r9/` 数据进入公开发布产物，从而安全满足公开发布门禁并放行 PR #1 合并上线。

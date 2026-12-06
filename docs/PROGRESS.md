@@ -1374,7 +1374,6 @@
 - **外部 AI 内容导入（本地优先、零 API 费用）**：新增 `src/features/story/storyImport.ts`（支持 JSON 与带 `**目标词**` 的双语 Markdown 自动解析，严格绑定真实词库 `senseId`、自动推导语境填空并内置一键体验示例），扩展 `storyStorage.ts`（`vocablab.story.v1` 独立持久化导入文库与删除能力，零污染 FSRS）。
 - **测试、构建与本地可测服务**：新增 `tests/storyComplete.test.tsx`，`npm run typecheck`、`npm test`（**13 文件 / 88 项全通过**）、`npm run build`、`npm run build:editions`（`free` 19 文件 / `full` 24 文件 5 考纲分包）及 `390×844` 真实浏览器全流程交互验收全部通过；已保持完整版预览服务运行于 `http://127.0.0.1:4173/` 供产品负责人直接实测。
 
-
 ## 星期八 V1.1 · 2026-12-05
 
 - 首页胶片海报、桌面左导航、移动浮动栏、两种背诵、八构图刷词、杂志式成篇及个人设置已重新排版。详见 [V1.1 设计系统与验收](V1_1_DESIGN_SYSTEM.md)。
@@ -1427,3 +1426,10 @@
 - **开源文档与 120 词连续学习压力测试**：新增 `LICENSE`（MIT）、`THIRD_PARTY_NOTICES.md`（如实披露依赖、素材与三套原始考纲词库 `unavailable` 再分发状态），更新 `README.md` 与双站地址；在 `tests/continuousLearning.test.ts` 中补齐 120 词 / 340 步模拟时间连续学习测试。
 - **全量本地工程验证**：`npm run typecheck`、`npx eslint src/ website/ tests/ vite.config.ts`、`npx vitest run --testTimeout=20000`（**20 文件 / 114 项全通过**）、`npm run build:editions`（`free` 12 文件 / `full` 15 文件）、`npm run site:build && npm run site:check`（6/6 全通过）及双站子路径构建演练全部通过。
 - **GitHub 公开仓库上线与线上双站真实浏览器验收**：已创建并推送公开仓库 `https://github.com/Shuai-Lin2006/Weekday08`（`main` 提交 `9d65292` → `62fe253`），开启 GitHub Pages（`workflow` 模式）并完成自动部署（Run `47632722439`、`47633384985` 均 `success`）。线上真实浏览器对 **官方网站 `https://shuai-lin2006.github.io/Weekday08/`** 与 **实际背词 PWA `https://shuai-lin2006.github.io/Weekday08/app/`** 完成桌面（`1440×900`）、平板（`768×1024`）、手机（`390×844`）三端实测；首轮发现并当场修复官网子路径图片 404（`site.js` 改用 `import.meta.url`、`build.mjs` 补齐 `data-dark`/`data-light` 改写）与旧版购买/激活码文案残留，复测全部归零通过（0 报错、0 404、0 横向溢出、PWA Manifest/SW 正常、学习刷新恢复与 JSON 导出通过）。
+
+## WEEKDAY 08 V1.0 专业开源仓库整改与数据溯源审计 · 2026-12-06
+
+- **安全备份与独立分支**：在 `main@04ddca1` 创建标签 `backup/pre-v1-public-cleanup` 与本地完整 Git Bundle 备份，切出 `release/v1.0-public-cleanup` 分支执行全量整改（未直接修改 `main`、未 force push）。
+- **仓库专业化瘦身与元数据修复**：移除 `prototypes/`、`reports/`、`data/editions/full/imported/`、`tools/vocab-import/` 及 35 份内部过程文档，追踪规模从 **305 文件 / 58 MB** 精简至 **~183 文件 / 9.3 MB**；将 `package.json` / `package-lock.json` 统一为 `weekday08@1.0.0`（保留 `private: true`）；将 `LICENSE` 恢复为纯标准 MIT 正文以修复 GitHub `NOASSERTION`；重制 `README.md` 并补齐 `CONTRIBUTING.md`、`SECURITY.md`、Issue 模板及 `docs/{ARCHITECTURE,PRD,DESIGN_SYSTEM,DATA_PROVENANCE,RELEASE_QA}.md`，彻底清理 `website/{README,QA}.md` 遗留商业/激活文案。
+- **数据来源审计与发布阻断（[`docs/DATA_PROVENANCE.md`](DATA_PROVENANCE.md)）**：逐词库、逐字段核验四级（4,424 词）、六级（5,548 词）、考研（5,490 词，合并去重 6,089 词头）；实测本地 MIT/BSD-2 开源音标覆盖率 99.5%（US）/ 93.1%（UK），本项目自有原创释义覆盖 5,047 / 6,089 词（82.9%），尚缺 1,042 词原创释义且三份原始 PDF 仍处于 `unavailable` 状态；诚实维持词库公开再分发阻断结论并输出 4 步合规迁移路径。
+- **CI 强化与四视口线上验收（[`docs/RELEASE_QA.md`](RELEASE_QA.md)）**：升级 `.github/workflows/deploy-pages.yml`（PR + `main` 全量运行 `format:check` / `lint` / `typecheck` / `test` / `site:check` / `build:editions`，全绿后仅 `main` 允许构建并部署双站 Pages）；上线前切换公开构建至 **100% 合规可再分发的 `VITE_EDITION=public` 开源体验词库**（`data/editions/public/open-lexicon.json`，2,063 词原创释义 + 100% MIT `ipa-dict` 美音 + BSD-2 `CMUdict` 核验，四级 1,630 / 六级 1,389 / 考研 2,063，CI 与 Vite 强制阻断 `r9/` 进入公开发布包）；新增 `tests/publicEdition.test.ts`，全量本地 CI 一次性通过（**21 文件 / 116 项单测**，`free`/`public`/`full` 三版隔离全通过）。

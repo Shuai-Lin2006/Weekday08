@@ -12,9 +12,9 @@ function filesUnder(directory) {
   });
 }
 
-const markers = ['book_cet4', 'book_cet6', 'book_kaoyan'];
+const bookMarkers = ['book_cet4', 'book_cet6', 'book_kaoyan'];
 
-for (const edition of ['free', 'full']) {
+for (const edition of ['free', 'public', 'full']) {
   const output = `dist/editions/${edition}`;
   const result = spawnSync(
     process.execPath,
@@ -28,17 +28,32 @@ for (const edition of ['free', 'full']) {
   if (result.status !== 0) process.exit(result.status ?? 1);
   const files = filesUnder(output);
   const contents = files.map((path) => [path, readFileSync(path)]);
-  for (const marker of markers) {
+
+  for (const marker of bookMarkers) {
     const matches = contents.filter(
       ([path, file]) => path.includes(marker) || file.includes(marker),
     );
-    assert.equal(matches.length > 0, edition === 'full', `${edition} marker: ${marker}`);
+    assert.equal(matches.length > 0, edition !== 'free', `${edition} marker: ${marker}`);
   }
+
   const examChunks = files.filter((file) => /\/assets\/exam-[a-z0-9]+-.*\.js$/.test(file));
   assert.deepEqual(
     examChunks.map((file) => /exam-([a-z0-9]+)-/.exec(file)[1]).sort(),
     edition === 'full' ? ['cet4', 'cet6', 'kaoyan'] : [],
   );
+
+  const openChunks = files.filter((file) => /\/assets\/open-lexicon-.*\.js$/.test(file));
+  assert.equal(openChunks.length, edition === 'public' ? 1 : 0, `${edition} open-lexicon chunk`);
+
+  if (edition !== 'full') {
+    for (const restricted of ['r9-frozen-2026-12-05', 'R5 supplied source']) {
+      assert.ok(
+        !contents.some(([, file]) => file.includes(restricted)),
+        `Unlicensed full lexicon marker leaked into ${edition}: ${restricted}`,
+      );
+    }
+  }
+
   for (const marker of [
     'after-the-last-bus',
     '雨中的修理间',
@@ -59,6 +74,7 @@ for (const edition of ['free', 'full']) {
       `Excluded data or route reached ${edition}: ${marker}`,
     );
   }
+
   const serviceWorker = readFileSync(join(output, 'sw.js'), 'utf8');
   for (const [path] of contents) {
     if (path.startsWith(join(output, 'assets'))) {
@@ -68,6 +84,9 @@ for (const edition of ['free', 'full']) {
       );
     }
   }
-  assert.ok(contents.some(([, file]) => file.includes('book_free_trial')));
+
+  if (edition !== 'public') {
+    assert.ok(contents.some(([, file]) => file.includes('book_free_trial')));
+  }
   console.log(`Edition isolation verified: ${edition}, ${files.length} files`);
 }

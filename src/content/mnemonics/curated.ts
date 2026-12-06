@@ -49,8 +49,7 @@ export const CURATED_MNEMONICS: readonly MnemonicEntry[] = [
     wordId: 'w_allocate',
     category: 'etymology',
     title: 'al- 朝向 + loc 位置（同 location）',
-    content:
-      '词根 loc 表示“位置、场所”。把预算或资源分别放进各自该去的位置，就是“分配、划拨”。',
+    content: '词根 loc 表示“位置、场所”。把预算或资源分别放进各自该去的位置，就是“分配、划拨”。',
     reviewStatus: 'verified',
     version: 1,
   },
@@ -59,8 +58,7 @@ export const CURATED_MNEMONICS: readonly MnemonicEntry[] = [
     wordId: 'w_democracy',
     category: 'etymology',
     title: 'demos 人民 + -cracy 统治',
-    content:
-      '源自希腊语 demos（民众）与 kratos（权力、统治）。由人民共同行使权力，即“民主”。',
+    content: '源自希腊语 demos（民众）与 kratos（权力、统治）。由人民共同行使权力，即“民主”。',
     reviewStatus: 'verified',
     version: 1,
   },
@@ -69,8 +67,7 @@ export const CURATED_MNEMONICS: readonly MnemonicEntry[] = [
     wordId: 'w_economy',
     category: 'etymology',
     title: 'oikos 家 + nomos 管理法则',
-    content:
-      '源自希腊语 oikonomia，本义是“治家理财的章法”，从家庭收支引申到整个社会的“经济”。',
+    content: '源自希腊语 oikonomia，本义是“治家理财的章法”，从家庭收支引申到整个社会的“经济”。',
     reviewStatus: 'verified',
     version: 1,
   },
@@ -153,8 +150,7 @@ export const CURATED_MNEMONICS: readonly MnemonicEntry[] = [
     wordId: 'w_rain',
     category: 'scene',
     title: '雨滴划过玻璃窗',
-    content:
-      '想象细密水珠沿着玻璃窗一路滑落，屋檐下的人们安静等雨停——画面与“雨”直接绑定。',
+    content: '想象细密水珠沿着玻璃窗一路滑落，屋檐下的人们安静等雨停——画面与“雨”直接绑定。',
     reviewStatus: 'verified',
     version: 1,
   },
@@ -163,8 +159,7 @@ export const CURATED_MNEMONICS: readonly MnemonicEntry[] = [
     wordId: 'w_sunlight',
     category: 'scene',
     title: '晨光斜照林间叶',
-    content:
-      'sun（太阳）+ light（光）。清晨的阳光穿过树冠斜斜洒下，窗台上的绿植齐齐朝光亮倾斜。',
+    content: 'sun（太阳）+ light（光）。清晨的阳光穿过树冠斜斜洒下，窗台上的绿植齐齐朝光亮倾斜。',
     reviewStatus: 'verified',
     version: 1,
   },
@@ -173,8 +168,7 @@ export const CURATED_MNEMONICS: readonly MnemonicEntry[] = [
     wordId: 'w_bloom',
     category: 'scene',
     title: '两个 o 像两朵花苞',
-    content:
-      '词中间的双字母 oo 像两朵圆圆的花苞，春风一吹同时绽放，对应“开花、盛开的花”。',
+    content: '词中间的双字母 oo 像两朵圆圆的花苞，春风一吹同时绽放，对应“开花、盛开的花”。',
     reviewStatus: 'verified',
     version: 1,
   },
@@ -183,8 +177,7 @@ export const CURATED_MNEMONICS: readonly MnemonicEntry[] = [
     wordId: 'w_pledge',
     category: 'scene',
     title: '落笔立约，一诺千金',
-    content:
-      '想象蘸墨在纸上郑重签下契约，把诺言刻进字迹里不再反悔——这就是“郑重承诺、誓言”。',
+    content: '想象蘸墨在纸上郑重签下契约，把诺言刻进字迹里不再反悔——这就是“郑重承诺、誓言”。',
     reviewStatus: 'verified',
     version: 1,
   },
@@ -203,8 +196,7 @@ export const CURATED_MNEMONICS: readonly MnemonicEntry[] = [
     wordId: 'w_harbor',
     category: 'scene',
     title: '风浪中的避风港湾',
-    content:
-      '外海风浪翻涌，船只缓缓驶进安静的港湾停泊；做动词时引申为在心里“藏着、怀有”某种念头。',
+    content: '外海风浪翻涌，船只缓缓驶进安静的港湾停泊；做动词时引申为在心里“藏着、怀有”某种念头。',
     reviewStatus: 'verified',
     version: 1,
   },
@@ -223,8 +215,7 @@ export const CURATED_MNEMONICS: readonly MnemonicEntry[] = [
     wordId: 'w_linger',
     category: 'scene',
     title: '散场后不舍离去的脚步',
-    content:
-      '电影散场、灯光亮起，你却还在门口多站了一会儿，脚步迟迟没有离开——这就是“逗留、徘徊”。',
+    content: '电影散场、灯光亮起，你却还在门口多站了一会儿，脚步迟迟没有离开——这就是“逗留、徘徊”。',
     reviewStatus: 'verified',
     version: 1,
   },
@@ -243,8 +234,7 @@ export const CURATED_MNEMONICS: readonly MnemonicEntry[] = [
     wordId: 'w_thrive',
     category: 'scene',
     title: '沃土上抽枝展叶的幼苗',
-    content:
-      '肥沃土地上的幼苗晒足阳光、根系扎深，一路枝繁叶茂地越长越旺，对应“繁荣、兴旺”。',
+    content: '肥沃土地上的幼苗晒足阳光、根系扎深，一路枝繁叶茂地越长越旺，对应“繁荣、兴旺”。',
     reviewStatus: 'verified',
     version: 1,
   },
@@ -263,8 +253,7 @@ export const CURATED_MNEMONICS: readonly MnemonicEntry[] = [
     wordId: 'w_collapse',
     category: 'scene',
     title: '抽掉底块的积木塔',
-    content:
-      '高高的积木塔被抽掉最底层一块，整座塔瞬间向内塌陷散落——对应“倒塌、崩溃”。',
+    content: '高高的积木塔被抽掉最底层一块，整座塔瞬间向内塌陷散落——对应“倒塌、崩溃”。',
     reviewStatus: 'verified',
     version: 1,
   },
@@ -277,8 +266,7 @@ export const CURATED_MNEMONICS: readonly MnemonicEntry[] = [
     wordId: 'w_ambitious',
     category: 'homophone',
     title: '谐音“俺必胜”',
-    content:
-      '心里揣着“俺必胜”的劲头，目标远大、志在必得，正好对应“有雄心的、野心勃勃的”。',
+    content: '心里揣着“俺必胜”的劲头，目标远大、志在必得，正好对应“有雄心的、野心勃勃的”。',
     pronunciationGuard: '真实发音为 /æmˈbɪʃəs/，重音在第二音节 -bi-，不要按中文谐音朗读。',
     reviewStatus: 'verified',
     version: 1,
@@ -288,8 +276,7 @@ export const CURATED_MNEMONICS: readonly MnemonicEntry[] = [
     wordId: 'w_famine',
     category: 'homophone',
     title: '谐音“发米”',
-    content:
-      '田地颗粒无收闹起饥荒，百姓最盼着粮仓开闸“发米”救急，对应“饥荒”。',
+    content: '田地颗粒无收闹起饥荒，百姓最盼着粮仓开闸“发米”救急，对应“饥荒”。',
     pronunciationGuard: '真实发音为 /ˈfæmɪn/，首音节发 /æ/，尾音轻读 /ɪn/，不要读成“发米”。',
     reviewStatus: 'verified',
     version: 1,
@@ -299,8 +286,7 @@ export const CURATED_MNEMONICS: readonly MnemonicEntry[] = [
     wordId: 'w_ponder',
     category: 'homophone',
     title: '谐音“胖的”',
-    content:
-      '捧着下巴对着镜子反复琢磨“最近怎么突然胖的”，越想越入神，对应“沉思、仔细考虑”。',
+    content: '捧着下巴对着镜子反复琢磨“最近怎么突然胖的”，越想越入神，对应“沉思、仔细考虑”。',
     pronunciationGuard: '真实发音为 /ˈpɒndə(r)/（美 /ˈpɑːndər/），注意收尾轻读 /ə(r)/。',
     reviewStatus: 'verified',
     version: 1,
@@ -310,8 +296,7 @@ export const CURATED_MNEMONICS: readonly MnemonicEntry[] = [
     wordId: 'w_fatigue',
     category: 'homophone',
     title: '谐音“乏梯”',
-    content:
-      '一口气爬完十几层楼梯，双腿发软“乏”得不行，浑身透出“疲劳、疲乏”。',
+    content: '一口气爬完十几层楼梯，双腿发软“乏”得不行，浑身透出“疲劳、疲乏”。',
     pronunciationGuard: '真实发音为 /fəˈtiːɡ/，重音在第二音节 -tigue，末尾 ue 不发音。',
     reviewStatus: 'verified',
     version: 1,
@@ -321,8 +306,7 @@ export const CURATED_MNEMONICS: readonly MnemonicEntry[] = [
     wordId: 'w_chaos',
     category: 'homophone',
     title: '谐音“吵死”',
-    content:
-      '早高峰集市里四面八方都在喊价，吵得不可开交、毫无秩序，正是“混乱”。',
+    content: '早高峰集市里四面八方都在喊价，吵得不可开交、毫无秩序，正是“混乱”。',
     pronunciationGuard: '真实发音为 /ˈkeɪɒs/（美 /ˈkeɪɑːs/），ch 发 /k/ 而不是 /tʃ/。',
     reviewStatus: 'verified',
     version: 1,
@@ -332,8 +316,7 @@ export const CURATED_MNEMONICS: readonly MnemonicEntry[] = [
     wordId: 'w_clumsy',
     category: 'homophone',
     title: '谐音“磕郎摔”',
-    content:
-      '走平路都磕磕绊绊差点摔倒，手脚不听使唤，正好记住“笨拙的、不灵巧的”。',
+    content: '走平路都磕磕绊绊差点摔倒，手脚不听使唤，正好记住“笨拙的、不灵巧的”。',
     pronunciationGuard: '真实发音为 /ˈklʌmzi/，u 发短元音 /ʌ/，s 发浊音 /z/。',
     reviewStatus: 'verified',
     version: 1,
@@ -343,8 +326,7 @@ export const CURATED_MNEMONICS: readonly MnemonicEntry[] = [
     wordId: 'w_dilemma',
     category: 'homophone',
     title: '谐音“得勒马”',
-    content:
-      '前有悬崖后有追兵，到了“不得不勒马”停下纠结的两难关头，对应“进退两难的窘境”。',
+    content: '前有悬崖后有追兵，到了“不得不勒马”停下纠结的两难关头，对应“进退两难的窘境”。',
     pronunciationGuard: '真实发音为 /dɪˈlemə/ 或 /daɪˈlemə/，重音在第二音节 -lem-。',
     reviewStatus: 'verified',
     version: 1,
@@ -354,8 +336,7 @@ export const CURATED_MNEMONICS: readonly MnemonicEntry[] = [
     wordId: 'w_hesitate',
     category: 'homophone',
     title: 'he + sit + ate（他坐那儿吃）',
-    content:
-      '大家都在催着出发，他还在桌边坐着慢慢吃、迟迟不下决定——这就是“犹豫、踌躇”。',
+    content: '大家都在催着出发，他还在桌边坐着慢慢吃、迟迟不下决定——这就是“犹豫、踌躇”。',
     pronunciationGuard: '真实发音为 /ˈhezɪteɪt/，重音在首音节 he-，s 发 /z/，切勿按拆分词读。',
     reviewStatus: 'verified',
     version: 1,
@@ -365,8 +346,7 @@ export const CURATED_MNEMONICS: readonly MnemonicEntry[] = [
     wordId: 'w_zeal',
     category: 'homophone',
     title: '谐音“滋儿”冒火苗',
-    content:
-      '干劲上来时心里像火苗“滋儿”地窜起，满腔热忱停不下来（同源词 zealous 热心的）。',
+    content: '干劲上来时心里像火苗“滋儿”地窜起，满腔热忱停不下来（同源词 zealous 热心的）。',
     pronunciationGuard: '真实发音为 /ziːl/，元音发长音 /iː/，舌尖抵上齿龈收尾 /l/。',
     reviewStatus: 'verified',
     version: 1,
@@ -376,8 +356,7 @@ export const CURATED_MNEMONICS: readonly MnemonicEntry[] = [
     wordId: 'w_stubborn',
     category: 'homophone',
     title: '谐音“死大笨”',
-    content:
-      '认准一条死理、十头牛都拉不回来的倔脾气，对应“固执的、倔强的”。',
+    content: '认准一条死理、十头牛都拉不回来的倔脾气，对应“固执的、倔强的”。',
     pronunciationGuard: '真实发音为 /ˈstʌbən/（美 /ˈstʌbərn/），重音在首音节 stub-。',
     reviewStatus: 'verified',
     version: 1,
@@ -387,8 +366,7 @@ export const CURATED_MNEMONICS: readonly MnemonicEntry[] = [
     wordId: 'w_tedious',
     category: 'homophone',
     title: '谐音“踢地死”',
-    content:
-      '会议又长又无聊，沉闷得让人只想低头不停踢地板打发时间，对应“沉闷的、乏味的”。',
+    content: '会议又长又无聊，沉闷得让人只想低头不停踢地板打发时间，对应“沉闷的、乏味的”。',
     pronunciationGuard: '真实发音为 /ˈtiːdiəs/，首音节发长音 /iː/，重音在最前。',
     reviewStatus: 'verified',
     version: 1,
@@ -422,8 +400,7 @@ export const CURATED_MNEMONICS: readonly MnemonicEntry[] = [
     wordId: 'w_compromise',
     category: 'meme',
     title: 'com- 共同 + promise 承诺',
-    content:
-      '谈判僵持不下时，双方各退一步、共同许下折中承诺，这就是“妥协、让步”。',
+    content: '谈判僵持不下时，双方各退一步、共同许下折中承诺，这就是“妥协、让步”。',
     reviewStatus: 'verified',
     version: 1,
   },
@@ -432,8 +409,7 @@ export const CURATED_MNEMONICS: readonly MnemonicEntry[] = [
     wordId: 'w_jealous',
     category: 'meme',
     title: '被小钩子勾住的醋坛子',
-    content:
-      '首字母 j 像一只小钩子，心里被醋坛子勾住、看着别人的好东西忍不住泛酸，就是“妒忌的”。',
+    content: '首字母 j 像一只小钩子，心里被醋坛子勾住、看着别人的好东西忍不住泛酸，就是“妒忌的”。',
     reviewStatus: 'verified',
     version: 1,
   },
@@ -452,8 +428,7 @@ export const CURATED_MNEMONICS: readonly MnemonicEntry[] = [
     wordId: 'w_fragile',
     category: 'meme',
     title: '快递箱上的红色警示贴',
-    content:
-      '网购玻璃杯或陶瓷时，箱子外面贴得最醒目的红色标签就是 “FRAGILE — 易碎品，轻拿轻放”。',
+    content: '网购玻璃杯或陶瓷时，箱子外面贴得最醒目的红色标签就是 “FRAGILE — 易碎品，轻拿轻放”。',
     reviewStatus: 'verified',
     version: 1,
   },
@@ -526,8 +501,7 @@ export const CURATED_MNEMONICS: readonly MnemonicEntry[] = [
     wordId: 'w_leave',
     category: 'contrast',
     title: 'leave（离开）vs live（居住）',
-    content:
-      'leave 发长音 /liːv/，像拉长的背影“离开”；live 作动词发短音 /lɪv/，短促落脚“居住”。',
+    content: 'leave 发长音 /liːv/，像拉长的背影“离开”；live 作动词发短音 /lɪv/，短促落脚“居住”。',
     reviewStatus: 'verified',
     version: 1,
   },
@@ -556,8 +530,7 @@ export const CURATED_MNEMONICS: readonly MnemonicEntry[] = [
     wordId: 'w_loyal',
     category: 'contrast',
     title: 'loyal（忠诚的）vs royal（皇室的）',
-    content:
-      '只差首字母：L 像忠犬立在身旁守候→ loyal 忠诚的；R 像王室权杖→ royal 皇室的、王室的。',
+    content: '只差首字母：L 像忠犬立在身旁守候→ loyal 忠诚的；R 像王室权杖→ royal 皇室的、王室的。',
     reviewStatus: 'verified',
     version: 1,
   },

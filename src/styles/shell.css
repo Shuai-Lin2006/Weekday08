@@ -241,7 +241,9 @@ textarea {
   border: 1px solid var(--rule-strong);
   background: var(--page-elevated);
   color: var(--page-ink);
-  transition: border-color 160ms var(--editorial-ease), box-shadow 160ms var(--editorial-ease);
+  transition:
+    border-color 160ms var(--editorial-ease),
+    box-shadow 160ms var(--editorial-ease);
 }
 
 input:focus,
@@ -456,7 +458,12 @@ textarea:focus {
 
 .entry-cover::after {
   content: '';
-  background: linear-gradient(180deg, rgba(16, 18, 23, 0.34) 0%, rgba(16, 18, 23, 0.28) 42%, rgba(12, 14, 18, 0.92) 100%);
+  background: linear-gradient(
+    180deg,
+    rgba(16, 18, 23, 0.34) 0%,
+    rgba(16, 18, 23, 0.28) 42%,
+    rgba(12, 14, 18, 0.92) 100%
+  );
 }
 
 .home-stage {
@@ -2068,7 +2075,9 @@ textarea:focus {
   border: 1px solid var(--rule);
   background: var(--page-elevated);
   text-align: start;
-  transition: border-color 160ms var(--editorial-ease), transform 160ms var(--editorial-ease);
+  transition:
+    border-color 160ms var(--editorial-ease),
+    transform 160ms var(--editorial-ease);
 }
 
 .story-issue-card:hover {
@@ -2545,7 +2554,6 @@ textarea:focus {
     transition: none;
   }
 }
-
 
 /* Story reading-first & External AI Import refinements */
 .story-masthead {

@@ -5,7 +5,17 @@ import reactHooks from 'eslint-plugin-react-hooks';
 import tseslint from 'typescript-eslint';
 
 export default defineConfig(
-  globalIgnores(['dist/**', 'coverage/**']),
+  globalIgnores([
+    'dist/**',
+    'website/dist/**',
+    'pages-bundle/**',
+    'coverage/**',
+    'staging/**',
+    'data/delivery/**',
+    'reports/**',
+    'prototypes/**',
+    'design-references/**',
+  ]),
   js.configs.recommended,
   tseslint.configs.recommended,
   {

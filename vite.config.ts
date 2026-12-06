@@ -5,34 +5,42 @@ import { VitePWA } from 'vite-plugin-pwa';
 
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), 'VITE_');
-  const edition = env.VITE_EDITION ?? 'full';
-  if (edition !== 'free' && edition !== 'full') {
-    throw new Error('VITE_EDITION must be free or full');
+  const edition = env.VITE_EDITION ?? 'public';
+  if (edition !== 'free' && edition !== 'public' && edition !== 'full') {
+    throw new Error('VITE_EDITION must be free, public, or full');
   }
 
   const rawBase = env.VITE_BASE?.trim() || '/';
   const base = rawBase.endsWith('/') ? rawBase : `${rawBase}/`;
   const root = fileURLToPath(new URL('./', import.meta.url)).replaceAll('\\', '/');
 
+  const editionEntry =
+    edition === 'free'
+      ? './data/editions/free/index.ts'
+      : edition === 'public'
+        ? './data/editions/public/index.ts'
+        : './data/editions/full/minimal.ts';
+
   return {
     base,
     resolve: {
       alias: {
-        '@stories': fileURLToPath(new URL(`./src/content/stories/${edition}.ts`, import.meta.url)),
-        '@edition': fileURLToPath(
+        '@stories': fileURLToPath(
           new URL(
-            edition === 'free'
-              ? './data/editions/free/index.ts'
-              : './data/editions/full/minimal.ts',
+            `./src/content/stories/${edition === 'full' ? 'full' : 'free'}.ts`,
             import.meta.url,
           ),
         ),
+        '@edition': fileURLToPath(new URL(editionEntry, import.meta.url)),
       },
     },
     build: {
       rolldownOptions: {
         output: {
           manualChunks(id) {
+            if (/\/data\/editions\/public\/open-lexicon\.json$/.test(id)) {
+              return 'open-lexicon';
+            }
             const book = /\/data\/editions\/full\/(?:imported|r9)\/([a-z0-9]+)\.json$/.exec(
               id,
             )?.[1];
@@ -59,11 +67,11 @@ export default defineConfig(({ mode }) => {
               this.error(`Unreleased input in product bundle: ${moduleId}`);
             }
             if (
-              edition === 'free' &&
+              edition !== 'full' &&
               (relative.startsWith('data/editions/full/') ||
                 relative === 'src/content/stories/full.ts')
             ) {
-              this.error(`Full edition module in free bundle: ${moduleId}`);
+              this.error(`Restricted full edition module in ${edition} bundle: ${moduleId}`);
             }
           }
         },
@@ -84,7 +92,12 @@ export default defineConfig(({ mode }) => {
           background_color: '#131923',
           theme_color: '#131923',
           icons: [
-            { src: `${base}icons/icon-192.png`, sizes: '192x192', type: 'image/png', purpose: 'any' },
+            {
+              src: `${base}icons/icon-192.png`,
+              sizes: '192x192',
+              type: 'image/png',
+              purpose: 'any',
+            },
             {
               src: `${base}icons/icon-512.png`,
               sizes: '512x512',

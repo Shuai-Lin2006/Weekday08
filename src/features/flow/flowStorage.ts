@@ -67,7 +67,9 @@ function sanitizeBookmarks(raw: unknown): Record<string, FlowBookmark> {
   return bookmarks;
 }
 
-export function loadFlowState(storage: Pick<Storage, 'getItem'> | null = defaultStorage()): FlowState {
+export function loadFlowState(
+  storage: Pick<Storage, 'getItem'> | null = defaultStorage(),
+): FlowState {
   if (!storage) return emptyFlowState();
   try {
     const raw = storage.getItem(FLOW_STORAGE_KEY);

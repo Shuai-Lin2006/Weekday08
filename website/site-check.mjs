@@ -107,7 +107,11 @@ test('open-source website exposes live app and GitHub links without paid/activat
     );
   }
   const siteJs = await read('assets/site.js');
-  assert.doesNotMatch(siteJs, /['"]\/assets\//, 'site.js must resolve assets relative to import.meta.url');
+  assert.doesNotMatch(
+    siteJs,
+    /['"]\/assets\//,
+    'site.js must resolve assets relative to import.meta.url',
+  );
 });
 
 test('no legacy activation code is published by the website build', async () => {
