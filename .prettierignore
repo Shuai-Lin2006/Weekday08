@@ -5,6 +5,7 @@ coverage/
 package-lock.json
 tools/lexicon-quality/results/
 data/editions/full/r9/*.json
+data/editions/public/open-lexicon.json
 data/delivery/
 staging/
 reports/

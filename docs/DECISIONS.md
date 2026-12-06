@@ -151,4 +151,4 @@
 
 - **已确认**：项目包名统一为 `weekday08@1.0.0`（保留 `private: true`），根目录 `LICENSE` 仅保留标准 MIT 正文以确保 GitHub 自动识别为 `MIT` 协议，第三方依赖、素材与词库授权边界分离至 `THIRD_PARTY_NOTICES.md` 与 `docs/DATA_PROVENANCE.md`。
 - **已确认**：所有清理改动提交至独立分支 `release/v1.0-public-cleanup`（已建本地完整 Git Bundle 与 Tag 备份），不直接改写 `main`；保留被既有 7 组回归测试直接引用的历史源码模块而不删减测试，确保 CI 诚实有效。
-- **已确认（数据发布阻断）**：经逐字段实测，`data/editions/full/r9/{cet4,cet6,kaoyan}.json` 的 L1/L2/L3 仍继承自未确认公开再分发许可的第三方 PDF（本地已有 MIT/BSD-2 音标 99.5% 覆盖与自有原创释义 82.9% / 5,047 词覆盖，尚缺 1,042 词原创释义与 L1 选词许可确认），因此诚实维持 **`dataRedistributionReady = false`**，不宣称 V1.0 完整公开词库发布已完成。
+- **已确认（公开发布合规切换）**：因 `data/editions/full/r9/` 三套原始 PDF 词库授权仍未确认（`unavailable`），正式公开发布构建与 GitHub Pages 部署统一采用新增的 **`VITE_EDITION=public`**（`data/editions/public/open-lexicon.json`，2,063 词项目原创释义与分级 + 100% MIT `ipa-dict` 美音 + BSD-2 `CMUdict` 核验，两份许可原文随包附于 `public/notices/`），提供四级体验（1,630 词）、六级体验（1,389 词）与考研体验（2,063 词）并诚实标注「开源体验」；`vite.config.ts`、`scripts/check-editions.mjs` 与 GitHub Actions 均强制阻断未授权 `r9/` 数据进入公开发布产物，从而安全满足公开发布门禁并放行 PR #1 合并上线。

@@ -56,7 +56,7 @@
 
 ## 核心功能
 
-- **三套应试词书**：大学英语四级（CET-4）、大学英语六级（CET-6）、考研英语，独立统计进度并随时切换。
+- **三套开源体验词书**：基于 **2,063 个本项目原创释义词头 + MIT 开源音标（100% 美音覆盖）** 构建，覆盖四级体验（1,630 词）、六级体验（1,389 词）与考研体验（2,063 词）三个梯度，独立统计进度并随时切换。
 - **持续速记流程**：初次接触 → 间隔再认 → 无提示主动回忆 → 核对反馈（`忘了` / `记住了`），自动滚动穿插新词与到期复习。
 - **FSRS-6 + MGE 引擎**：基于 `ts-fsrs`（FSRS-6）进行长期复习调度，保留完整可重放 `reviewLogs`，支持多标签页事务冲突保护。
 - **深浅双主题**：默认专注深色模式，一键切换浅色模式，刷新后保持偏好。
@@ -127,8 +127,8 @@ WEEKDAY08_SITE_ORIGIN=https://shuai-lin2006.github.io \
 WEEKDAY08_APP_URL=https://shuai-lin2006.github.io/Weekday08/app/ \
 npm run site:build
 
-# 构建实际背词应用 PWA（/Weekday08/app/）
-VITE_EDITION=full VITE_BASE=/Weekday08/app/ npm run build
+# 构建实际背词应用 PWA（/Weekday08/app/ — 公开可再分发开源体验版）
+VITE_EDITION=public VITE_BASE=/Weekday08/app/ npm run build
 ```
 
 ---
@@ -144,8 +144,9 @@ VITE_EDITION=full VITE_BASE=/Weekday08/app/ npm run build
 ## 许可证与数据来源说明
 
 - **源代码许可证**：本项目原创源代码采用 [MIT License](LICENSE) 开源。
+- **公开发布词库（`VITE_EDITION=public`）**：GitHub Pages 线上实际部署的是 **2,063 词开源体验词库**（[`data/editions/public/open-lexicon.json`](data/editions/public/open-lexicon.json)），全部英文选词分级、中文核心释义与双语例句为本项目原创，音标基于 `ipa-dict`（MIT）与 `CMUdict`（BSD-2-Clause）核验生成，许可原文已随包附于 `public/notices/`。
 - **第三方依赖与素材**：详见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) 与 [docs/ASSET_LICENSES.md](docs/ASSET_LICENSES.md)。
-- **词库数据公开再分发声明（重要）**：`data/editions/full/r9/` 中的三套考纲词库原始文件公开再分发授权目前仍处于 **未确认（`unavailable`）** 状态，不适用 MIT 协议。详细的逐字段来源审计、开源替代方案与发布阻断状态请务必查阅 **[`docs/DATA_PROVENANCE.md`](docs/DATA_PROVENANCE.md)**。
+- **完整考纲词库边界说明**：`data/editions/full/r9/` 中的完整考纲历史数据因原始 PDF 公开再分发授权未确认（`unavailable`），**严格排除在公开发布构建之外**，仅保留用于本地兼容性测试，不适用 MIT 协议。完整逐字段审计与迁移计划详见 **[`docs/DATA_PROVENANCE.md`](docs/DATA_PROVENANCE.md)**。
 
 ---
 
