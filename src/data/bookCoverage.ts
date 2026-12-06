@@ -35,3 +35,26 @@ export async function readBookCoverage(
   const progress = new Map(records.flatMap((row) => (row ? [[row.senseId, row] as const] : [])));
   return countBookCoverage(book, bookWords, progress);
 }
+
+/** A word passes when one of its book-linked senses has a confirmed latest Good. */
+export async function readGoodBookCoverage(db: LearningDb, book: ExamBook) {
+  const entries = book.entries.map((entry) => ({
+    wordId: entry.wordId,
+    ids: [
+      ...entry.requiredSenseIds,
+      ...(entry.optionalSenseIds ?? []),
+      ...(entry.retainedSenseIds ?? []),
+    ],
+  }));
+  const ids = Array.from(new Set(entries.flatMap(({ ids }) => ids)));
+  const records = await db.senseProgress.bulkGet(ids);
+  const passed = new Set(
+    records.flatMap((record) => (record?.recentGrades.at(-1) === 'good' ? [record.senseId] : [])),
+  );
+  return {
+    covered: new Set(
+      entries.filter(({ ids }) => ids.some((id) => passed.has(id))).map(({ wordId }) => wordId),
+    ).size,
+    total: new Set(entries.map(({ wordId }) => wordId)).size,
+  };
+}

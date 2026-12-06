@@ -1,10 +1,10 @@
-# R2 集中工程实施规格（面向 Codex · R1.2 定向更新版）
+# R2 集中工程实施规格（面向 Codex · R1.3 视觉基准更新版）
 
 > **R2-A / R2-B 最新执行边界**：R2-A 核心工程可独立开发和验收，实际入口、版本与范围见 [R2-A 交接](R2_A_HANDOFF.md)。下文的视觉启动条件、SPS 和正式产品交互要求适用于 R2-B。R1.3 原型仍为探索稿。
 
-> 本文档将 Codex 在 R2 的正式开发整合为 **4 个高内聚工作批次（Batch 1–4）**。本版已合入 R1.2 的艺术指导标准（`prototypes/art-direction-v2/`）及「速记 QUICK / 精学 DEEP」自动会话编排规则。
+> 本文档将 Codex 在 R2 的正式开发整合为 **4 个高内聚工作批次（Batch 1–4）**。本版保留 R1.2 经验证的 MGE/FSRS-6/动态交错队列规格，并将 Batch 2 视觉基准升级为 R1.3 的跨媒介动态海报系统（`prototypes/art-lab/` / SPS v3）。
 >
-> **启动前提**：等待产品负责人验收 [prototypes/art-direction-v2/index.html](../prototypes/art-direction-v2/index.html) 并拍板待决项后，Codex 再开始修改 `src/`。
+> **启动前提**：等待产品负责人验收 [prototypes/art-lab/index.html](../prototypes/art-lab/index.html) 并拍板 [PENDING_DECISIONS.md](PENDING_DECISIONS.md) 后，Codex 再开始修改 `src/`。
 
 ---
 
@@ -52,29 +52,30 @@
 
 ---
 
-## Batch 2：Semantic Poster System（SPS）视觉引擎与三主题/三动效基础设施
+## Batch 2：Semantic Poster System v3（SPS）跨媒介视觉引擎与三主题/三动效/性能降级
 
 ### 输入文件
 
 - [docs/SEMANTIC_POSTER_SYSTEM.md](SEMANTIC_POSTER_SYSTEM.md)
 - [docs/DESIGN_SYSTEM.md](DESIGN_SYSTEM.md)
-- `prototypes/art-direction-v2/`（作为当前视觉、材质光影与去卡片化排版基准）
+- [docs/ASSET_LICENSES.md](ASSET_LICENSES.md)
+- `prototypes/art-lab/`（作为当前跨媒介摄影、光学 Canvas、前景遮罩、动态字与控件层液态玻璃基准）
 
 ### 允许修改范围
 
-- `src/styles/`、`src/features/poster/`
+- `src/styles/`、`src/features/poster/`、`public/art-assets/`（仅限经 `ASSET_LICENSES.md` 登记的 B 组本地授权素材）
 
 ### 核心工程目标
 
-1. **单词即海报一体化框架**：落地 `PosterStage`（Art Layer / 一体化无卡片排印 Content Layer / 固定底部 Thumb Dock），严格消除圆角释义卡片、AI 红蓝光晕与工程黑话；在精学（DEEP）较密文本场景下自动柔化背景艺术层透明度（`0.52`）。
-2. **原创材质与构图原型库**：将经过 R1.2 视觉验收的 `progress`、`obstacle`、`pledge` 原创 SVG 材质光影构图（及后续扩展原型）模块化迁入 `src/features/poster/`。
-3. **阶段门控与主动回忆防泄题**：强制保证 `recall` 与 `objective` 阶段**物理不挂载 Art Layer SVG 与内联笔触**并切换至中性无关联底色；核心中文释义直接排布于画布并保证高对比度。
-4. **三主题 + 三动效 + 无障碍自适应**：独立外观设置支持「艺术（默认）/ 专注白底 / 舒适夜间」与「丰富跃动 / 轻柔 / 关闭（自动同步 `prefers-reduced-motion`）」；高频点击可随时中断动画；320–430px 视口确保中文主标题不拆断「艺术」。
+1. **三层视觉边界与 HIG 液态玻璃控件**：落地 `PosterStage`（Art/Photo/Canvas 底层、图文直排无卡片 Content 层、固定底部 Liquid Glass 控件 Dock），液态玻璃严禁进入内容层；`DAY 08` 山雾摄影首页保留四场景入口且在 320–430px 确保中文主张整行不拆断「艺术」。
+2. **三档分层多媒介海报引擎**：按 `SenseVisualBinding` 模块化迁入 Tier 1（CC0 摄影 + 可选 2D Canvas 雨滴/光尘与花瓣前景遮罩，按需懒缓存）、Tier 2（有机 SVG 渗墨 `pledge.`、Studio Feixen 弹簧字 `tension` 等纯代码原语）、Tier 3（`nevertheless` 极简黑白出版排印，抽象词绝不强行配图）。
+3. **阶段门控与主动回忆零泄题**：强制保证 `recall` 与 `objective` 阶段**物理清空摄影 DOM、立即停止 Canvas RAF 循环（`0` 帧）并隐藏花瓣遮罩与墨迹**，切回无语义关联中性纸面。
+4. **三主题 + 三动效 + 两档性能降级**：独立外观面板支持「艺术 / 专注白底 / 舒适夜间」、「丰富跃动 / 轻柔 / 关闭（自动同步 `prefers-reduced-motion`）」与「完整光学 / 轻量降级（关闭 Canvas 与 `backdrop-filter`）」；监听 `visibilitychange` 切后台立即停帧；高频点击可立即中断 `clip-path` 幕帘与弹簧动画。
 
 ### 必跑测试与验收条件
 
-- 单元测试验证：在 `recall` 与 `objective` 阶段渲染树中不存在任何语义 SVG 或专属色板类名。
-- 桌面浏览器模拟 320 / 390 / 430 CSS px 实测：全部 12 类词无横向溢出、核心 Dock 位置零跳动、触控热区 ≥ 44×44 px。
+- 单元测试验证：在 `recall` 与 `objective` 阶段渲染树中不存在任何摄影背景、前景遮罩、墨迹 SVG，且 Canvas RAF 帧数严格为 `0`。
+- 桌面浏览器模拟 320 / 390 / 430 CSS px 实测：7 类代表海报与长词无横向溢出、交互按钮零遮挡、底部 Dock 位置零跳动、触控热区 ≥ 44×44 px、`lite` 模式关闭全部 Canvas 绘制。
 
 ---
 

@@ -1,0 +1,78 @@
+{
+  "zhongkao": {
+    "sourceFile": "中考英语大纲1600词汇.doc",
+    "exists": true,
+    "fileSizeBytes": 2199305,
+    "sha256": "0e7a94cec4e2cd30816cef25abd8bf0cabe8f84725ec66d0ade22603af67c13d",
+    "pdfMetadata": {},
+    "licenseKeywordHitsInBinary": [],
+    "commercialRedistribution": "unavailable",
+    "verdict": "UNCONFIRMED — no verifiable copyright holder, commercial redistribution license, or chain of title found in source file."
+  },
+  "gaokao": {
+    "sourceFile": "高考大纲词3500个（乱序版）.pdf",
+    "exists": true,
+    "fileSizeBytes": 1207702,
+    "sha256": "bb893a155b95300389b7d51ae4a1fdb51385445f1fb042e8983c8d2eb6b5cb71",
+    "pdfMetadata": {
+      "Author": [
+        "盛世教育"
+      ],
+      "Creator": [
+        "WPS 表格"
+      ]
+    },
+    "licenseKeywordHitsInBinary": [],
+    "commercialRedistribution": "unavailable",
+    "verdict": "UNCONFIRMED — no verifiable copyright holder, commercial redistribution license, or chain of title found in source file."
+  },
+  "cet4": {
+    "sourceFile": "02.大学英语四级词汇完整带音标-可打印-可编辑-乱序版.pdf",
+    "exists": true,
+    "fileSizeBytes": 1395749,
+    "sha256": "70a1121fdd0cea2a3ae425c41b800e7dca3e8964f1e337ece9264de95608caeb",
+    "pdfMetadata": {},
+    "licenseKeywordHitsInBinary": [
+      "MIT",
+      "CC0"
+    ],
+    "commercialRedistribution": "unavailable",
+    "verdict": "UNCONFIRMED — no verifiable copyright holder, commercial redistribution license, or chain of title found in source file."
+  },
+  "cet6": {
+    "sourceFile": "大学英语六级词汇完整版带音标-乱序版.pdf",
+    "exists": true,
+    "fileSizeBytes": 3040503,
+    "sha256": "a679b421c2f785213858feb2174251c8be0d3bbe2901849190461c88864b358a",
+    "pdfMetadata": {},
+    "licenseKeywordHitsInBinary": [
+      "MIT",
+      "CC0",
+      "Copyright"
+    ],
+    "commercialRedistribution": "unavailable",
+    "verdict": "UNCONFIRMED — no verifiable copyright holder, commercial redistribution license, or chain of title found in source file."
+  },
+  "kaoyan": {
+    "sourceFile": "02.考研英语词汇乱序版.pdf",
+    "exists": true,
+    "fileSizeBytes": 1587515,
+    "sha256": "b97f2fbbf2a8a98d04d65ba371bf874b8963aeb554b911524bda1ba55b60f111",
+    "pdfMetadata": {
+      "Author": [
+        "toms zheng",
+        "toms zheng"
+      ],
+      "Creator": [
+        "WPS 表格",
+        "WPS 表格"
+      ]
+    },
+    "licenseKeywordHitsInBinary": [
+      "MIT",
+      "GPL"
+    ],
+    "commercialRedistribution": "unavailable",
+    "verdict": "UNCONFIRMED — no verifiable copyright holder, commercial redistribution license, or chain of title found in source file."
+  }
+}

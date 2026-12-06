@@ -1,0 +1,23 @@
+{
+  "pronunciation": {
+    "w_live.s1": {
+      "status": "error",
+      "pos": "v.",
+      "meaning": "居住；生活",
+      "observedIpa": "/ˈɫaɪv/",
+      "expectedIpa": "/lɪv/",
+      "evidence": "qc-2026-12-03/05-issues.md P0 人工高风险抽样"
+    },
+    "w_lead.s1": {
+      "status": "error",
+      "pos": "v.",
+      "meaning": "带领；引导",
+      "observedIpa": "/ˈɫɛd/",
+      "expectedIpa": "/liːd/",
+      "evidence": "qc-2026-12-03/05-issues.md P0 人工高风险抽样"
+    }
+  },
+  "meanings": {},
+  "morphology": {},
+  "britishIpa": {}
+}

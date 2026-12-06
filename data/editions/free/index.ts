@@ -105,3 +105,5 @@ export const lexicon: LexiconBundle = {
     ),
   ],
 };
+
+export const studyGlossOverrides = {};

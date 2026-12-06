@@ -43,7 +43,10 @@ export function usePwa(enabled: boolean) {
 
     async function register() {
       try {
-        const worker = await navigator.serviceWorker.register('/sw.js');
+        const baseUrl = import.meta.env.BASE_URL || '/';
+        const worker = await navigator.serviceWorker.register(`${baseUrl}sw.js`, {
+          scope: baseUrl,
+        });
         if (signal.aborted) return;
         setRegistration(worker);
 

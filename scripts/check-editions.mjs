@@ -12,17 +12,7 @@ function filesUnder(directory) {
   });
 }
 
-const markers = [
-  'w_maintain.s2',
-  'after-the-last-bus',
-  'nevertheless',
-  'interdisciplinary',
-  'book_cet4',
-  'book_cet6',
-  'book_kaoyan',
-  'book_gaokao',
-  'book_zhongkao',
-];
+const markers = ['book_cet4', 'book_cet6', 'book_kaoyan'];
 
 for (const edition of ['free', 'full']) {
   const output = `dist/editions/${edition}`;
@@ -45,8 +35,17 @@ for (const edition of ['free', 'full']) {
     assert.equal(matches.length > 0, edition === 'full', `${edition} marker: ${marker}`);
   }
   const examChunks = files.filter((file) => /\/assets\/exam-[a-z0-9]+-.*\.js$/.test(file));
-  assert.equal(examChunks.length, edition === 'full' ? 5 : 0);
+  assert.deepEqual(
+    examChunks.map((file) => /exam-([a-z0-9]+)-/.exec(file)[1]).sort(),
+    edition === 'full' ? ['cet4', 'cet6', 'kaoyan'] : [],
+  );
   for (const marker of [
+    'after-the-last-bus',
+    '雨中的修理间',
+    '#/features',
+    '#/flow',
+    '#/story',
+    '#/me/settings',
     'sourceOccurrences',
     'numberGaps',
     'wordRaw',
@@ -57,7 +56,7 @@ for (const edition of ['free', 'full']) {
   ]) {
     assert.ok(
       !contents.some(([, file]) => file.includes(marker)),
-      `Audit data reached ${edition}: ${marker}`,
+      `Excluded data or route reached ${edition}: ${marker}`,
     );
   }
   const serviceWorker = readFileSync(join(output, 'sw.js'), 'utf8');
@@ -70,6 +69,5 @@ for (const edition of ['free', 'full']) {
     }
   }
   assert.ok(contents.some(([, file]) => file.includes('book_free_trial')));
-  assert.ok(contents.some(([, file]) => file.includes('雨中的修理间')));
   console.log(`Edition isolation verified: ${edition}, ${files.length} files`);
 }

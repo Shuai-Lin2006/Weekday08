@@ -16,7 +16,10 @@
     "format:check": "prettier --check .",
     "test": "vitest run",
     "build": "npm run typecheck && vite build",
-    "build:editions": "npm run typecheck && node scripts/check-editions.mjs"
+    "build:release": "python3 tools/vocab-import/review_r1.py --release && VITE_EDITION=full npm run build",
+    "build:editions": "npm run typecheck && node scripts/check-editions.mjs",
+    "site:build": "node website/build.mjs",
+    "site:check": "node --test website/site-check.mjs"
   },
   "dependencies": {
     "dexie": "4.4.7",

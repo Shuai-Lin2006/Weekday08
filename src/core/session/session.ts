@@ -31,7 +31,7 @@ function completeStep(
   const items = [...snapshot.items];
   const item = { ...items[step.itemIndex]! };
   items[step.itemIndex] = item;
-  item.lastStep = snapshot.wordTrail.length;
+  item.lastStep = stepNumber(snapshot);
   item.lastSeenAt = at;
   let effect: Effect | undefined;
 
@@ -89,6 +89,10 @@ function completeStep(
   };
 }
 
+function stepNumber(snapshot: SessionSnapshot) {
+  return (snapshot.continuous?.stepOffset ?? 0) + snapshot.wordTrail.length;
+}
+
 function answer(step: SessionStep, evidence: RecallEvidence, at: number): SessionStep {
   return {
     ...step,
@@ -126,29 +130,40 @@ export function transition(session: SessionSnapshot, command: SessionCommand): T
     updatedAt: at,
     elapsedMs: activeElapsed(session, at),
   };
-  if (at - session.updatedAt >= MGE_CONFIG.sessionTtlMs) return finish(snapshot, 'expired');
+  if (!session.continuous && at - session.updatedAt >= MGE_CONFIG.sessionTtlMs)
+    return finish(snapshot, 'expired');
   if (command.type === 'end') return finish(snapshot, 'user');
   const step = snapshot.current;
 
   if (command.type === 'advance') {
     if (step) return null;
-    if (overBudget(snapshot, at)) return finish(snapshot, 'budget');
-    const next = pickNext(snapshot, at);
+    if (!snapshot.continuous && overBudget(snapshot, at)) return finish(snapshot, 'budget');
+    const strict = pickNext(session, at);
+    const next =
+      strict.kind !== 'step' && snapshot.continuous ? pickNext(session, at, true) : strict;
     if (next.kind === 'wait') return null;
-    if (next.kind === 'done') return finish(snapshot, 'all-items');
+    if (next.kind === 'done') {
+      const pool = snapshot.continuous?.pool;
+      if (
+        snapshot.continuous &&
+        (!pool || pool.moreNew || pool.moreReviews || pool.nextDueAt !== null)
+      )
+        return null;
+      return finish(snapshot, 'all-items');
+    }
     const { index, phase } = next.choice;
     const item = snapshot.items[index]!;
     return {
       snapshot: {
         ...snapshot,
         current: {
-          attemptId: `${snapshot.id}:${snapshot.wordTrail.length}`,
+          attemptId: `${snapshot.id}:${stepNumber(snapshot)}`,
           itemIndex: index,
           phase,
           shownAt: at,
           choiceIds:
             phase === 'objective'
-              ? orderedChoices(item.probe!.optionIds, snapshot.seed, snapshot.wordTrail.length)
+              ? orderedChoices(item.probe!.optionIds, snapshot.seed, stepNumber(snapshot))
               : undefined,
         },
       },
@@ -163,6 +178,19 @@ export function transition(session: SessionSnapshot, command: SessionCommand): T
     return completeStep(snapshot, step, at, true);
   if (command.type === 'peek' && (step.phase === 'recall' || step.phase === 'objective')) {
     return { snapshot: { ...snapshot, current: { ...step, phase: 'peeked' } } };
+  }
+  if (command.type === 'revealRecall' && step.phase === 'recall') {
+    return {
+      snapshot: {
+        ...snapshot,
+        current: {
+          ...step,
+          phase: 'verify',
+          responseMs: Math.max(0, at - step.shownAt),
+          respondedAt: at,
+        },
+      },
+    };
   }
   if (
     command.type === 'choose' &&
@@ -192,7 +220,7 @@ export function transition(session: SessionSnapshot, command: SessionCommand): T
     if (
       command.type === 'revise' &&
       step.phase === 'verify' &&
-      step.evidence?.kind === 'subjective'
+      (step.evidence?.kind === 'subjective' || (!step.evidence && step.respondedAt !== undefined))
     ) {
       return { snapshot: { ...snapshot, current: { ...step, evidence } } };
     }
@@ -209,8 +237,25 @@ export function sessionView(session: SessionSnapshot, now: number) {
   const { current } = session;
   if (session.status !== 'active')
     return { kind: 'finished', reason: session.finishReason } as const;
-  if (at - session.updatedAt >= MGE_CONFIG.sessionTtlMs) return { kind: 'ready' } as const;
+  if (!session.continuous && at - session.updatedAt >= MGE_CONFIG.sessionTtlMs)
+    return { kind: 'ready' } as const;
   if (!current) {
+    if (session.continuous) {
+      const pool = session.continuous.pool;
+      const strict = pickNext(session, at);
+      if (!pool || strict.kind === 'step' || pool.moreNew || pool.moreReviews)
+        return { kind: 'ready' } as const;
+      const tail = pickNext(session, at, true);
+      if (tail.kind === 'step') return { kind: 'ready' } as const;
+      const until = Math.min(
+        strict.kind === 'wait' ? strict.until : Infinity,
+        tail.kind === 'wait' ? tail.until : Infinity,
+        pool.nextDueAt ?? Infinity,
+      );
+      return Number.isFinite(until)
+        ? ({ kind: 'idle', until } as const)
+        : ({ kind: 'ready' } as const);
+    }
     if (overBudget(session, at)) return { kind: 'ready' } as const;
     const next = pickNext(session, at);
     return next.kind === 'wait'

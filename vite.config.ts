@@ -4,14 +4,18 @@ import { defineConfig, loadEnv } from 'vite';
 import { VitePWA } from 'vite-plugin-pwa';
 
 export default defineConfig(({ mode }) => {
-  const edition = loadEnv(mode, process.cwd(), 'VITE_').VITE_EDITION ?? 'free';
+  const env = loadEnv(mode, process.cwd(), 'VITE_');
+  const edition = env.VITE_EDITION ?? 'full';
   if (edition !== 'free' && edition !== 'full') {
     throw new Error('VITE_EDITION must be free or full');
   }
 
+  const rawBase = env.VITE_BASE?.trim() || '/';
+  const base = rawBase.endsWith('/') ? rawBase : `${rawBase}/`;
   const root = fileURLToPath(new URL('./', import.meta.url)).replaceAll('\\', '/');
 
   return {
+    base,
     resolve: {
       alias: {
         '@stories': fileURLToPath(new URL(`./src/content/stories/${edition}.ts`, import.meta.url)),
@@ -19,7 +23,7 @@ export default defineConfig(({ mode }) => {
           new URL(
             edition === 'free'
               ? './data/editions/free/index.ts'
-              : './data/editions/full/product.ts',
+              : './data/editions/full/minimal.ts',
             import.meta.url,
           ),
         ),
@@ -29,7 +33,9 @@ export default defineConfig(({ mode }) => {
       rolldownOptions: {
         output: {
           manualChunks(id) {
-            const book = /\/data\/editions\/full\/imported\/([a-z0-9]+)\.json$/.exec(id)?.[1];
+            const book = /\/data\/editions\/full\/(?:imported|r9)\/([a-z0-9]+)\.json$/.exec(
+              id,
+            )?.[1];
             return book ? `exam-${book}` : undefined;
           },
         },
@@ -47,7 +53,8 @@ export default defineConfig(({ mode }) => {
               relative.startsWith('staging/') ||
               relative.startsWith('data/delivery/') ||
               relative.startsWith('reports/vocab-import-r5/') ||
-              relative.startsWith('reports/vocab-quality-r5-1/')
+              relative.startsWith('reports/vocab-quality-r5-1/') ||
+              relative.startsWith('reports/vocab-release-r1/')
             ) {
               this.error(`Unreleased input in product bundle: ${moduleId}`);
             }
@@ -66,20 +73,20 @@ export default defineConfig(({ mode }) => {
         registerType: 'prompt',
         injectRegister: false,
         manifest: {
-          id: '/',
-          name: '星期八号',
-          short_name: '星期八号',
-          description: '离线英语词汇学习',
+          id: base,
+          name: '星期八 · WEEKDAY 08',
+          short_name: '星期八',
+          description: '为不爱背单词的人设计的极简英语应试背词工具',
           lang: 'zh-CN',
-          start_url: '/',
-          scope: '/',
+          start_url: base,
+          scope: base,
           display: 'standalone',
-          background_color: '#121418',
-          theme_color: '#121418',
+          background_color: '#131923',
+          theme_color: '#131923',
           icons: [
-            { src: '/icons/icon-192.png', sizes: '192x192', type: 'image/png', purpose: 'any' },
+            { src: `${base}icons/icon-192.png`, sizes: '192x192', type: 'image/png', purpose: 'any' },
             {
-              src: '/icons/icon-512.png',
+              src: `${base}icons/icon-512.png`,
               sizes: '512x512',
               type: 'image/png',
               purpose: 'any maskable',
@@ -87,11 +94,11 @@ export default defineConfig(({ mode }) => {
           ],
         },
         workbox: {
-          globPatterns: ['**/*.{html,js,css,jpg}'],
+          globPatterns: ['**/*.{html,js,css,jpg,webp}'],
           cleanupOutdatedCaches: true,
           skipWaiting: false,
           clientsClaim: false,
-          navigateFallback: '/index.html',
+          navigateFallback: `${base}index.html`,
         },
       }),
     ],

@@ -44,9 +44,9 @@ describe('R5 exam catalogue', () => {
   it('selects exactly five independent source books in full and leaves free unchanged', () => {
     expect(catalog.books.map(({ category, entries }) => [category, entries.length])).toEqual([
       ['zhongkao', 1597],
-      ['gaokao', 3863],
+      ['gaokao', 3861],
       ['cet4', 4424],
-      ['cet6', 5549],
+      ['cet6', 5548],
       ['kaoyan', 5490],
     ]);
     expect(free.books.map(({ category }) => category)).toEqual(['free_trial']);
@@ -177,6 +177,10 @@ describe('R5 exam catalogue', () => {
       catalog.candidates('book_gaokao', 'full').find(({ senseId }) => senseId === oldId),
     ).toMatchObject({ existingProgressOnly: true });
     expect(entries.some(({ wordId }) => wordId === 'w_sideroad')).toBe(false);
+    expect(entries.some(({ wordId }) => wordId === 'w_import_84299c39260dd60296c9')).toBe(false);
+    expect(entries.some(({ wordId }) => wordId === 'w_shuttle')).toBe(false);
+    const cet6Entries = lexicon.books.find(({ category }) => category === 'cet6')!.entries;
+    expect(cet6Entries.some(({ wordId }) => wordId === 'w_reasonable')).toBe(false);
   });
 
   it('admits four new candidates from a thousands-entry source deck at the app budget', () => {
@@ -192,8 +196,107 @@ describe('R5 exam catalogue', () => {
       seed: 17,
       candidates,
     });
-    expect(candidates.length).toBe(5549);
+    expect(candidates.length).toBe(5548);
     expect(run.items.length).toBe(4);
     expect(run.items.every(({ band }) => band === 'new')).toBe(true);
+  });
+
+  it('delivers 100% bilingual examples, inflections, deterministic shuffle, and 5-book switching in R9', async () => {
+    let totalActive = 0;
+    let totalWithExamples = 0;
+    let totalWithInflections = 0;
+    for (const book of catalog.books) {
+      for (const entry of book.entries) {
+        totalActive += 1;
+        const resolved = catalog.getSense(entry.requiredSenseIds[0]!);
+        expect(resolved).toBeDefined();
+        expect(resolved!.sense.basicExample?.en.trim().length).toBeGreaterThan(0);
+        expect(resolved!.sense.basicExample?.zh.trim().length).toBeGreaterThan(0);
+        totalWithExamples += 1;
+        if (resolved!.word.inflections && Object.keys(resolved!.word.inflections).length > 0) {
+          totalWithInflections += 1;
+        }
+      }
+      // Deterministic seeded shuffle produces identical order across repeated runs
+      const cands = catalog
+        .candidates(book.bookId, 'full')
+        .filter((item) => !item.existingProgressOnly);
+      const runA = createSession({
+        id: `det-a-${book.category}`,
+        now,
+        utcOffsetMinutes: 480,
+        minutes: 5,
+        mode: 'quick',
+        seed: 2026,
+        candidates: cands,
+      });
+      const runB = createSession({
+        id: `det-b-${book.category}`,
+        now,
+        utcOffsetMinutes: 480,
+        minutes: 5,
+        mode: 'quick',
+        seed: 2026,
+        candidates: cands,
+      });
+      expect(runA.items.map((i) => i.wordId)).toEqual(runB.items.map((i) => i.wordId));
+      expect(new Set(runA.items.map((i) => i.wordId)).size).toBe(runA.items.length);
+    }
+    expect(totalActive).toBe(20920);
+    expect(totalWithExamples).toBe(20920);
+    expect(totalWithInflections).toBeGreaterThanOrEqual(15000);
+
+    // StudyStep reveals example + inflections in deep mode, never on recall
+    const leaveId = first.requiredSenseIds[0]!;
+    const revealedHtml = renderToStaticMarkup(
+      <StudyStep
+        catalog={catalog}
+        step={step(leaveId, first.wordId, true)}
+        bookId={source.bookId}
+        mode="deep"
+        onAction={() => {}}
+      />,
+    );
+    const leaveSense = catalog.getSense(leaveId)!;
+    expect(revealedHtml).toContain(leaveSense.sense.basicExample!.en);
+    expect(revealedHtml).toContain(leaveSense.sense.basicExample!.zh);
+    expect(revealedHtml).toContain('词形：');
+
+    // FlowPage renders example + inflections across all 5 books without error
+    for (const book of catalog.books) {
+      const flowHtml = renderToStaticMarkup(
+        <FlowPage
+          catalog={catalog}
+          preferences={normalizePreferences({ bookId: book.bookId }, lexicon.books)}
+        />,
+      );
+      expect(flowHtml).toContain(`1 / ${book.entries.length}`);
+      const firstSense = catalog.getSense(book.entries[0]!.requiredSenseIds[0]!)!;
+      expect(flowHtml).toContain(firstSense.sense.basicExample!.en);
+    }
+
+    // Switching across all 5 books persists learning progress in IndexedDB
+    const db = new LearningDb('r9-five-book-switch');
+    const repo = new LearningRepository(db);
+    try {
+      for (const book of catalog.books) {
+        const sess = await repo.start({
+          id: `switch-${book.category}`,
+          now,
+          seed: 42,
+          utcOffsetMinutes: 480,
+          mode: 'quick',
+          minutes: 5,
+          candidates: catalog.candidates(book.bookId, 'full'),
+          bookContext: { bookId: book.bookId, path: 'full' },
+        });
+        expect(sess.items.length).toBeGreaterThan(0);
+        const firstSenseId = sess.items[0]!.senseId;
+        await db.senseProgress.put({ ...newProgress(firstSenseId), introducedAt: now });
+      }
+      expect(await db.senseProgress.count()).toBeGreaterThanOrEqual(1);
+    } finally {
+      await db.delete();
+    }
   });
 });

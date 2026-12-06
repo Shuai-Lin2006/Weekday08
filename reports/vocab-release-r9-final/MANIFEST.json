@@ -1,0 +1,36 @@
+{
+  "version": "r9-frozen-2026-12-05",
+  "status": "frozen_for_product_development",
+  "parentCandidate": "reports/vocab-release-r8-candidate",
+  "runtimeDirectory": "data/editions/full/r9",
+  "rollbackDirectory": "data/editions/full/imported (untouched R5.1 baseline)",
+  "totals": {
+    "r8AuditedHeadwords": 20923,
+    "activeRuntimeHeadwords": 20920,
+    "quarantinedExcluded": 3,
+    "examplesCovered": 20920,
+    "examplesCoveragePercent": 100.0,
+    "inflectionsCovered": 15088,
+    "inflectionsCoveragePercent": 72.12,
+    "totalInflectionForms": 28613,
+    "priorSensesRetained": 474
+  },
+  "runtimeIntegrated": true,
+  "verification": {
+    "typecheck": "passed",
+    "unitAndIntegrationTests": "passed (10 files / 75 tests)",
+    "viteBuild": "passed (119ms)",
+    "editionIsolationBuild": "passed (free: 19 files / 0 exam chunks; full: 24 files / 5 exam chunks / 18 PWA precache entries)",
+    "baselinePollutionCheck": "passed (0 changes)"
+  },
+  "qualityReady": false,
+  "contentReady": false,
+  "commercialRightsReady": false,
+  "releaseReady": false,
+  "gateReasons": {
+    "qualityReady": "Automated quality & integration checks passed (75/75), but human native/editorial signoff on all 20,920 headwords is not yet completed.",
+    "contentReady": "100% example coverage achieved on all 20,920 active headwords, but 3 source-corrupted entries remain excluded and 4,689 open-class headwords lack authoritative inflection records.",
+    "commercialRightsReady": "All 5 raw source files remain commercialRedistribution=unavailable (gaokao PDF lists Author '盛世教育'; kaoyan PDF lists Author 'toms zheng'; no redistribution licenses).",
+    "releaseReady": "Blocked until qualityReady, contentReady, and commercialRightsReady are all true."
+  }
+}

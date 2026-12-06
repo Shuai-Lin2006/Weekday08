@@ -56,16 +56,21 @@ export interface SessionSnapshot {
   seed: number;
   items: SessionItem[];
   wordTrail: string[];
+  continuous?: {
+    stepOffset: number;
+    pool?: { moreNew: boolean; moreReviews: boolean; nextDueAt: number | null };
+  };
   totalReviews: number;
   fastStreak: number;
   probePending: boolean;
   current: SessionStep | null;
+  skippedStaleReview?: string;
   status: 'active' | 'completed' | 'expired';
   finishReason?: 'budget' | 'all-items' | 'user' | 'expired';
 }
 
 type StepAction =
-  | { type: 'continue' | 'known' | 'peek' | 'confirm'; attemptId: string }
+  | { type: 'continue' | 'known' | 'peek' | 'revealRecall' | 'confirm'; attemptId: string }
   | { type: 'assess' | 'revise'; attemptId: string; grade: RecallGrade }
   | { type: 'choose'; attemptId: string; optionId: string };
 

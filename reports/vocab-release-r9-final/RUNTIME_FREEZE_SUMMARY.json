@@ -1,0 +1,57 @@
+{
+  "zhongkao": {
+    "r8Headwords": 1597,
+    "activeHeadwords": 1597,
+    "quarantinedExcluded": 0,
+    "examplesCovered": 1597,
+    "inflectionsCovered": 1062,
+    "totalInflectionForms": 2083,
+    "priorSensesRetained": 171,
+    "runtimeBytes": 408085,
+    "runtimeSha256": "de61f3759da13959e2710dcee90646bebd64063ef1ca330a95d765b7a0904733"
+  },
+  "gaokao": {
+    "r8Headwords": 3863,
+    "activeHeadwords": 3861,
+    "quarantinedExcluded": 2,
+    "examplesCovered": 3861,
+    "inflectionsCovered": 2600,
+    "totalInflectionForms": 4959,
+    "priorSensesRetained": 260,
+    "runtimeBytes": 999009,
+    "runtimeSha256": "24c518d5a7eeb5cec17c790b358f2e311f0db064dae45828ac11ab17de62dc38"
+  },
+  "cet4": {
+    "r8Headwords": 4424,
+    "activeHeadwords": 4424,
+    "quarantinedExcluded": 0,
+    "examplesCovered": 4424,
+    "inflectionsCovered": 3232,
+    "totalInflectionForms": 5653,
+    "priorSensesRetained": 8,
+    "runtimeBytes": 1432017,
+    "runtimeSha256": "7472f49563eb3e9d5657062ac033c2e05b34f68d54e2a86863557aec795b7f84"
+  },
+  "cet6": {
+    "r8Headwords": 5549,
+    "activeHeadwords": 5548,
+    "quarantinedExcluded": 1,
+    "examplesCovered": 5548,
+    "inflectionsCovered": 4034,
+    "totalInflectionForms": 7712,
+    "priorSensesRetained": 21,
+    "runtimeBytes": 1536021,
+    "runtimeSha256": "ea6f509db16bbe38a1fb6e7dabf150cdcb4283ef39e1f59d87a7b9d96951cd7d"
+  },
+  "kaoyan": {
+    "r8Headwords": 5490,
+    "activeHeadwords": 5490,
+    "quarantinedExcluded": 0,
+    "examplesCovered": 5490,
+    "inflectionsCovered": 4160,
+    "totalInflectionForms": 8206,
+    "priorSensesRetained": 14,
+    "runtimeBytes": 1513071,
+    "runtimeSha256": "c621610ec96c919b13cdec6a7af0918a2db159557a57fa1de0dcaf59057d008a"
+  }
+}

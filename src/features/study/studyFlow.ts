@@ -20,6 +20,7 @@ export type StudyContent =
       context: readonly Bilingual[];
       artwork?: ArtworkId;
       source?: SourceDetails;
+      inflections?: Readonly<Record<string, string>>;
     };
 
 export function projectStudyContent(
@@ -62,8 +63,9 @@ export function projectStudyContent(
     kind: 'revealed',
     headword,
     meaning: sense.coreMeaningZh,
-    context: source ? [] : context.filter((item) => item !== undefined),
+    context: context.filter((item) => item !== undefined),
     source,
+    inflections: entry.word.inflections,
     artwork: editorialArt(sense),
   };
 }
