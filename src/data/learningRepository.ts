@@ -57,7 +57,8 @@ export class LearningRepository {
               return (
                 saved.mode === options.mode &&
                 saved.bookContext.bookId === bookContext.bookId &&
-                saved.bookContext.path === bookContext.path
+                saved.bookContext.path === bookContext.path &&
+                saved.items.every(({ senseId }) => eligible.has(senseId))
               );
             }
             return (

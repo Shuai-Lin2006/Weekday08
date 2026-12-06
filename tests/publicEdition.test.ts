@@ -1,6 +1,7 @@
 import 'fake-indexeddb/auto';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { lexicon } from '../data/editions/public';
+import { sessionMatchesCatalog } from '../src/app/MinimalApp';
 import { exportBackup, importBackup } from '../src/data/backup';
 import { readGoodBookCoverage } from '../src/data/bookCoverage';
 import { LearningDb } from '../src/data/learningDb';
@@ -83,5 +84,48 @@ describe('open-source public edition', () => {
       restoreDb.close();
       await restoreDb.delete();
     }
+  });
+
+  it('starts a fresh session when a stored active snapshot references legacy senseIds absent from the public catalog', async () => {
+    const catalog = createCatalog(lexicon);
+    const repo = new LearningRepository(db);
+    const cet4 = catalog.books.find((book) => book.bookId === 'book_cet4')!;
+    const candidates = catalog.candidates(cet4.bookId, 'full');
+    const now = Date.UTC(2026, 11, 6, 12, 0, 0);
+
+    const staleStarted = await repo.start({
+      id: 'legacy-cet4-session',
+      now,
+      utcOffsetMinutes: 480,
+      seed: 7,
+      mode: 'quick',
+      minutes: 5,
+      candidates: [{ wordId: 'w_combination', senseId: 'w_combination.s10338333770651545476' }],
+      bookContext: { bookId: cet4.bookId, path: 'full' },
+      continuous: true,
+    });
+    const stale = await repo.dispatch(
+      staleStarted.id,
+      { type: 'advance', revision: staleStarted.revision, at: now + 500 },
+      true,
+      [{ wordId: 'w_combination', senseId: 'w_combination.s10338333770651545476' }],
+    );
+    expect(stale.items.length).toBeGreaterThan(0);
+    expect(sessionMatchesCatalog(stale, catalog)).toBe(false);
+
+    const fresh = await repo.start({
+      id: 'fresh-public-cet4-session',
+      now: now + 5000,
+      utcOffsetMinutes: 480,
+      seed: 11,
+      mode: 'quick',
+      minutes: 5,
+      candidates,
+      bookContext: { bookId: cet4.bookId, path: 'full' },
+      resumeExisting: true,
+      continuous: true,
+    });
+    expect(fresh.id).toBe('fresh-public-cet4-session');
+    expect(sessionMatchesCatalog(fresh, catalog)).toBe(true);
   });
 });

@@ -101,6 +101,10 @@ function canResume(session: StoredSession, now: number) {
   );
 }
 
+export function sessionMatchesCatalog(session: StoredSession, catalog: Catalog) {
+  return session.items.every(({ senseId }) => Boolean(catalog.getSense(senseId)));
+}
+
 export function MinimalApp({ repository, catalog }: Props) {
   const [theme, setTheme] = useState(readTheme);
   useLayoutEffect(() => {
@@ -166,7 +170,10 @@ function BookPage({ repository, catalog, themeControl }: Props & Themed) {
             .orderBy('updatedAt')
             .reverse()
             .filter(
-              (session) => session.bookContext?.bookId === book.bookId && canResume(session, now),
+              (session) =>
+                session.bookContext?.bookId === book.bookId &&
+                canResume(session, now) &&
+                sessionMatchesCatalog(session, catalog),
             )
             .first(),
         ]);
@@ -199,9 +206,12 @@ function BookPage({ repository, catalog, themeControl }: Props & Themed) {
   function open(book: ExamBook, saved?: StoredSession) {
     void perform(async () => {
       const now = Date.now();
-      const active = saved && canResume(saved, now) ? await repository.load(saved.id) : undefined;
+      const active =
+        saved && canResume(saved, now) && sessionMatchesCatalog(saved, catalog)
+          ? await repository.load(saved.id)
+          : undefined;
       const session =
-        active && canResume(active, now)
+        active && canResume(active, now) && sessionMatchesCatalog(active, catalog)
           ? active
           : await repository.start({
               id: crypto.randomUUID(),
